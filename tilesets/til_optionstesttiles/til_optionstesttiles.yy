@@ -21,10 +21,10 @@
     "name":"spr_tile_options",
     "path":"sprites/spr_tile_options/spr_tile_options.yy",
   },
-  "spriteNoExport":false,
+  "spriteNoExport":true,
   "textureGroupId":{
-    "name":"Default",
-    "path":"texturegroups/Default",
+    "name":"menu_options",
+    "path":"texturegroups/menu_options",
   },
   "tileAnimationFrames":[],
   "tileAnimationSpeed":15.0,

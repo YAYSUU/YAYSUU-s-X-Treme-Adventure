@@ -12,15 +12,15 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"2e44700e-14aa-4d06-a2c2-8b4c6ef94d32","name":"2e44700e-14aa-4d06-a2c2-8b4c6ef94d32","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"691bdbff-9ed2-47d3-8f2c-c27ba1b40c44","name":"691bdbff-9ed2-47d3-8f2c-c27ba1b40c44","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"9057e61d-f4e9-4e2d-8170-3b8683059814","name":"9057e61d-f4e9-4e2d-8170-3b8683059814","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"9bce2cb9-3ab9-403d-a64a-2dd63d4d0f19","name":"9bce2cb9-3ab9-403d-a64a-2dd63d4d0f19","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":32,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"d97b1ddb-7f94-4773-86e2-5672df1b686d","blendMode":0,"displayName":"default","isLocked":false,"name":"d97b1ddb-7f94-4773-86e2-5672df1b686d","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"25eb7988-4975-406f-a22c-3f4e87346269","blendMode":0,"displayName":"default","isLocked":false,"name":"25eb7988-4975-406f-a22c-3f4e87346269","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_ghost1",
   "nineSlice":null,
@@ -71,8 +71,12 @@
     "timeUnits":1,
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"2e44700e-14aa-4d06-a2c2-8b4c6ef94d32","path":"sprites/spr_ghost1/spr_ghost1.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"eefe09ac-5cee-4233-8ae7-76e4a42c1e01","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{"0":{"$SpriteFrameKeyframe":"","Id":{"name":"691bdbff-9ed2-47d3-8f2c-c27ba1b40c44","path":"sprites/spr_ghost1/spr_ghost1.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},},"Disabled":false,"id":"37ee4c03-66ee-4bb6-b195-0caed7ed0209","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"9057e61d-f4e9-4e2d-8170-3b8683059814","path":"sprites/spr_ghost1/spr_ghost1.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"6e29fb72-1a11-4126-a6a4-4a67d9218fd6","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"9bce2cb9-3ab9-403d-a64a-2dd63d4d0f19","path":"sprites/spr_ghost1/spr_ghost1.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"da907154-5edf-4eb6-bd3a-e7be4360a4d3","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
@@ -83,8 +87,8 @@
   "swatchColours":null,
   "swfPrecision":0.5,
   "textureGroupId":{
-    "name":"Default",
-    "path":"texturegroups/Default",
+    "name":"gamestuff_manor",
+    "path":"texturegroups/gamestuff_manor",
   },
   "type":0,
   "VTile":false,

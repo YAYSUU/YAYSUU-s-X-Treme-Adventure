@@ -26,8 +26,8 @@ switch chos2
 switch savestage[charlife]
 {
 	case 0:
-	currentstage=room_tutorial
-	lvlname="Tutorial"
+	currentstage=room_intro
+	lvlname="EMPTY"
 	gameprogress=0
 	break;
 	case 1:
@@ -75,11 +75,18 @@ if (selected)
 		if !(global.trial) {
 			if global.arcade
 				loadnewstage(3,room_tutorial)
-			else
-				loadnewstage(savelives[charlife],currentstage)
+			else {
+				if currentstage=room_intro
+				{
+					global.lives=3
+					loadroom(room_intro, loadtype.menu)
+				}
+				else
+					loadnewstage(savelives[charlife],currentstage)
+			}
 		}
 		else {
-			if global.prevroom=room_extrastages || global.prevroom=room_extras
+			if global.extras
 			{
 				loadroom(room_extrastages, loadtype.menu)
 			}
@@ -123,7 +130,7 @@ else if !instance_exists(obj_notification)
 				audio_play_sound(snd_teddyselect,1,false,global.sndvol*global.voicelines)
 			}
 			with (global.mainplayer)
-				scr_setupcharacter(global.char, 0)
+				scr_setupcharacter(global.char, global.skin)
 		}
 	}
 	if ((global.p2_key_menuaccept || global.p2_key_jump) && !global.multiplayer && !global.mobile && (global.trial || global.arcade))
@@ -135,7 +142,7 @@ else if !instance_exists(obj_notification)
 	{
 		if !selected
 		{
-			if global.prevroom=room_extras || global.prevroom=room_extrastages
+			if global.extras
 			{
 				loadroom(room_extras, loadtype.menu)
 			}

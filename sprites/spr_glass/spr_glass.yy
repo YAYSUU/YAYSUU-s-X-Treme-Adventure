@@ -81,8 +81,8 @@
   "swatchColours":null,
   "swfPrecision":0.5,
   "textureGroupId":{
-    "name":"Default",
-    "path":"texturegroups/Default",
+    "name":"gamestuff_manor",
+    "path":"texturegroups/gamestuff_manor",
   },
   "type":0,
   "VTile":false,

@@ -14,7 +14,8 @@ enum playerstates
 	launched,
 	hangglide,
 	fireass,
-	debug
+	debug,
+	elevate
 }
 
 if (!global.inlevel) || (global.inlevel && isotherplayer && !global.multiplayer)
@@ -22,7 +23,7 @@ if (!global.inlevel) || (global.inlevel && isotherplayer && !global.multiplayer)
 
 if (inbackground)
 {
-	if (!place_meeting(x, y, obj_backplate) && !place_meeting(x, y, obj_backdoor))
+	if (!place_meeting(x, y, obj_backplate) && !place_meeting(x, y, obj_backdoor) && !place_meeting(x, y, obj_backsolid) && grounded)
 		inbackground = false
 }
 
@@ -31,39 +32,12 @@ inwater = place_meeting(x, y, obj_water)
 move = (key_right - key_left)
 if (move != 0 && !(global.skibispin && !grounded))
 	facingdirection = move
-if place_meeting(x, y, obj_lava) && state!=playerstates.dead
+if (state == playerstates.elevate)
 {
-	if !isotherplayer
-	{
-		if !global.godmode
-			global.hp--
-	}
-	else
-	{
-		if !global.godmode
-			global.p2hp--
-	}
-	if (!isotherplayer && global.hp=0) || (isotherplayer && global.p2hp=0)
-	{
-		newstate = playerstates.dead
-		if (!global.splitscreen && !isotherplayer) || (!global.multiplayer)
-		audio_stop_all()
-		audio_play_sound(mus_dead,1,false,global.sndvol)
-		global.lives--
-	}
-	else {
-		newstate = playerstates.fireass
-		audio_play_sound(snd_ahooga, 1, false, global.sndvol)
-	}
-	vsp = bounceheight*1.5
-	scr_shake(30, false)
-	audio_play_sound(snd_fire, 1, false, global.sndvol)
-	audio_play_sound(snd_ouchie, 1, false, global.sndvol)
-	grounded = false
-	prevgrounded = false
-	dshed = false
+	grv = 0
+	maxfallspeed = 0
 }
-if (inwater)
+else if (inwater)
 {
 	grv = watergrav
 	maxfallspeed = normmaxfall
@@ -94,7 +68,7 @@ prevslopey = slopey
 scr_updatecollision(id)
 scr_player_checkground()
 
-if (state != playerstates.hurt && state != playerstates.dead && state != playerstates.debug)
+if (state != playerstates.hurt && state != playerstates.dead && state != playerstates.debug && state != playerstates.elevate)
 {
 	if (state == playerstates.crouch || state == playerstates.inactive || state == playerstates.win)
 		wsp = 0
@@ -116,8 +90,8 @@ if (grounded || state == playerstates.golfstop)
 }
 
 var candodashdo = (abs(hsp) <= runspeed) && !amiwalled(hsp)
-
-if (state != playerstates.dead && state != playerstates.inactive && state != playerstates.debug)
+var canwalljump = false
+if (state != playerstates.dead && state != playerstates.inactive && state != playerstates.debug && state != playerstates.elevate)
 {
 
 if (candodashdo)
@@ -155,10 +129,6 @@ if ((!grounded) && key_dashp && (state == playerstates.normal || state == player
 	newstate = playerstates.dash
     audio_play_sound(snd_airdash, 1, false, global.sndvol)
 }
-if state == playerstates.dash && char = "T"
-{
-	vsp = 0 // Sonic 06 my behated
-}
 if (state == playerstates.dash && newstate == state && grounded)
 	newstate = playerstates.normal
 
@@ -187,7 +157,7 @@ else if (grounded && state == playerstates.stomp && newstate == state)
 		audio_play_sound(snd_stompland, 1, false, global.sndvol)
 	}
 	else
-		scr_player_dobounce()
+		event_user(0)
 	hsp += move * smashbump
 }
 else if (state == playerstates.bounce && newstate == state)
@@ -255,9 +225,9 @@ if (grounded && key_runp && state = playerstates.crouch && (newstate == state ||
 	}
 }
 
-var canwalljump = !grounded && char="T" && facingdirection != lastwall && place_meeting(x+(facingdirection*8),y,obj_playercollision) && !place_meeting(x+(facingdirection*8),y,obj_wallsoap)
+canwalljump = !grounded && char="T" && facingdirection != lastwall && place_meeting(x+(facingdirection*8),y,obj_playercollision) && !place_meeting(x+(facingdirection*8),y,obj_wallsoap) && move != 0
 // jumping
-if key_jumpp && (state != playerstates.inactive && state != playerstates.win && state != playerstates.golfstop && newstate != playerstates.golfstop && state != playerstates.dead && !forcecrouch)
+if key_jumpp && (state != playerstates.inactive && state != playerstates.win && state != playerstates.golfstop && newstate != playerstates.golfstop && state != playerstates.dead && state != playerstates.hangglide && !forcecrouch)
 {
 	if (canwalljump) // WALL JUMP
 	{
@@ -277,7 +247,7 @@ if key_jumpp && (state != playerstates.inactive && state != playerstates.win && 
 		if (inwater)
 			vsp = wdjmp
 		else
-			vsp = char="T" ? djmp : djmp*3/4
+			vsp = char="T" ? djmp : djmp*3.5/4
 		audio_play_sound(snd_doublejump, 1, false, global.sndvol)
 		djump = false
 		newstate = playerstates.normal
@@ -294,7 +264,7 @@ if key_jumpp && (state != playerstates.inactive && state != playerstates.win && 
 		{
 			audio_play_sound(snd_dashpad, 1, false, global.sndvol*3/4,0,1.2)
 			audio_play_sound(snd_doublejump, 1, false, global.sndvol)
-			hsp = dashboost * facingdirection // YAHOO!
+			hsp += move * smashbump
 		}
 		else
 			audio_play_sound(snd_jump, 1, false, global.sndvol)
@@ -317,7 +287,10 @@ if (state == playerstates.golfstop && newstate == state)
 {
 	if (key_leftp) || (key_rightp) || (key_dashp)
 	{
+		if (!key_dashp)
+			facingdirection = key_rightp - key_leftp
 		hsp = airdashboost * facingdirection
+		vsp = -1
 		dshed = true
 		newstate = playerstates.dash
 		audio_play_sound(snd_airdash, 1, false, global.sndvol)
@@ -343,27 +316,63 @@ if (state == playerstates.golfstop && newstate == state)
 if ((state == playerstates.launched || state == playerstates.fireass) && newstate == state)
 {
 	if (grounded)
-	{
 		newstate = playerstates.normal
-	}
 }
 
 //ow! ow! that hurts! that hurts!
+if place_meeting(x, y, obj_lava) && state!=playerstates.dead && state!=playerstates.debug
+{
+	if !isotherplayer
+	{
+		if !global.godmode
+			global.hp--
+	}
+	else
+	{
+		if !global.godmode
+			global.p2hp--
+	}
+	if (!isotherplayer && global.hp=0) || (isotherplayer && global.p2hp=0)
+	{
+		newstate = playerstates.dead
+		if (!global.splitscreen && !isotherplayer) || (!global.multiplayer)
+		audio_stop_all()
+		audio_play_sound(mus_dead,1,false,global.sndvol)
+		global.lives--
+	}
+	else {
+		newstate = playerstates.fireass
+		audio_play_sound(snd_ahooga, 1, false, global.sndvol)
+	}
+	vsp = bounceheight*1.5
+	scr_shake(30, false)
+	audio_play_sound(snd_fire, 1, false, global.sndvol)
+	audio_play_sound(snd_ouchie, 1, false, global.sndvol)
+	grounded = false
+	prevgrounded = false
+	dshed = false
+}
 if (ouchies)
 {
 	ouchies = false
 	if ((!global.inv && hurtt <= 0 && !winning) || deathies) && state != playerstates.dead && state != playerstates.inactive
 	{
 		if (deathies)
+		{
 			if !isotherplayer
 				global.hp = 0
 			else
 				global.p2hp = 0
+		}
 		else if !fratricide && !global.godmode
+		{
 			if !isotherplayer
 				global.hp--
 			else
 				global.p2hp--
+		}
+		if (state == playerstates.hangglide)
+			event_user(2)
 		if (global.hp > 0 && !isotherplayer) || (global.p2hp > 0 && isotherplayer)
 		{
 		    newstate = playerstates.hurt
@@ -374,10 +383,10 @@ if (ouchies)
 			yearnedhsp = facingdirection * -3
 			hsp = yearnedhsp
 		    grounded = false
-			scr_collectcoins(-50)
 			if !fratricide {
 				global.scoreadd -= 50
 				global.combometer -= 50 // peenalty
+				scr_collectcoins(-50)
 			}
 			audio_play_sound(snd_ouchie, 1, false, global.sndvol)
 		}
@@ -385,6 +394,8 @@ if (ouchies)
 		{
 			deathies = false;
 		    newstate = playerstates.dead
+			if instance_exists(obj_seecret) // ONE LINE. I DON'T KNOW WHY,
+				depth = obj_seecret.depth-1
 			if !instance_exists(obj_stageclear)
 			{
 				if (global.lives > 0)
@@ -403,9 +414,7 @@ if (ouchies)
 		}
 	}
 	if fratricide
-	{
 		fratricide=false
-	}
 }
 if (state == playerstates.hurt && grounded)
 {
@@ -435,7 +444,9 @@ else
 
 //vulnerability
 var runattack = (abs(hsp) > rundamagespeed && sign(hsp) == sign(yearnedhsp) && state == playerstates.normal)
-vulnerable = !(global.inv == 1 || (newstate != playerstates.launched && (state == playerstates.dash || state == playerstates.slide || state == playerstates.stomp || newstate == playerstates.dash || newstate == playerstates.slide || newstate == playerstates.stomp || runattack || ( (state == playerstates.bounce || newstate == playerstates.bounce) && char == "C")) ))
+if (invulsafety > 0)
+	invulsafety--
+vulnerable = !(global.inv == 1 || (invulsafety > 0) || (newstate != playerstates.launched && (state == playerstates.dash || state == playerstates.slide || state == playerstates.stomp || newstate == playerstates.dash || newstate == playerstates.slide || newstate == playerstates.stomp || runattack || ( (state == playerstates.bounce || newstate == playerstates.bounce) && char == "C")) ))
 if (runattack)
 	runanimtimer++
 else
@@ -470,7 +481,12 @@ if (state == playerstates.dead) && ((!global.splitscreen && !isotherplayer) || (
 	if (!audio_is_playing(mus_dead) && !audio_is_playing(snd_jumpscare) && !obj_fadeblack.fading && !instance_exists(obj_stageclear)) // anti-dying when you beat the stage check
 	{
 	    if (global.lives > 0)
-			loadroom(room, loadtype.respawn)
+		{
+			if (room == room_chilifields_b || room == room_chilifields_c || room == room_chilifields_d || room == room_chilifields_e)
+				loadroom(room_chilifields_a, loadtype.respawn) //i'm EVIL
+			else
+				loadroom(room, loadtype.respawn)
+		}
 		else
 		    loadroom(room_gameover, loadtype.menu)
 	}
@@ -479,11 +495,10 @@ if (state == playerstates.dead) && ((global.splitscreen && global.multiplayer) |
 {
 	if (!audio_is_playing(mus_dead) && !audio_is_playing(snd_jumpscare) && !obj_fadeblack.fading && !instance_exists(obj_stageclear)) // anti-dying when you beat the stage check
 	{
-		if (global.lives = 0) // DEATH COMES FOR US ALL
+		if (global.lives == 0) // DEATH COMES FOR US ALL
 			loadroom(room_gameover, loadtype.menu)
 	    else if !(global.inboss) { // come back my brother
 			event_perform(ev_other,ev_room_start)
-			var canwalljump = 0
 			if isotherplayer
 			{
 				global.p2hp = global.bobcat ? 1 : 3
@@ -521,7 +536,7 @@ if (state != playerstates.dead || state != playerstates.debug)
 	state = newstate
 
 //actual movement
-if (state != playerstates.golfstop && state != playerstates.dead && state != playerstates.hangglide && state != playerstates.debug)
+if (state != playerstates.golfstop && state != playerstates.dead && state != playerstates.hangglide && state != playerstates.debug && state != playerstates.elevate)
 {
 	var accel
 	if abs(hsp) >= walkspeed && (hsp * sign(hsp)) < (yearnedhsp * sign(hsp)) && !global.inv && char == "C" //cotton's gradual run
@@ -538,61 +553,59 @@ if (state != playerstates.golfstop && state != playerstates.dead && state != pla
 	else if (yearnedhsp < hsp)
 		hsp -= accel
 }
-
+// hang glider! Implemented Entirely by ME! YAYSUU!
+if (state == playerstates.hangglide)
+{
+	facingdirection = hangglidedir
+	var magicnumberithink = 8
+	if (char == "T")
+		magicnumberithink = 12
+	visualrotation = clamp(visualrotation+((key_up-key_down)*(magicnumberithink-abs(hsp))*0.5*hangglidedir),-45,30) // Sonic Rivals 2 my beloved
+	var yearnedvsp = (-visualrotation/4)*hangglidedir
+	if yearnedvsp>vsp
+		vsp+=0.5
+	else if yearnedvsp<vsp
+		vsp-=0.5
+	if (char == "T")
+		yearnedhsp = (facingdirection * 8)
+	else
+		yearnedhsp = (facingdirection * 5)
+	if yearnedhsp>hsp
+		hsp+=0.5
+	else if yearnedhsp<hsp
+		hsp-=0.5
+	if (key_jumpp || place_meeting(x+(facingdirection*8),y,obj_wallsoap))
+	{
+		event_user(2)
+		audio_play_sound(snd_jump,1,false,global.sndvol)
+		vsp=jmp
+		newstate=playerstates.bounce
+		state=playerstates.bounce
+		//hsp=facingdirection*20
+		visualrotation=0
+	}
+	else if amiwalled(hsp)
+	{
+		if char="Y"
+		{
+			hsp=-hsp
+		}
+		else if char="T"
+		{
+			visualrotation=-visualrotation
+			hangglidedir=-hangglidedir
+			facingdirection = hangglidedir
+		}
+	}
+}
 //set mask
 hascollision = true
-if (state == playerstates.dead) || (state == playerstates.debug)
+if (state == playerstates.dead) || (state == playerstates.debug) || (state == playerstates.elevate)
     hascollision = false
 else if (state == playerstates.crouch || state == playerstates.slide)
     mask_index = spr_crouchcollisionmask
 else
     mask_index = spr_collisionmask
-// hang glider! Implemented Entirely by ME! YAYSUU!
-if (state == playerstates.hangglide)
-{
-	facingdirection = hangglidedir
-	visualrotation = clamp(visualrotation+(key_up-key_down)*(8-hsp)*0.5*hangglidedir,-30,30) // Sonic Rivals 2 my beloved
-	var yearnedvsp = (-visualrotation/4)*hangglidedir
-	if yearnedvsp>vsp
-	{
-		vsp+=0.5
-	}
-	else if yearnedvsp<vsp
-	{
-		vsp-=0.5
-	}
-	yearnedhsp = (facingdirection * 5) + (vsp * 0.5)
-	if yearnedhsp>hsp
-	{
-		hsp+=0.5
-	}
-	if yearnedhsp<hsp
-	{
-		hsp-=0.5
-	}
-	if amiwalled(hsp)
-	{
-		if char="Y"
-		{
-			yearnedhsp=-yearnedhsp
-			hsp=-hsp
-		}
-		if char="T"
-		{
-			visualrotation=-visualrotation
-			hangglidedir=-hangglidedir
-		}
-	}
-	if key_jumpp
-	{
-		audio_play_sound(snd_jump,1,false,global.sndvol)
-		vsp=jmp
-		newstate=playerstates.bounce
-		state=playerstates.bounce
-		hsp=facingdirection*20
-		visualrotation=0
-	}
-}
 if (state == playerstates.debug)
 {
 	image_xscale = 1
@@ -609,9 +622,9 @@ if (state == playerstates.debug)
 		}
 		else if (key_dashp)
 		{
-			audio_play_sound(snd_balloonpop, 1, false, global.sndvol)
-			state = playerstates.normal
-			newstate = playerstates.normal
+			scr_debugmessage("deleting " + object_get_name(previousspawnedobject.object_index))
+			instance_destroy(previousspawnedobject)
+			previousspawnedobject = -1
 		}
 	}
 	else
@@ -631,6 +644,7 @@ if (state == playerstates.debug)
 			with (instance_create_depth(x, y, depth, selecteddebugobject))
 			{
 				//set default values for certain objects so that you can use them
+				scr_debugmessage("spawning " + object_get_name(object_index))
 				switch (object_index)
 				{
 					case obj_conveyor:
@@ -651,7 +665,10 @@ if (state == playerstates.debug)
 						break;
 					case obj_devnote:
 					case obj_inleveltext:
-						text = choose("i'm the grass man, oh man!", "lorem pissum", "random text!", "skee... hahaha")
+						text = choose("i'm the grass man, oh man!", "lorem pissum", "random text!", "skee... hahaha", "titty boob huge fuck,")
+						break;
+					case obj_debugmessage:
+						messagetext = choose("i'm the grass man, oh man!", "lorem pissum", "random text!", "skee... hahaha", "titty boob huge fuck,")
 						break;
 					case obj_hintnew:
 						hintsound = snd_hfail
@@ -663,6 +680,32 @@ if (state == playerstates.debug)
 					case obj_interactwarp:
 						warproom = room
 						warptype = loadtype.nextroom
+						break;
+					case obj_backsolid:
+						isbackground = true
+						break;
+					case obj_characterbutton:
+						if (other.char == "Y")
+						{
+							sprite_index = spr_teddylifeicon
+							mychar = "T"
+						}
+						else
+							mychar = "Y"
+						break;
+					case obj_button:
+						myname = "FUCK!"
+						myfunc = function()
+						{
+						    scr_debugmessage("a function when pressed")
+						    scr_debugmessage("hi this object runs")
+						}
+						break;
+					case obj_varbutton:
+						myvar = choose("checkpoint", "showcollision", "inboss", "inhub", "bobcat", "godmode", "quickmenu", "skibispin")
+						break;
+					case obj_pianokey:
+						pitch = random_range(1,2)
 						break;
 				}
 				other.previousspawnedobject = id
@@ -936,7 +979,12 @@ switch (state)
 				if (idletime > 600)
 					newsprite = playersprites[playersprite.wait]
 				else
-					newsprite = playersprites[playersprite.idle]
+				{
+					if (key_up && !showarrow)
+						newsprite = playersprites[playersprite.lookahead]
+					else
+						newsprite = playersprites[playersprite.idle]
+				}
 			}
 			else if (abs(hsp) > walkspeed)
 				newsprite = playersprites[playersprite.run]

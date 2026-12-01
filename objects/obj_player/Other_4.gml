@@ -52,6 +52,8 @@ if (global.inlevel) && (!isotherplayer || (isotherplayer && global.multiplayer))
 				whooshcolor = #FFF1E8
 			if global.levelloadtype == loadtype.newlevel
 			{
+				global.combo = 0
+				global.combometer = 0
 				global.checkpoint = false
 				if issecondplayer != isotherplayer
 				{
@@ -74,15 +76,25 @@ if (global.inlevel) && (!isotherplayer || (isotherplayer && global.multiplayer))
 	}
 	else
 	{
-		if isotherplayer && instance_exists(obj_spawn_p2)
+		/*if isotherplayer && instance_exists(obj_spawn_p2)
+		{
+			x = obj_spawn_p2.x
+			y = obj_spawn_p2.y
+			scr_layerobjects()
+		}*/
+		
+		x = obj_spawn.x
+		y = obj_spawn.y
+	}
+	if isotherplayer
+	{
+		if (instance_exists(obj_spawn_p2))
 		{
 			x = obj_spawn_p2.x
 			y = obj_spawn_p2.y
 		}
-		x = obj_spawn.x // removed x offset because teddy gets stuck in walls
-		y = obj_spawn.y
 	}
-	if !isotherplayer
+	else
 	{
 		obj_camera.x = x
 		obj_camera.y = y

@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_ghost1",
-    "path":"sprites/spr_ghost1/spr_ghost1.yy",
+    "name":"spr_ghost3",
+    "path":"sprites/spr_ghost3/spr_ghost3.yy",
   },
   "spriteMaskId":{
     "name":"spr_smallcollisionmask_air",

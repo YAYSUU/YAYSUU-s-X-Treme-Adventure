@@ -1,7 +1,9 @@
 {
   "$GMObject":"",
   "%Name":"obj_backplate",
-  "eventList":[],
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
   "name":"obj_backplate",
   "overriddenProperties":[],
@@ -9,7 +11,10 @@
     "name":"uncommom",
     "path":"folders/Objects/levelobjs/lvlassets/uncommom.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_backfader",
+    "path":"objects/obj_backfader/obj_backfader.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

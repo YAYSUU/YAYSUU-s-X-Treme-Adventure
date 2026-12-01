@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"snd_ambient_chillfields",
+  "audioGroupId":{
+    "name":"ambience",
+    "path":"audiogroups/ambience",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":58.514286,
+  "exportDir":"",
+  "name":"snd_ambient_chillfields",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"snd_ambient_chillfields.mp3",
+  "volume":1.0,
+}

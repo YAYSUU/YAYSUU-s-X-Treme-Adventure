@@ -1,6 +1,7 @@
 settings_init()
 audio_group_load(trialmenu)
 audio_group_load(voicelines)
+audio_group_load(ambience)
 window_enable_borderless_fullscreen(true)
 global.menurepeat_delay=15
 global.menurepeat_holddelay=7
@@ -23,6 +24,8 @@ fullscreen = window_get_fullscreen()
 global.char = "Y"
 global.p2char = "T" // SO LONG, USELESS FUNCTIONS!
 global.currentsong = -1
+global.currentsongplay = -1
+global.ambiencesound = -1
 global.cutscenestate = 0
 global.jumpscare = false
 global.debugmessage = ""
@@ -52,11 +55,10 @@ global.bobcat = false
 global.godmode = false
 global.quickmenu = false
 global.invertskin = false
-if os_type=os_android
-	global.mobile = true
-else 
-	global.mobile = false
+global.mobile = (os_type == os_android)
 global.multiplayer = false
+global.skin = 0
+global.extras = false
 windowtimer = 0
 windowname = ""
 newwindowname = ""
@@ -102,6 +104,7 @@ instance_create_depth(0,0, 100, obj_pause)
 instance_create_depth(0,0, 100, obj_persistentachchecker)
 randomize()
 
-global.indev = true
+global.indev = false
 global.prevroom = room_initbruv
+texture_debug_messages(global.indev)
 room_goto(room_fclogo)

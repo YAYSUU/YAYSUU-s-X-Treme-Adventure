@@ -11,5 +11,7 @@ if uwt>0
 	uwt--
 else {
 	sprite_index=spr_logo
-	scr_windowtitle("YAYSUU's X-Treme Adventure!")
+	y=160+sin(current_time / 170)*4 // thanks onsku!!!
 }
+if uwt=1
+	scr_windowtitle("YAYSUU's X-Treme Adventure!")

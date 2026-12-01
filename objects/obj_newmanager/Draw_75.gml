@@ -1,9 +1,9 @@
-if global.jumpscare=true
+if global.jumpscare
 	draw_sprite(spr_uncanny_jumpscare,0,0,0)
-draw_set_color(c_black)
-draw_rectangle(0,0,-10000,480,false)
-draw_rectangle(display_get_gui_width,0,10000+display_get_gui_width,480,false)
-draw_set_color(c_white)
+//draw_set_color(c_black)
+//draw_rectangle(0,0,-10000,480,false)
+//draw_rectangle(display_get_gui_width,0,10000+display_get_gui_width,480,false)
+//draw_set_color(c_white)
 if window_get_fullscreen() && global.borders && !inwidescreen()
 {
 	switch room
@@ -46,17 +46,11 @@ if window_get_fullscreen() && global.borders && !inwidescreen()
 	}
 }
 with (obj_options_controls_distance)
-{
 	event_perform(ev_draw,ev_gui)
-}
 with (obj_mobilecontrols)
-{
 	event_perform(ev_draw,ev_gui)
-}
 with (obj_texttest)
-{
 	event_perform(ev_draw,ev_gui)
-}
 with (obj_fadeblack)
 {
 	gpu_set_blendmode(bm_subtract)
@@ -80,5 +74,6 @@ else
 
 draw_set_valign(fa_top)
 draw_set_font(global.subtitlefont)
-if (windowpos != 1) && global.inlevel=true
-	draw_text_yxa(0, windowpos*windowpos*-32, windowname, "lgray", true)
+//if (windowpos != 1)
+//	draw_text_yxa(0, windowpos*windowpos*-32, windowname, "lgray", true)
+// No more windo titles pleez

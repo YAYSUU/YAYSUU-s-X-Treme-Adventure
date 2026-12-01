@@ -5,16 +5,16 @@ if (!global.inlevel)
 
 if (playertofollow.state != playerstates.dead)
 {
-	if (abs(playertofollow.x - x) > maxvarience || abs(playertofollow.y - y) > maxvarience)
+	/*if (abs(playertofollow.x - x) > maxvarience || abs(playertofollow.y - y) > maxvarience || playertofollow.state == playerstates.elevate)
 	    followtimer = 60
 	else if (playertofollow.hsp == 0 && playertofollow.vsp == 0 && (!dontunfocus))
-	    followtimer--
+	    followtimer--*/
 	if (focusonpointstored != focusonpoint)
 	{
 	    focusonpointstored = focusonpoint
 	    lerpy = 0
 	}
-	if ((followtimer > 0 || focusonpoint) && (!freezecamera))
+	if (!freezecamera)
 	{
 	    if (!focusonpoint)
 	    {
@@ -33,11 +33,11 @@ if (playertofollow.state != playerstates.dead)
 	        y = y * (1 - lerpy) + focuspointy * lerpy
 		}
 	}
-	else
+	/*else
 	{
 	    followtimer = 0
 	    lerpy = 0
-	}
+	}*/
 }
 
 if (playertofollow.state != playerstates.debug)
@@ -53,14 +53,13 @@ if (!focusonpoint)
 {
 	actualcamy += voffset
 	
-	var wantedspeedoffset = 0
-	if (abs(playertofollow.hsp) > global.mainplayer.walkspeed)
-	{
-		wantedspeedoffset = playertofollow.hsp * speedoffsetscale
-	}
+	var wantedspeedoffset = playertofollow.hsp * speedoffsetscale
+	var lookahead = playertofollow.sprite_index = playertofollow.playersprites[playersprite.lookahead]
+	if (lookahead)
+		wantedspeedoffset = 160 * playertofollow.facingdirection
 	
 	var speedoffsetspeed
-	if (abs(wantedspeedoffset) > speedoffset * sign(wantedspeedoffset))
+	if (abs(wantedspeedoffset) > speedoffset * sign(wantedspeedoffset) && !lookahead)
 		speedoffsetspeed = speedoffsetspeedincrease
 	else
 		speedoffsetspeed = speedoffsetspeeddecrease
@@ -76,10 +75,14 @@ if vwobbletimer<2
 {
 	vwobbletimer++
 }
-else if vwobbletimer=2
+else
 {
 	if vshakeoffset>0
-		vshakeoffset--
+	{
+		vshakeoffset -= 3
+		if vshakeoffset<=0
+			vshakeoffset = 0
+	}
 	vwobble=-vwobble
 	vwobbletimer=0
 }

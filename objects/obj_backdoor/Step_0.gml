@@ -1,8 +1,8 @@
 /// @description Insert description here
 // You can write your code in this editor
-if (touchingplayer(x,y, false))
+if (touchingplayer(x,y, 2))
 {
-	global.firstplayertouch.inbackground = true
-	if (global.secondplayertouch != noone)
-		global.secondplayertouch.inbackground = true
+	global.firstplayertouch.showarrow = true
+	if (global.firstplayertouch.key_upp && global.firstplayertouch.grounded)
+		global.firstplayertouch.inbackground = !global.firstplayertouch.inbackground
 }

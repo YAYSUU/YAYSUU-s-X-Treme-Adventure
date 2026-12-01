@@ -1,10 +1,14 @@
 // Script assets have changed for v2.3.0 see
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function collisionupdate_rubble(player){
-	if (player == global.mainplayer)
-		hascollision = true
-	
-	if (!strong || player.char != "Y")
+	hascollision = true
+	if ((player.state == playerstates.hangglide || player.state == playerstates.bounce) && weakahh)
+	{
+		hascollision = false
+		checkoffsetx = player.hsp * 2
+		checkoffsety = player.vsp * 2
+	}
+	else if (!strong || player.char != "Y")
 	{
 		if (!player.vulnerable)
 		{
@@ -16,7 +20,7 @@ function collisionupdate_rubble(player){
 			}
 			else if (player.state == playerstates.bounce)
 			{
-				hascollision = false
+				hascollision = !(player.bbox_right > bbox_left && player.bbox_left < bbox_right && player.bbox_top > bbox_bottom)
 				checkoffsetx = player.hsp * 2
 				checkoffsety = player.vsp * 2
 			}
