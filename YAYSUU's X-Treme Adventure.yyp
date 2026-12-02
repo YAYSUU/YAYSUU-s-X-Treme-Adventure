@@ -87,7 +87,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"YAYSUU's X-Treme Adventure",
   "resources":[
@@ -934,6 +934,7 @@
     {"id":{"name":"spr_suspiciousbush","path":"sprites/spr_suspiciousbush/spr_suspiciousbush.yy",},},
     {"id":{"name":"spr_suspiciouschair","path":"sprites/spr_suspiciouschair/spr_suspiciouschair.yy",},},
     {"id":{"name":"spr_teddy_brake","path":"sprites/spr_teddy_brake/spr_teddy_brake.yy",},},
+    {"id":{"name":"spr_teddy_chrselect_o","path":"sprites/spr_teddy_chrselect_o/spr_teddy_chrselect_o.yy",},},
     {"id":{"name":"spr_teddy_chrselect_ok","path":"sprites/spr_teddy_chrselect_ok/spr_teddy_chrselect_ok.yy",},},
     {"id":{"name":"spr_teddy_chrselect","path":"sprites/spr_teddy_chrselect/spr_teddy_chrselect.yy",},},
     {"id":{"name":"spr_teddy_crouch","path":"sprites/spr_teddy_crouch/spr_teddy_crouch.yy",},},
@@ -1026,6 +1027,7 @@
     {"id":{"name":"spr_yanlifeicon","path":"sprites/spr_yanlifeicon/spr_yanlifeicon.yy",},},
     {"id":{"name":"spr_yaysuu_airdash","path":"sprites/spr_yaysuu_airdash/spr_yaysuu_airdash.yy",},},
     {"id":{"name":"spr_yaysuu_brake","path":"sprites/spr_yaysuu_brake/spr_yaysuu_brake.yy",},},
+    {"id":{"name":"spr_yaysuu_chrselect_o","path":"sprites/spr_yaysuu_chrselect_o/spr_yaysuu_chrselect_o.yy",},},
     {"id":{"name":"spr_yaysuu_chrselect_ok","path":"sprites/spr_yaysuu_chrselect_ok/spr_yaysuu_chrselect_ok.yy",},},
     {"id":{"name":"spr_yaysuu_chrselect","path":"sprites/spr_yaysuu_chrselect/spr_yaysuu_chrselect.yy",},},
     {"id":{"name":"spr_yaysuu_crouch","path":"sprites/spr_yaysuu_crouch/spr_yaysuu_crouch.yy",},},
