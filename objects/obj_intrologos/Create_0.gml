@@ -3,7 +3,7 @@
 if room=room_fclogo
 {
 	sprite_index=spr_fclogo
-	nextroom=room_sagelogo
+	nextroom=room_titlescreen
 }
 if room=room_sagelogo
 {

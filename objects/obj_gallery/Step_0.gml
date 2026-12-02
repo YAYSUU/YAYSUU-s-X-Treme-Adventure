@@ -8,8 +8,8 @@ if global.key_rightp
 		image_index=0
 	else {
 		image_index++
-		audio_play_sound(snd_pageflip,1,false,global.sndvol)
 	}
+	audio_play_sound(snd_pageflip,1,false,global.sndvol)
 }
 if global.key_leftp
 {
@@ -17,9 +17,11 @@ if global.key_leftp
 		image_index=image_number-1
 	else {
 		image_index--
-		audio_play_sound(snd_pageflip,1,false,global.sndvol)
 	}
+	audio_play_sound(snd_pageflip,1,false,global.sndvol)
 }
+if global.key_upp
+	hidehud=!hidehud
 else if global.key_dash || global.key_start || (global.inputtype=3 && keyboard_check_pressed(vk_backspace))
 {
 	goback=true
