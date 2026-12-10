@@ -76,13 +76,7 @@ if (selected)
 			if global.arcade
 				loadnewstage(3,room_tutorial)
 			else {
-				if currentstage=room_intro
-				{
-					global.lives=3
-					loadroom(room_intro, loadtype.menu)
-				}
-				else
-					loadnewstage(savelives[charlife],currentstage)
+				loadroom(room_savemenu, loadtype.menu)
 			}
 		}
 		else {
@@ -96,16 +90,16 @@ if (selected)
 		}
 	}
 }
-if global.key_runp && !global.trial && !global.arcade && !instance_exists(obj_notification) && !selected
-{
-	with instance_create_depth(0,0,depth-1,obj_notification)
-	{
-		text="Are you sure you want to delete save data for "+other.charname+"?"
-		color="red"
-		choicer=true
-		notifid=1
-	}
-}
+//if global.key_runp && !global.trial && !global.arcade && !instance_exists(obj_notification) && !selected
+//{
+//	with instance_create_depth(0,0,depth-1,obj_notification)
+//	{
+//		text="Are you sure you want to delete save data for "+other.charname+"?"
+//		color="red"
+//		choicer=true
+//		notifid=1
+//	}
+//}
 else if !instance_exists(obj_notification)
 {
 	if ((global.key_menuaccept) || (global.p2_key_menuaccept && global.multiplayer)) && !selected
@@ -133,11 +127,11 @@ else if !instance_exists(obj_notification)
 				scr_setupcharacter(global.char, global.skin)
 		}
 	}
-	if ((global.p2_key_menuaccept || global.p2_key_jump) && !global.multiplayer && !global.mobile && (global.trial || global.arcade))
-	{
-		global.multiplayer=true
-		audio_play_sound(snd_confirm,1,false,global.sndvol)
-	}
+	//if ((global.p2_key_menuaccept || global.p2_key_jump) && !global.multiplayer && !global.mobile && (global.trial || global.arcade))
+	//{
+	//	global.multiplayer=true
+	//	audio_play_sound(snd_confirm,1,false,global.sndvol)
+	//}
 	else if global.key_menuquit
 	{
 		if !selected
@@ -177,15 +171,15 @@ else if !instance_exists(obj_notification)
 			chos--
 		chos2=chos=1 ? 2 : 1
 	}
-	else if ((global.key_upp) || (global.key_downp)) && !selected && !global.trial
-	{
-		global.arcade=!global.arcade
-		if !global.arcade
-		{
-			global.multiplayer=false
-		}
-		audio_play_sound(snd_move,1,false,global.sndvol)
-	}
+	//else if ((global.key_upp) || (global.key_downp)) && !selected && !global.trial
+	//{
+	//	global.arcade=!global.arcade
+	//	if !global.arcade
+	//	{
+	//		global.multiplayer=false
+	//	}
+	//	audio_play_sound(snd_move,1,false,global.sndvol)
+	//}
 	/*else if global.key_upp
 	{
 		audio_play_sound(snd_move,1,false,global.sndvol)

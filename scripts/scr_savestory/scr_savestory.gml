@@ -4,7 +4,7 @@ function savestory(stageprogress){
 	if global.arcade || cheatsing()
 		return;
 	ini_open("savedata.ini")
-	var characterfile = "file" + global.char
+	var characterfile = "file" + global.char + string(global.slot)
 	var allclear = (ini_read_real(characterfile,"stage",0)=6)
 	ini_write_real(characterfile,"lives",global.lives)
 	ini_write_real(characterfile,"stage",allclear ? 6 : stageprogress)
@@ -13,4 +13,49 @@ function savestory(stageprogress){
 	ini_write_real(characterfile,"year",date_get_year(date_current_datetime()))
 	global.score=0
 	ini_close()
+}
+function getsaveinfo(stage){
+	switch stage
+	{
+		case 0:
+		currentstage=room_intro
+		lvlname="EMPTY"
+		gameprogress=0
+		break;
+		case 1:
+		currentstage=room_chillfields_1
+		lvlname="Chill Fields Stage 1"
+		gameprogress=4
+		break;
+		case 2:
+		currentstage=room_chillfields_2
+		lvlname="Chill Fields Stage 2"
+		gameprogress=8
+		break;
+		case 3:
+		currentstage=room_chillfields_boss
+		lvlname="Vs. Electrobot"
+		gameprogress=17
+		break;
+		case 4:
+		currentstage=room_mysticmanor_1
+		lvlname="Mystic Manor Stage 1"
+		gameprogress=25
+		break;
+		case 5:
+		currentstage=room_mysticmanor_2
+		lvlname="Mystic Manor Stage 2"
+		gameprogress=33
+		break;
+		case 6:
+		currentstage=room_househub
+		lvlname="ALL CLEAR"
+		gameprogress=100
+		break;
+		default:
+		currentstage=room_jasperror
+		lvlname="???"
+		gameprogress=404
+		break;
+	}
 }

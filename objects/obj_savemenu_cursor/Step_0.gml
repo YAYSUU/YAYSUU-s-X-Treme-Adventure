@@ -1,0 +1,70 @@
+if global.key_down && !instance_exists(obj_notification)
+{
+	dedede++
+	if dedede >= global.menurepeat_delay && dedede % global.menurepeat_holddelay == 0
+	{
+		chos++
+		audio_play_sound(snd_move,1,false,global.sndvol)	
+	}
+} else if global.key_up && !instance_exists(obj_notification)
+{
+	dedede++
+	if dedede >= global.menurepeat_delay && dedede % global.menurepeat_holddelay == 0
+	{
+		chos--
+		audio_play_sound(snd_move,1,false,global.sndvol)
+	}
+} else {
+	dedede = 0
+}
+
+if global.key_upp && selected=false
+{
+	chos--
+	audio_play_sound(snd_move,1,false,global.sndvol)
+}
+else if global.key_downp && selected=false
+{
+	chos++
+	audio_play_sound(snd_move,1,false,global.sndvol)
+}
+
+lastitem = 2
+if chos > lastitem chos = 0 else if chos < 0 chos = lastitem
+switch (chos)
+{
+	case 0:
+		y=32
+		break
+	case 1:
+		y=160
+		break
+	case 2:
+		y=288
+		break
+}
+if (global.key_menuaccept) && selected=false
+{
+	global.slot=chos
+	ini_open("savedata.ini")
+	var characterfile = "file" + global.char + string(global.slot)
+	savestage = ini_read_real(characterfile, "stage", 0)
+	savelives = ini_read_real(characterfile, "lives", 3)
+	ini_close()
+	nextroom=room_worldmap // PRACEHOLDUH!
+	image_alpha=1
+	image_speed=1
+	delay=60 
+	selected=true
+	audio_play_sound(snd_confirm,1,false,global.sndvol)
+}
+if global.key_menuquit
+{
+	audio_stop_all()
+	audio_play_sound(snd_nahnvm,1,false,global.sndvol)
+	loadroom(room_charselect, loadtype.menu)
+}
+if delay>0 && !global.quickmenu
+	delay--
+else if selected=true && !obj_fadeblack.fading
+	loadroom(room_worldmap, loadtype.menu)

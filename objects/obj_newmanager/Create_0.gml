@@ -23,6 +23,7 @@ p2axislv = gamepad_axis_value(global.p2_controlslot,gp_axislv)
 fullscreen = window_get_fullscreen()
 global.char = "Y"
 global.p2char = "T" // SO LONG, USELESS FUNCTIONS!
+global.slot = 0
 global.currentsong = -1
 global.currentsongplay = -1
 global.ambiencesound = -1

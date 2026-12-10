@@ -1,0 +1,1 @@
+scr_windowtitle("Choose your destiny.")
