@@ -21,5 +21,4 @@
 //draw_set_font(global.font)
 //draw_set_valign(fa_top)
 //draw_set_halign(fa_center)
-draw_text(320,416,string(selected))
 //draw_set_font(global.subtitlefont)

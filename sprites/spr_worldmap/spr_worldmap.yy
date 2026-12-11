@@ -81,8 +81,8 @@
   "swatchColours":null,
   "swfPrecision":0.5,
   "textureGroupId":{
-    "name":"Default",
-    "path":"texturegroups/Default",
+    "name":"menu_map",
+    "path":"texturegroups/menu_map",
   },
   "type":0,
   "VTile":false,

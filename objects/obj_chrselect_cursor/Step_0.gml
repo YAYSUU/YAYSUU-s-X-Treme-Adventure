@@ -100,7 +100,7 @@ if (selected)
 //		notifid=1
 //	}
 //}
-else if !instance_exists(obj_notification)
+if !instance_exists(obj_notification)
 {
 	if ((global.key_menuaccept) || (global.p2_key_menuaccept && global.multiplayer)) && !selected
 	{
