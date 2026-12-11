@@ -127,14 +127,16 @@ else if !instance_exists(obj_notification)
 				scr_setupcharacter(global.char, global.skin)
 		}
 	}
-	//if ((global.p2_key_menuaccept || global.p2_key_jump) && !global.multiplayer && !global.mobile && (global.trial || global.arcade))
-	//{
-	//	global.multiplayer=true
-	//	audio_play_sound(snd_confirm,1,false,global.sndvol)
-	//}
 	else if global.key_menuquit
 	{
-		if !selected
+		if selected
+		{
+			selected=false
+			delay=0
+			audio_stop_sound(snd_yaysuuselect)
+			audio_stop_sound(snd_teddyselect)
+		}
+		else
 		{
 			if global.extras
 			{
@@ -143,13 +145,6 @@ else if !instance_exists(obj_notification)
 			else {
 				loadroom(room_mainmenu, loadtype.menu)
 			}
-		}
-		else if selected
-		{
-			selected=false
-			delay=0
-			audio_stop_sound(snd_yaysuuselect)
-			audio_stop_sound(snd_teddyselect)
 		}
 		audio_play_sound(snd_nahnvm,1,false,global.sndvol)
 	}
