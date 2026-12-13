@@ -4,6 +4,7 @@ if global.inlevel && !global.inhub
 	if (!instance_exists(obj_stageclear)) && (!instance_exists(obj_gameover)) && (!instance_exists(obj_dialoguebox))
 	{
 		draw_set_font(global.font)
+		draw_set_alpha(1)
 		draw_set_halign(fa_left)
 		draw_set_valign(fa_top)
 		var healthheight = 128
