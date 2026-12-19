@@ -13,6 +13,13 @@ if !moving && point!=noone
 	sprite_index=spr_worldmap_cursor_big
 	x=lerp(x,point.x,0.3)
 	y=lerp(y,point.y,0.3)
+	if global.key_menuaccept
+	{
+		instance_create_depth(x,y,depth,obj_worldmap_stageselect)
+		instance_deactivate_object(obj_worldmap_marquee)
+		instance_deactivate_object(self)
+		audio_play_sound(snd_confirm,0,false,global.sndvol)
+	}
 }
 else {
 	sprite_index=spr_worldmap_cursor_small
@@ -26,3 +33,9 @@ else {
 		audio_stop_sound(snd_move_map)
 }
 moving=(abs(global.key_right-global.key_left) || abs(global.key_down-global.key_up))
+if global.key_menuquit
+{
+	audio_stop_all()
+	audio_play_sound(snd_nahnvm,1,false,global.sndvol)
+	loadroom(room_savemenu, loadtype.menu)
+}
