@@ -34,7 +34,10 @@ else
 	draw_text(32,288,"PRECISE TIMER  OFF")
 draw_text(32,320,"RESET ALL DATA")
 draw_text(32,352,"RESET 2 DEFAULT")
+if global.inlevel
+	draw_set_alpha(0.5)
 draw_text(32,384,"CONTROL TEST")
+draw_set_alpha(1)
 draw_text(32,416,"SAVE N QUIT")
 switch chos
 {

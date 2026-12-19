@@ -51,7 +51,10 @@ if (global.key_menuaccept) && selected=false
 	savestage = ini_read_real(characterfile, "stage", 0)
 	savelives = ini_read_real(characterfile, "lives", 3)
 	ini_close()
-	nextroom=room_worldmap // PRACEHOLDUH!
+	if savestage=0
+		nextroom=room_intro
+	else
+		nextroom=room_worldmap
 	image_alpha=1
 	image_speed=1
 	delay=60 

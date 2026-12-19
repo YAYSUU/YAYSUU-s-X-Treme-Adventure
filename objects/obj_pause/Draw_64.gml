@@ -9,12 +9,14 @@ if global.pause
 		//draw_set_color(c_white)
 		draw_sprite(pausespr,0,0,0)
 		draw_set_alpha(0.5)
-		draw_sprite_tiled(spr_thisisntthelvlselectbg,0,scroll,scroll)
+		draw_sprite_tiled(inoptions? spr_optionsbg : spr_thisisntthelvlselectbg,0,scroll,scroll)
 		draw_set_alpha(1)
 		/*draw_set_color(c_black)
 		draw_rectangle(0,0,-10000,480,false)
 		draw_rectangle(display_get_gui_width,0,10000+display_get_gui_width,480,false)
 		draw_set_color(c_white)*/
+		if inoptions
+			return
 		draw_sprite(spr_paused,0,192,128)
 		draw_sprite(spr_resume,0,160,224)
 		if room=room_househub || room=room_househub_extra || global.lives<=1
@@ -39,7 +41,7 @@ if global.pause
 			draw_line(641,0,641,480)
 		}*/
 		draw_set_alpha(0.5)
-		draw_sprite_tiled(spr_thisisntthelvlselectbg,0,scroll,scroll)
+		draw_sprite_tiled(inoptions ? spr_optionsbg : spr_thisisntthelvlselectbg,0,scroll,scroll)
 		draw_set_alpha(1)
 		/*draw_set_color(c_black)
 		draw_rectangle(0,0,-10000,480,false)
@@ -47,6 +49,12 @@ if global.pause
 		draw_rectangle(0,-10480,display_get_gui_width,0,false)
 		draw_rectangle(0,480,display_get_gui_width,10480,false)
 		draw_set_color(c_white)*/
+		if inoptions
+		{
+			with obj_options_parent
+				event_perform(ev_draw,ev_gui)
+			return
+		}
 		draw_sprite(spr_paused,0,display_get_gui_width()/2,128)
 		draw_set_font(global.font)
 		draw_set_halign(fa_center)
@@ -57,9 +65,10 @@ if global.pause
 			draw_set_alpha(1)
 		draw_text(display_get_gui_width()/2,256,"RETRY")
 		draw_set_alpha(1)
-		draw_text(display_get_gui_width()/2,288,"QUIT")
+		draw_text(display_get_gui_width()/2,288,"OPTIONS")
+		draw_text(display_get_gui_width()/2,320,"QUIT")
 		draw_set_color(c_white)
 		draw_set_halign(fa_left)
-		draw_sprite(spr_menucursor,0,display_get_gui_width()/2-(32*4),224 + cursor * 32)
+		draw_sprite(spr_menucursor,0,display_get_gui_width()/2-(32*5),224 + cursor * 32)
 	}
 }

@@ -63,6 +63,8 @@ if (global.pause)
 		scroll = 0
 	if !(global.inputtype = 3) // NOW, YOU CAN INPUTS!
 	{
+		if inoptions
+			return
 		if (global.key_upp || global.p2_key_upp)
 		{
 			cursor--
@@ -73,7 +75,7 @@ if (global.pause)
 			cursor++
 			audio_play_sound(snd_move,1,false,global.sndvol)
 		}
-		cursor=clamp(cursor,0,2)
+		cursor=clamp(cursor,0,3)
 		
 		if (global.key_jumpp || global.p2_key_jumpp)
 		{
@@ -101,6 +103,12 @@ if (global.pause)
 					}
 					break;
 				case 2:
+					inoptions=true
+					instance_create_depth(x,y,depth,obj_options)
+					audio_play_sound(snd_confirm,1,false,global.sndvol)
+					audio_play_sound(mus_options,1,true,global.musvol)
+					break;
+				case 3:
 					global.checkpoint=false
 					audio_play_sound(snd_confirm,1,false,global.sndvol)
 					if global.multiplayer && global.mainplayer.issecondplayer
@@ -118,13 +126,7 @@ if (global.pause)
 						with (global.mainplayer)
 							scr_setupcharacter(global.char, 0)
 					}
-					if global.trial
-						if isextrastage()
-							loadroom(room_extrastages, loadtype.menu)
-						else
-							loadroom(room_trialmenu, loadtype.menu)
-					else
-						loadroom(room_mainmenu, loadtype.menu)
+					loadroom(room_worldmap, loadtype.menu)
 					break;
 			}
 		}
@@ -133,10 +135,13 @@ if (global.pause)
 	{
 		virtual_key_add(160,224,64,64,vk_f5)
 		virtual_key_add(288,224,64,64,vk_f6)
-		virtual_key_add(416,224,64,64,vk_f7)
+		virtual_key_add(416,224,64,64,vk_f8)
 		resumekey=keyboard_check_pressed(vk_f5)
 		retrykey=keyboard_check_pressed(vk_f6)
-		quitkey=keyboard_check_pressed(vk_f7)
+		optionkey=keyboard_check_pressed(vk_f7)
+		quitkey=keyboard_check_pressed(vk_f8)
+		if inoptions
+			return
 		if resumekey
 		{
 			global.pause = false
@@ -161,6 +166,14 @@ if (global.pause)
 		if retrykey && (room=room_househub || room=room_househub_extra || global.lives=1)
 		{
 			audio_play_sound(snd_nicetry,1,false,global.sndvol)
+		}
+		if optionkey
+		{
+			inoptions=true
+			instance_create_depth(x,y,depth,obj_options)
+			instance_activate_object(obj_mobilecontrols)
+			audio_play_sound(snd_confirm,1,false,global.sndvol)
+			audio_play_sound(mus_options,1,true,global.musvol)
 		}
 		if quitkey
 		{

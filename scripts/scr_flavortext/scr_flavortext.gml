@@ -25,7 +25,10 @@ function opt_flavortext(){
 		case 9:
 		return "REVERT ALL OPTIONS TO DEFAULT"
 		case 10:
-		return "EXPERIMENT WITH CONTROLS USING YAYSUU AND TEDDY"
+		if global.inlevel
+			return "YOU ARE ALREADY IN A STAGE. YOU CANNOT EXPERIMENT NOW"
+		else
+			return "EXPERIMENT WITH CONTROLS USING YAYSUU AND TEDDY"
 		case 11:
 		return "SAVE ALL CHANGED OPTIONS AND RETURN TO GAME"
 	}

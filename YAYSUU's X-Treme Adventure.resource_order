@@ -192,6 +192,7 @@
     {"name":"obj_npc_vip5","order":21,"path":"objects/obj_npc_vip5/obj_npc_vip5.yy",},
     {"name":"obj_options_controls_distance","order":28,"path":"objects/obj_options_controls_distance/obj_options_controls_distance.yy",},
     {"name":"obj_options_controls","order":27,"path":"objects/obj_options_controls/obj_options_controls.yy",},
+    {"name":"obj_options_parent","order":38,"path":"objects/obj_options_parent/obj_options_parent.yy",},
     {"name":"obj_options_volume","order":31,"path":"objects/obj_options_volume/obj_options_volume.yy",},
     {"name":"obj_options","order":15,"path":"objects/obj_options/obj_options.yy",},
     {"name":"obj_optionsbutton","order":3,"path":"objects/obj_optionsbutton/obj_optionsbutton.yy",},

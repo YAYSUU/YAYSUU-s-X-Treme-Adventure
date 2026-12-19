@@ -65,19 +65,19 @@ switch chos
 		if (global.key_rightp)
 			global.musvol+=0.02
 		global.musvol+=0.01
-		audio_sound_gain(global.currentsong,(round(global.musvol / 0.05) * 0.05))
+		audio_sound_gain(mus_options,(round(global.musvol / 0.05) * 0.05))
 	}
 	else if global.key_left
 	{
 		if (global.key_leftp)
 			global.musvol-=0.02
 		global.musvol-=0.01
-		audio_sound_gain(global.currentsong,(round(global.musvol / 0.05) * 0.05))
+		audio_sound_gain(mus_options,(round(global.musvol / 0.05) * 0.05))
 	}
 	else
 	{
 		global.musvol = round(global.musvol / 0.05) * 0.05
-		audio_sound_gain(global.currentsong,global.musvol)
+		audio_sound_gain(mus_options,global.musvol)
 	}
 	global.musvol=clamp(global.musvol,0,1)
 	break;

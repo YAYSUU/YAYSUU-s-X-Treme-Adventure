@@ -67,7 +67,7 @@ else if display == 5
 }
 else if (!obj_fadeblack.fading)
 {
-	if global.key_dashp && global.trial
+	if global.key_dashp
 	{
 		audio_stop_all()
 		audio_play_sound(snd_confirm,1,false,global.sndvol)

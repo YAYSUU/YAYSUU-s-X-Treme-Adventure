@@ -14,7 +14,10 @@
     "name":"menus",
     "path":"folders/Objects/menus.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_options_parent",
+    "path":"objects/obj_options_parent/obj_options_parent.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

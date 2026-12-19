@@ -3,6 +3,7 @@
 global.pause=false
 cursor=0
 scroll=0
+inoptions=false
 resumekey=false
 retrykey=false
 quitkey=false

@@ -131,11 +131,17 @@ switch chos
 	case 10:
 	if global.key_menuaccept
 	{
-		audio_play_sound(snd_confirm,1,false,global.sndvol)
-		global.multiplayer= !(global.mobile)
-		global.char = "Y"
-		global.p2char = "T"
-		loadnewstage(420, room_options_test)
+		if global.inlevel
+			audio_play_sound(snd_nicetry,0,false)
+		else {
+			audio_play_sound(snd_confirm,1,false,global.sndvol)
+			global.multiplayer= !(global.mobile)
+			global.char = "Y"
+			global.p2char = "T"
+			with (global.mainplayer)
+				scr_setupcharacter(global.char, global.skin)
+			loadnewstage(420, room_options_test)
+		}
 	}
 	break;
 	case 11:
@@ -152,7 +158,17 @@ switch chos
 		ini_close()
 		audio_stop_sound(mus_options)
 		audio_play_sound(snd_confirm,1,false,global.sndvol)
-		loadroom(room_mainmenu, false)
+		if global.inlevel
+		{
+			instance_destroy()
+			obj_pause.inoptions=false
+			global.pause = false
+			audio_play_sound(snd_confirm,1,false,global.sndvol)
+			audio_resume_all()
+			instance_activate_all()
+		}
+		else
+			loadroom(room_mainmenu, false)
 	}
 	break;
 }
@@ -170,5 +186,12 @@ if global.key_menuquit
 	window_set_size(640*global.screenscale,480*global.screenscale)
 	audio_stop_sound(mus_options)
 	audio_play_sound(snd_nahnvm,1,false,global.sndvol)
-	loadroom(room_mainmenu, false)
+	if global.inlevel
+	{
+		instance_destroy()
+		obj_pause.inoptions=false
+		instance_deactivate_object(obj_mobilecontrols)
+	}
+	else
+		loadroom(room_mainmenu, false)
 }

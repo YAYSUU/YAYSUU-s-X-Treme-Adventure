@@ -250,6 +250,7 @@
     {"id":{"name":"obj_npc_vip5","path":"objects/obj_npc_vip5/obj_npc_vip5.yy",},},
     {"id":{"name":"obj_options_controls_distance","path":"objects/obj_options_controls_distance/obj_options_controls_distance.yy",},},
     {"id":{"name":"obj_options_controls","path":"objects/obj_options_controls/obj_options_controls.yy",},},
+    {"id":{"name":"obj_options_parent","path":"objects/obj_options_parent/obj_options_parent.yy",},},
     {"id":{"name":"obj_options_volume","path":"objects/obj_options_volume/obj_options_volume.yy",},},
     {"id":{"name":"obj_options","path":"objects/obj_options/obj_options.yy",},},
     {"id":{"name":"obj_optionsbutton","path":"objects/obj_optionsbutton/obj_optionsbutton.yy",},},
