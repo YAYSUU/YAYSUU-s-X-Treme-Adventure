@@ -46,6 +46,7 @@ if (global.key_start || (global.p2_key_start && global.multiplayer) || (os_is_pa
 	else
 	{
 		audio_resume_all()
+		audio_sound_gain(global.currentsong,global.musvol,0)
 		audio_stop_sound(snd_paused)
 		audio_play_sound(snd_paused,1,false,global.sndvol)
 		instance_activate_all()

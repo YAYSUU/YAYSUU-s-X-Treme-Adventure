@@ -904,6 +904,8 @@
     {"name":"spr_tile_manorroof","order":20,"path":"sprites/spr_tile_manorroof/spr_tile_manorroof.yy",},
     {"name":"spr_tile_options","order":24,"path":"sprites/spr_tile_options/spr_tile_options.yy",},
     {"name":"spr_tile_tutorial","order":6,"path":"sprites/spr_tile_tutorial/spr_tile_tutorial.yy",},
+    {"name":"spr_titlecard_bottomhalf","order":70,"path":"sprites/spr_titlecard_bottomhalf/spr_titlecard_bottomhalf.yy",},
+    {"name":"spr_titlecard_tophalf","order":69,"path":"sprites/spr_titlecard_tophalf/spr_titlecard_tophalf.yy",},
     {"name":"spr_total","order":7,"path":"sprites/spr_total/spr_total.yy",},
     {"name":"spr_trialbutton","order":18,"path":"sprites/spr_trialbutton/spr_trialbutton.yy",},
     {"name":"spr_trialmenubg","order":33,"path":"sprites/spr_trialmenubg/spr_trialmenubg.yy",},

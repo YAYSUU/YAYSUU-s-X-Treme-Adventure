@@ -55,9 +55,11 @@ if (global.key_menuaccept) && selected=false
 		nextroom=room_intro
 	else
 		nextroom=room_worldmap
+	global.savestage=savestage
+	global.lives=savelives
 	image_alpha=1
 	image_speed=1
-	delay=60 
+	delay=60
 	selected=true
 	audio_play_sound(snd_confirm,1,false,global.sndvol)
 }
@@ -70,4 +72,4 @@ if global.key_menuquit
 if delay>0 && !global.quickmenu
 	delay--
 else if selected=true && !obj_fadeblack.fading
-	loadroom(room_worldmap, loadtype.menu)
+	loadroom(nextroom, loadtype.menu)

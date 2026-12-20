@@ -1,9 +1,14 @@
 /// @description yes
 // You can write your code in this editor
-draw_self()
-if !global.borders
+draw_set_alpha(image_alpha)
+if image_alpha>0
 {
-	draw_set_color(c_black)
-	draw_rectangle(640,0,10000,10000,false)
-	draw_set_color(c_white)
+	draw_sprite_tiled(spr_titlecard_tophalf,0,0+xoffset,-128+(128*image_alpha))
+	draw_text_yxa(32,16,charname+" in...","white",true)
+	draw_set_font(global.font)
+	draw_text(32,32,stagename)
+	draw_text_yxa(32,64,actname,"white",true)
+	draw_sprite_tiled(spr_titlecard_bottomhalf,0,0-xoffset,64-(64*image_alpha))
+	draw_text_yxa(32,448,"Mission: Do a placeholder!","white",true)
 }
+draw_set_alpha(1)

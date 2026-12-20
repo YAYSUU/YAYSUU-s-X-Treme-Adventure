@@ -1,32 +1,47 @@
 /// @description which level am i on
 // You can write your code in this editor
 image_alpha=1
-visible = false
+visible = true // FUCK YOU! YOU FUCKIN' DICK.
 x=288 // sorry, this is hardcoded
 y=192
 goawaytime=60
-goawayspeed=0
+xoffset=0
+switch global.char {
+	case "Y":
+	charname="YAYSUU"
+	break;
+	case "T":
+	charname="TEDDY"
+	break;
+}
 switch room {
 	case room_chillfields_1:
-	sprite_index=spr_chillfields1
+	stagename="CHILL FIELDS"
+	actname="Stage 1"
 	break;
 	case room_chillfields_2:
-	sprite_index=spr_chillfields2
+	stagename="CHILL FIELDS"
+	actname="Stage 2"
 	break;
 	case room_mysticmanor_1:
-	sprite_index=spr_mysticmanor1 
+	stagename="MYSTIC MANOR"
+	actname="Stage 1"
 	break;
 	case room_mysticmanor_2:
-	sprite_index=spr_mysticmanor2
+	stagename="MYSTIC MANOR"
+	actname="Stage 2"
 	break;
 	case room_glowstickcity:
-	sprite_index=spr_glowstickcity
+	stagename="GLOWSTICK CITY"
+	actname="from Uncanny Cat Golf"
 	break;
 	case room_tutorial:
-	sprite_index=spr_tutorial
+	stagename="TUTORIAL"
+	actname="Stage"
 	break;
 	case room_chilifields_a:
-	sprite_index=spr_chilifields
+	stagename="CHILI FIELDS"
+	actname="Hard Mode"
 	break;
 	default:
 	image_alpha=0

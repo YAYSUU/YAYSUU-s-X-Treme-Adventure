@@ -994,6 +994,8 @@
     {"id":{"name":"spr_tile_manorroof","path":"sprites/spr_tile_manorroof/spr_tile_manorroof.yy",},},
     {"id":{"name":"spr_tile_options","path":"sprites/spr_tile_options/spr_tile_options.yy",},},
     {"id":{"name":"spr_tile_tutorial","path":"sprites/spr_tile_tutorial/spr_tile_tutorial.yy",},},
+    {"id":{"name":"spr_titlecard_bottomhalf","path":"sprites/spr_titlecard_bottomhalf/spr_titlecard_bottomhalf.yy",},},
+    {"id":{"name":"spr_titlecard_tophalf","path":"sprites/spr_titlecard_tophalf/spr_titlecard_tophalf.yy",},},
     {"id":{"name":"spr_total","path":"sprites/spr_total/spr_total.yy",},},
     {"id":{"name":"spr_trialbutton","path":"sprites/spr_trialbutton/spr_trialbutton.yy",},},
     {"id":{"name":"spr_trialmenubg","path":"sprites/spr_trialmenubg/spr_trialmenubg.yy",},},
