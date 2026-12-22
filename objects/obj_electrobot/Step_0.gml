@@ -129,6 +129,12 @@ switch (state)
 		break;
 	case electrobotstates.spin:
 		hsp = image_xscale * 7
+		if touchingplayer(x, y) // when i said give them a grace period, i didn't mean REMOVE THEIR HURT TOUCH ENTIRELY
+		{
+			global.firstplayertouch.ouchies = true
+			if (global.secondplayertouch != noone)
+				global.secondplayertouch.ouchies = true
+		}
 		if (place_meeting(x + hsp, y, obj_collision))
 		{
 			image_xscale = -image_xscale

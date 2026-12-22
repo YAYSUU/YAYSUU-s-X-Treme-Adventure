@@ -7,6 +7,6 @@ else
 if goawaytime>0
 	goawaytime-=1
 else if goawaytime=0 && image_alpha>0
-	image_alpha-=1/60
+	image_alpha-=1/30
 if image_alpha=0
 	visible = false

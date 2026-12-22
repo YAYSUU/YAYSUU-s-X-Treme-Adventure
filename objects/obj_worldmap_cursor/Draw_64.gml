@@ -34,3 +34,7 @@ if point!=noone
 }
 else
 	flavorstring=" "
+draw_sprite(global.char="Y"? spr_yaysuulifeicon : spr_teddylifeicon,3,32,384)
+draw_text(96,384,global.lives)
+draw_sprite(spr_yaysuucoinicon,0,96,416)
+draw_text(128,416,global.coins)

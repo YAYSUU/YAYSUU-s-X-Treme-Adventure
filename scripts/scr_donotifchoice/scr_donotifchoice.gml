@@ -7,21 +7,22 @@ function donotifchoice(notifid){
 		break;
 		case 1: // story save deletion
 		ini_open("savedata.ini")
-		var filename=""
-		var charlife=obj_chrselect_cursor.charlife
-		if obj_chrselect_cursor.charlife=0
-			filename="fileY"
-		else if obj_chrselect_cursor.charlife=1
-			filename="fileT"
+		var filename="file"+global.char+string(obj_savemenu_cursor.chos)
 		ini_section_delete(filename)
-		obj_chrselect_cursor.savelives[charlife]=ini_read_real(filename,"lives",3)
-		obj_chrselect_cursor.savescore[charlife]=ini_read_real(filename,"score",0)
-		obj_chrselect_cursor.savestage[charlife]=ini_read_real(filename,"stage",0)
-		obj_chrselect_cursor.saveday[charlife]=ini_read_real(filename,"day",0)
-		obj_chrselect_cursor.savemonth[charlife]=ini_read_real(filename,"month",0)
-		obj_chrselect_cursor.saveyear[charlife]=ini_read_real(filename,"year",0)
+		obj_savemenu_cursor.fileinst.savelives=ini_read_real(filename,"lives",3)
+		obj_savemenu_cursor.fileinst.savestage=ini_read_real(filename,"stage",0)
+		obj_savemenu_cursor.fileinst.saveday=ini_read_real(filename,"day",0)
+		obj_savemenu_cursor.fileinst.savemonth=ini_read_real(filename,"month",0)
+		obj_savemenu_cursor.fileinst.saveyear=ini_read_real(filename,"year",0)
 		audio_play_sound(snd_kablooey,1,false,global.sndvol)
 		ini_close()
+		with obj_savemenu_cursor.fileinst
+		{
+			spriteicon=(global.char="Y" ? spr_yaysuulifeicon : spr_teddylifeicon)
+			minispriteicon=(global.char="Y" ? 0 : 1)
+			spriteimag=(savestage>0 ? 3 : 0)
+			getsaveinfo(savestage)
+		}
 		break;
 		case 2: // achievement save deletion
 		audio_play_sound(snd_kablooey,1,false,global.sndvol)

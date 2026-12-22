@@ -18,12 +18,12 @@ if global.key_down && !instance_exists(obj_notification)
 	dedede = 0
 }
 
-if global.key_upp && selected=false
+if global.key_upp && selected=false && !instance_exists(obj_notification)
 {
 	chos--
 	audio_play_sound(snd_move,1,false,global.sndvol)
 }
-else if global.key_downp && selected=false
+else if global.key_downp && selected=false && !instance_exists(obj_notification)
 {
 	chos++
 	audio_play_sound(snd_move,1,false,global.sndvol)
@@ -35,21 +35,25 @@ switch (chos)
 {
 	case 0:
 		y=32
+		fileinst=file_0
 		break
 	case 1:
 		y=160
+		fileinst=file_1
 		break
 	case 2:
 		y=288
+		fileinst=file_2
 		break
 }
-if (global.key_menuaccept) && selected=false
+if (global.key_menuaccept) && !instance_exists(obj_notification) && selected=false
 {
 	global.slot=chos
 	ini_open("savedata.ini")
 	var characterfile = "file" + global.char + string(global.slot)
 	savestage = ini_read_real(characterfile, "stage", 0)
 	savelives = ini_read_real(characterfile, "lives", 3)
+	savecoins = ini_read_real(characterfile, "coins", 0)
 	ini_close()
 	if savestage=0
 		nextroom=room_intro
@@ -57,13 +61,24 @@ if (global.key_menuaccept) && selected=false
 		nextroom=room_worldmap
 	global.savestage=savestage
 	global.lives=savelives
+	global.coins=savecoins
 	image_alpha=1
 	image_speed=1
 	delay=60
 	selected=true
 	audio_play_sound(snd_confirm,1,false,global.sndvol)
 }
-if global.key_menuquit
+if global.key_runp && !instance_exists(obj_notification) && !selected
+{
+	with instance_create_depth(0,0,depth-1,obj_notification)
+	{
+		text="Are you sure you want to delete file "+string(other.chos+1)+" for "+other.charname+"?"
+		color="red"
+		choicer=true
+		notifid=1
+	}
+}
+if global.key_menuquit && !instance_exists(obj_notification)
 {
 	audio_stop_all()
 	audio_play_sound(snd_nahnvm,1,false,global.sndvol)

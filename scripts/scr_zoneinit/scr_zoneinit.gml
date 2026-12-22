@@ -19,7 +19,7 @@ function zoneinit(zoneid){
 		// Fun Dev Room
 		lvlindex[2]=room_dev
 		endlvlindex[2]=room_dev
-		lvlnameindex[2]="Fun Dev Room!"
+		lvlnameindex[2]="FUN DEV ROOM!"
 		actnameindex[2]="YOU SHOULDN'T BE HERE..."
 		lvlsprindex[2]=spr_devroomscroll
 		lvlisboss[2]=false

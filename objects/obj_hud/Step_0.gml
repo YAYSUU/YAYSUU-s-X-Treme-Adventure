@@ -55,6 +55,8 @@ if global.inlevel
 		{
 			if (global.combo>1)
 				showncombobonus=global.combo*50
+			else
+				showncombobonus=0 // WHAT DO YOU MEAN I DIDN'T DO THIS
 			global.combo=0
 			global.scoreadd+=showncombobonus
 		}

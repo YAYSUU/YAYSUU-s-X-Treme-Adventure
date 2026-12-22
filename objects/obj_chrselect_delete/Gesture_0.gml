@@ -6,7 +6,7 @@ if obj_chrselect_cursor.selected=false
 		return;
 	with instance_create_depth(0,0,depth-1,obj_notification)
 	{
-		text="Are you sure you want to delete save data for "+obj_chrselect_cursor.charname+"?"
+		text="Are you sure you want to delete file "+string(obj_savemenu_cursor.chos+1)+" for "+obj_savemenu_cursor.charname+"?"
 		color="red"
 		choicer=true
 		notifid=1

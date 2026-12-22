@@ -1,6 +1,5 @@
-/// @description Insert description here
-// You can write your code in this editor
 instance_destroy()
+instance_destroy(obj_electrobot_bosscutscene1)
 obj_player.image_angle = 0
 obj_player.state = playerstates.normal
 obj_player.newstate = playerstates.normal

@@ -1,5 +1,7 @@
-/// @description Insert description here
-// You can write your code in this editor
+instance_destroy(obj_subtitle_new)
+audio_group_stop_all(voicelines)
+sprite_index=global.mainplayer.playersprites[playersprite.idle]
+x=160
 if stringchr<string_length(bossname)
 {
 	stringchr++

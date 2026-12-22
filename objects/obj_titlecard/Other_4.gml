@@ -4,7 +4,7 @@ image_alpha=1
 visible = true // FUCK YOU! YOU FUCKIN' DICK.
 x=288 // sorry, this is hardcoded
 y=192
-goawaytime=60
+goawaytime=120
 xoffset=0
 switch global.char {
 	case "Y":
