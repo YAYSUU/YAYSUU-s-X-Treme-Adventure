@@ -25,7 +25,7 @@ function zoneinit(zoneid){
 		lvlisboss[2]=false
 	break;
 	case 1: // CHILL FIELDS
-		maxsel=3
+		maxsel=global.savestage<3?global.savestage:3
 		// Tutorial
 		lvlindex[0]=room_tutorial
 		endlvlindex[0]=room_tutorial
@@ -56,7 +56,7 @@ function zoneinit(zoneid){
 		lvlisboss[3]=true
 	break;
 	case 2: // MYSTIC MANOR
-		maxsel=2
+		maxsel=global.savestage<5?global.savestage-3:2
 		// Mystic Manor Stage 1
 		lvlindex[0]=room_mysticmanor_1
 		endlvlindex[0]=room_mysticmanor_1c
@@ -82,12 +82,12 @@ function zoneinit(zoneid){
 	default: // PLACEHOLDER
 		maxsel=0
 		// PLACEHOLDER
-		lvlindex[0]=room_dev
-		endlvlindex[0]=room_dev
+		lvlindex[0]=room_jasperror
+		endlvlindex[0]=room_jasperror
 		lvlnameindex[0]="LOCKED"
-		actnameindex[0]="Stage 0"
-		lvlsprindex[0]=spr_devroomscroll
-		lvlisboss[0]=false
+		actnameindex[0]=""
+		lvlsprindex[0]=spr_lockedscroll
+		lvlisboss[0]=true
 	break;
 	}
 }

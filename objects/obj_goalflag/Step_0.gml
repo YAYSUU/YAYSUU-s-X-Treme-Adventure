@@ -33,10 +33,11 @@ else if endtimer==0 && touched && !winning
 	if (!cheatsing()) && (!global.multiplayer)
 	{
 		ini_open("savedata.ini")
-		if global.score > ini_read_real("records", string(room) + "_score", 0) && !global.inboss
-			ini_write_real("records", string(room) + "_score", global.score)
-		if obj_hud.timer < ini_read_real("records", string(room) + "_time", 359999) && !global.inboss
-			ini_write_real("records", string(room) + "_time", obj_hud.timer)
+		var characterfile = "file"+global.char+string(global.slot)
+		if global.score > ini_read_real(characterfile+"_records", string(room) + "_score", 0) && !global.inboss
+			ini_write_real(characterfile+"_records", string(room) + "_score", global.score)
+		if obj_hud.timer < ini_read_real(characterfile+"_records", string(room) + "_time", 359999) && !global.inboss
+			ini_write_real(characterfile+"_records", string(room) + "_time", obj_hud.timer)
 		ini_close()
 	}
 	audio_stop_all()

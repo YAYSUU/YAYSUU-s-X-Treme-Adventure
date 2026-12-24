@@ -799,6 +799,7 @@
     {"id":{"name":"spr_lifemonitor_yan","path":"sprites/spr_lifemonitor_yan/spr_lifemonitor_yan.yy",},},
     {"id":{"name":"spr_lightcookie_big","path":"sprites/spr_lightcookie_big/spr_lightcookie_big.yy",},},
     {"id":{"name":"spr_lightcookie","path":"sprites/spr_lightcookie/spr_lightcookie.yy",},},
+    {"id":{"name":"spr_lockedscroll","path":"sprites/spr_lockedscroll/spr_lockedscroll.yy",},},
     {"id":{"name":"spr_logo_white","path":"sprites/spr_logo_white/spr_logo_white.yy",},},
     {"id":{"name":"spr_logo","path":"sprites/spr_logo/spr_logo.yy",},},
     {"id":{"name":"spr_lvlselectbg","path":"sprites/spr_lvlselectbg/spr_lvlselectbg.yy",},},

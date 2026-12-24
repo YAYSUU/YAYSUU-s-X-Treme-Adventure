@@ -47,16 +47,15 @@ function donotifchoice(notifid){
 		case 5: // reset records
 		audio_play_sound(snd_kablooey,1,false,global.sndvol)
 		ini_open("savedata.ini")
-		ini_section_delete("records")
+		var characterfile = "file"+global.char+string(global.slot)
+		ini_section_delete(characterfile+"_records")
 		ini_close()
+		if (instance_exists(obj_worldmap_stageselect))
+			obj_worldmap_stageselect.changedlevel=true
 		if (instance_exists(obj_trialmenu))
-		{
 			obj_trialmenu.changedlevel=true
-		}
 		if (instance_exists(obj_extrastages))
-		{
 			obj_extrastages.changedlevel=true
-		}
 		break;
 		case 6: // quit game
 		game_end()

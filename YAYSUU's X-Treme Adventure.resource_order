@@ -716,6 +716,7 @@
     {"name":"spr_lifemonitor_yan","order":9,"path":"sprites/spr_lifemonitor_yan/spr_lifemonitor_yan.yy",},
     {"name":"spr_lightcookie_big","order":11,"path":"sprites/spr_lightcookie_big/spr_lightcookie_big.yy",},
     {"name":"spr_lightcookie","order":10,"path":"sprites/spr_lightcookie/spr_lightcookie.yy",},
+    {"name":"spr_lockedscroll","order":9,"path":"sprites/spr_lockedscroll/spr_lockedscroll.yy",},
     {"name":"spr_logo_white","order":1,"path":"sprites/spr_logo_white/spr_logo_white.yy",},
     {"name":"spr_lvlselectbg","order":27,"path":"sprites/spr_lvlselectbg/spr_lvlselectbg.yy",},
     {"name":"spr_mainmenu_cursor","order":21,"path":"sprites/spr_mainmenu_cursor/spr_mainmenu_cursor.yy",},

@@ -13,12 +13,17 @@ if !moving && point!=noone
 	sprite_index=spr_worldmap_cursor_big
 	x=lerp(x,point.x,0.3)
 	y=lerp(y,point.y,0.3)
-	if global.key_menuaccept
-	{
-		instance_create_depth(x,y,depth,obj_worldmap_stageselect)
-		instance_deactivate_object(obj_worldmap_marquee)
-		instance_deactivate_object(self)
-		audio_play_sound(snd_confirm,0,false,global.sndvol)
+	if global.key_menuaccept 
+ 	{
+		if point.unlocked
+		{
+			instance_create_depth(x,y,depth,obj_worldmap_stageselect)
+			instance_deactivate_object(obj_worldmap_marquee)
+			instance_deactivate_object(self)
+			audio_play_sound(snd_confirm,0,false,global.sndvol)
+		}
+		else
+			audio_play_sound(snd_nahnvm,0,false,global.sndvol)
 	}
 }
 else {

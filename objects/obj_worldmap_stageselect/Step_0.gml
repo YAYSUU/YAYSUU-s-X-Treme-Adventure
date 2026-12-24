@@ -49,9 +49,13 @@ changedlevel = false
 
 if global.key_menuaccept
 {
-	audio_stop_all()
-	audio_play_sound(snd_confirm,1,false,global.sndvol)
-	loadnewstage(global.lives, currentlevel)
+	if currentlevel=room_jasperror
+		audio_play_sound(snd_nicetry,1,false,global.sndvol)
+	else {
+		audio_stop_all()
+		audio_play_sound(snd_confirm,1,false,global.sndvol)
+		loadnewstage(global.lives, currentlevel)
+	}
 }
 else if global.key_menuquit
 {
