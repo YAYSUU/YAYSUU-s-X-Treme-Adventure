@@ -9,8 +9,9 @@ actname=actnameindex[0]
 sprname=lvlsprindex[0]
 bosslvl=lvlisboss[0]
 ini_open("savedata.ini")
-hiscore=ini_read_real("records",string(endlevel)+string("_score"),0)
-timer = ini_read_real("records",string(endlevel)+string("_time"),359999)
+var characterfile = "file"+global.char+string(global.slot)
+hiscore=ini_read_real(characterfile+"_records",string(endlevel)+string("_score"),0)
+timer = ini_read_real(characterfile+"_records",string(endlevel)+string("_time"),359999)
 timestring=string_replace_all(string_format(floor(timer / 3600), 2, 0) + ":" + string_format(floor(timer / 60) % 60, 2, 0) + "." + string_format(timer % 60, 2, 0), " ", "0")
 ini_close()
 if hiscore>=2500
