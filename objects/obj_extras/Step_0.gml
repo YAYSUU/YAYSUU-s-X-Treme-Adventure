@@ -36,7 +36,7 @@ if global.key_upp
 	audio_play_sound(snd_move,1,false,global.sndvol)
 }
 
-lastitem = 8
+lastitem = 7
 if chos > lastitem chos = 1 else if chos < 1 chos = lastitem
 switch chos
 {
@@ -63,19 +63,6 @@ switch chos
 	}
 	break;
 	case 4:
-	if global.key_menuaccept && extrasunlock
-	{
-		audio_play_sound(snd_confirm,1,false,global.sndvol)
-		global.trial=true
-		global.extras = true
-		loadroom(room_charselect,loadtype.menu)
-	}
-	else if global.key_menuaccept && !extrasunlock
-	{
-		audio_play_sound(snd_nicetry,1,false,global.sndvol)
-	}
-	break;
-	case 5:
 	if global.key_menuaccept
 	{
 		audio_play_sound(snd_confirm,1,false,global.sndvol)
@@ -83,21 +70,21 @@ switch chos
 		instance_create_depth(x,y,depth,obj_achievements)
 	}
 	break;
-	case 6:
+	case 5:
 	if global.key_menuaccept
 	{
 		audio_play_sound(snd_confirm,1,false,global.sndvol)
 		loadroom(room_extras_gallery,loadtype.menu)
 	}
 	break;
-	case 7:
+	case 6:
 	if global.key_menuaccept
 	{
 		audio_play_sound(snd_confirm,1,false,global.sndvol)
 		url_open("https://discord.gg/DeenG6Q8Er")
 	}
 	break;
-	case 8:
+	case 7:
 	if global.key_menuaccept
 	{
 		audio_stop_sound(mus_extras)

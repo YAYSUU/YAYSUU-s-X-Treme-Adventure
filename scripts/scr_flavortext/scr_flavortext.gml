@@ -21,7 +21,10 @@ function opt_flavortext(){
 		case 7:
 		return "PRECISE TIMER FEATURES A FRAME COUNTER FOR SPEEDRUNS AND TIME TRIALS"
 		case 8:
-		return "EVERYTHING YOU EVER DID WILL BE DELETED"
+		if global.inlevel
+			return "YOU CANNOT ERASE WHAT YOU ARE IN THE MIDDLE OF DOING"
+		else
+			return "EVERYTHING YOU EVER DID WILL BE DELETED"
 		case 9:
 		return "REVERT ALL OPTIONS TO DEFAULT"
 		case 10:
@@ -43,17 +46,12 @@ function ext_flavortext(){
 		case 3:
 		return "Enter in cheats that do wacky stuff!"
 		case 4:
-		if extrasunlock
-			return "Play additional stages outside of the story!"
-		else
-			return "Beat `cfSTORY MODE `clfirst to unlock this."
-		case 5:
 		return "View achievements you've unlocked so far."
-		case 6:
+		case 5:
 		return "View concept art, and fanart for the game."
-		case 7:
+		case 6:
 		return "Join the Jasper's Furry Jamboree discord, and meet likeminded fans!"
-		case 8:
+		case 7:
 		return "Quit back to the Main Menu."
 	}
 }

@@ -32,7 +32,10 @@ if global.speedrun=true
 	draw_text(32,288,"PRECISE TIMER  ON")
 else
 	draw_text(32,288,"PRECISE TIMER  OFF")
+if global.inlevel
+	draw_set_alpha(0.5)
 draw_text(32,320,"RESET ALL DATA")
+draw_set_alpha(1)
 draw_text(32,352,"RESET 2 DEFAULT")
 if global.inlevel
 	draw_set_alpha(0.5)

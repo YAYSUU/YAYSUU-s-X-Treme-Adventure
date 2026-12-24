@@ -50,16 +50,22 @@ if display>=5
 		//draw_sprite(spr_next,1,416,416)
 		draw_text_yxa(624+xoffset,416,"`d   Next","yellow",true,,global.buttonsprite ? spr_playstationbuttons : spr_xboxbuttons,4)
 		//draw_sprite(spr_retry,1,512,416)
-		draw_text_yxa(624+xoffset,432,"`d   Retry","orange",true,,global.buttonsprite ? spr_playstationbuttons : spr_xboxbuttons,5)
-		draw_text_yxa(624+xoffset,448,"`d   Map","yellow",true,,global.buttonsprite ? spr_playstationbuttons : spr_xboxbuttons,6)
+		if !global.arcade
+		{
+			draw_text_yxa(624+xoffset,432,"`d   Retry","orange",true,,global.buttonsprite ? spr_playstationbuttons : spr_xboxbuttons,5)
+			draw_text_yxa(624+xoffset,448,"`d   Map","yellow",true,,global.buttonsprite ? spr_playstationbuttons : spr_xboxbuttons,6)
+		}
 	}
 	else if global.inputtype == 1 || global.inputtype == 0
 	{
 		//draw_sprite(spr_next,0,416,416)
 		draw_text_yxa(624+xoffset,416,keytostring(global.p1_jumpkey)+" Next","yellow",true)
 		//draw_sprite(spr_retry,0,512,416)
-		draw_text_yxa(624+xoffset,432,keytostring(global.p1_dashkey)+" Retry","orange",true)
-		draw_text_yxa(624+xoffset,448,keytostring(global.p1_runkey)+" Map","yellow",true)
+		if !global.arcade
+		{
+			draw_text_yxa(624+xoffset,432,keytostring(global.p1_dashkey)+" Retry","orange",true)
+			draw_text_yxa(624+xoffset,448,keytostring(global.p1_runkey)+" Map","yellow",true)
+		}
 	}
 	else if global.inputtype == 3
 	{

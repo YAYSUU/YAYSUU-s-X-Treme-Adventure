@@ -10,15 +10,15 @@ draw_set_font(global.font)
 draw_text(32,96,"CREDITS")
 draw_text(32,128,"SOUNDTEST")
 draw_text(32,160,"CHEATS")
-if !extrasunlock
-{
-	draw_set_alpha(0.5)
-}
-draw_text(32,192,"EXTRA STAGES")
-draw_set_alpha(1)
-draw_text(32,224,"ACHIEVEMENTS")
-draw_text(32,256,"GALLERY")
-draw_text(32,288,"JFJ DISCORD")
+//if !extrasunlock
+//{
+//	draw_set_alpha(0.5)
+//}
+//draw_text(32,192,"EXTRA STAGES")
+//draw_set_alpha(1)
+draw_text(32,192,"ACHIEVEMENTS")
+draw_text(32,224,"GALLERY")
+draw_text(32,256,"JFJ DISCORD")
 draw_text(32,384,"QUIT")
 switch chos
 {
@@ -41,9 +41,6 @@ switch chos
 	draw_sprite(spr_menucursor,0,0,256)
 	break;
 	case 7:
-	draw_sprite(spr_menucursor,0,0,288)
-	break;
-	case 8:
 	draw_sprite(spr_menucursor,0,0,384)
 	break;
 }

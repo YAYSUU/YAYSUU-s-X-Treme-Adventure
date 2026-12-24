@@ -104,12 +104,16 @@ switch chos
 	case 8:
 	if global.key_menuaccept && !instance_exists(obj_notification)
 	{
-		with (instance_create_depth(0,0,depth-1,obj_notification))
-		{
-			text="Are you sure you want to delete ALL save data?"
-			color="red"
-			choicer=true
-			notifid=4
+		if global.inlevel
+			audio_play_sound(snd_nicetry,1,false,global.sndvol)
+		else {	
+			with (instance_create_depth(0,0,depth-1,obj_notification))
+			{
+				text="Are you sure you want to delete ALL save data?"
+				color="red"
+				choicer=true
+				notifid=4
+			}
 		}
 	}
 	break;

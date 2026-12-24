@@ -67,7 +67,7 @@ else if display == 5
 }
 else if (!obj_fadeblack.fading)
 {
-	if global.key_dashp
+	if global.key_dashp && !global.arcade
 	{
 		audio_stop_all()
 		audio_play_sound(snd_confirm,1,false,global.sndvol)
@@ -86,7 +86,7 @@ else if (!obj_fadeblack.fading)
 		}
 		scr_restartlevel()
 	}
-	else if global.key_jumpp || global.key_runp
+	else if global.key_jumpp || (global.key_runp && !global.arcade)
 	{
 		audio_stop_all()
 		audio_play_sound(snd_confirm,1,false,global.sndvol)

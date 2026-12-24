@@ -44,7 +44,7 @@ switch (chos)
 	case 2:
 		x=158
 		y=182
-		menustring="Go for a highscore or a record time in Trial Mode! "
+		menustring="This option is under construction. Sorry! Check back in an update or two! "
 		break
 	case 3:
 		x=194
@@ -68,18 +68,16 @@ if (global.key_menuaccept) && selected=false
 			image_speed=1
 			delay=60 
 			selected=true
-			global.extras = false
 			audio_play_sound(snd_confirm,1,false,global.sndvol)
 			break
 		case 2:
-			global.trial=true
-			nextroom=room_charselect
-			image_alpha=1
-			image_speed=1
-			delay=60 
-			selected=true
-			global.extras = false
-			audio_play_sound(snd_confirm,1,false,global.sndvol)
+			//global.trial=true
+			//nextroom=room_charselect
+			//image_alpha=1
+			//image_speed=1
+			//delay=60 
+			//selected=
+			audio_play_sound(snd_nicetry,1,false,global.sndvol)
 			break
 		case 3:
 			nextroom=room_options
