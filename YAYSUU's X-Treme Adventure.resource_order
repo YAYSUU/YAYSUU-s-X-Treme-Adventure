@@ -651,7 +651,7 @@
     {"name":"spr_fclogo","order":26,"path":"sprites/spr_fclogo/spr_fclogo.yy",},
     {"name":"spr_findher","order":57,"path":"sprites/spr_findher/spr_findher.yy",},
     {"name":"spr_flower","order":17,"path":"sprites/spr_flower/spr_flower.yy",},
-    {"name":"spr_fringleglasses","order":12,"path":"sprites/spr_fringleglasses/spr_fringleglasses.yy",},
+    {"name":"spr_fringleglasses","order":39,"path":"sprites/spr_fringleglasses/spr_fringleglasses.yy",},
     {"name":"spr_fringlemonitor","order":4,"path":"sprites/spr_fringlemonitor/spr_fringlemonitor.yy",},
     {"name":"spr_gallery","order":47,"path":"sprites/spr_gallery/spr_gallery.yy",},
     {"name":"spr_ghost1_dieded","order":8,"path":"sprites/spr_ghost1_dieded/spr_ghost1_dieded.yy",},

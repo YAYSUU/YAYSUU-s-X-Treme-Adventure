@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"electrobotsprites",
-    "path":"folders/Sprites/electrobotsprites.yy",
+    "name":"hud",
+    "path":"folders/Sprites/hud.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

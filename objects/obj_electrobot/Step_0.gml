@@ -22,9 +22,9 @@ switch (state)
 	case electrobotstates.idle:
 		hsp = 0
 		if (obj_player.x > x)
-			image_xscale = 1
-		else if (obj_player.x < x)
 			image_xscale = -1
+		else if (obj_player.x < x)
+			image_xscale = 1
 		candamage = false
 		if (!hasdamaged)
 		{
@@ -43,7 +43,7 @@ switch (state)
 					state = electrobotstates.damaged
 					candamage = false
 					vsp = -5
-					hsp = -3 * image_xscale
+					hsp = 3 * image_xscale
 					audio_play_sound(snd_ouchie,1,false,global.sndvol)
 					global.bosshp--
 					scr_shake(30, false)
@@ -128,7 +128,7 @@ switch (state)
 		}
 		break;
 	case electrobotstates.spin:
-		hsp = image_xscale * 7
+		hsp = image_xscale * -7
 		if touchingplayer(x, y) // when i said give them a grace period, i didn't mean REMOVE THEIR HURT TOUCH ENTIRELY
 		{
 			global.firstplayertouch.ouchies = true
@@ -138,7 +138,7 @@ switch (state)
 		if (place_meeting(x + hsp, y, obj_collision))
 		{
 			image_xscale = -image_xscale
-			hsp = image_xscale * 6
+			hsp = image_xscale * -6
 			attackcount--
 			grounded = false
 			vsp = -3
@@ -165,11 +165,11 @@ switch (state)
 				var target = scr_closestplayer()
 				image_index = 0
 				if (target.x > x)
-					image_xscale = 1
-				else if (target.x < x)
 					image_xscale = -1
+				else if (target.x < x)
+					image_xscale = 1
 				with (instance_create_depth(x,y,depth+1,obj_electrobot_boolet))
-					image_xscale = other.image_xscale	
+					image_xscale = -(other.image_xscale)
 				delay = 25
 				attackcount--
 			}
