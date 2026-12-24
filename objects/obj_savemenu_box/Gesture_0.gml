@@ -13,6 +13,7 @@ else {
 		obj_savemenu_cursor.delay=60
 		obj_savemenu_cursor.selected=true
 		global.slot=slot
+		global.arcade=false
 		if savestage=0
 			obj_savemenu_cursor.nextroom=room_intro
 		else

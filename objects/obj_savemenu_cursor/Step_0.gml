@@ -59,6 +59,7 @@ if (global.key_menuaccept) && !instance_exists(obj_notification) && selected=fal
 	if chos<3
 	{
 		global.slot=chos
+		global.arcade=false
 		ini_open("savedata.ini")
 		var characterfile = "file" + global.char + string(global.slot)
 		savestage = ini_read_real(characterfile, "stage", 0)
