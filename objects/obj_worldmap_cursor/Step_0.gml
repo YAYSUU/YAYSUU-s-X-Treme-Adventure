@@ -23,7 +23,7 @@ if !moving && point!=noone
 			audio_play_sound(snd_confirm,0,false,global.sndvol)
 		}
 		else
-			audio_play_sound(snd_nahnvm,0,false,global.sndvol)
+			audio_play_sound(snd_nicetry,0,false,global.sndvol)
 	}
 }
 else {
