@@ -9,3 +9,4 @@
 //	draw_self()
 //}
 // NO MORE CURSOR!!!
+draw_sprite(spr_chrselect_names,chos-1,0,0)

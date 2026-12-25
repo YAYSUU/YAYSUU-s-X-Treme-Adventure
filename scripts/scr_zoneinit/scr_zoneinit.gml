@@ -56,7 +56,7 @@ function zoneinit(zoneid){
 		lvlisboss[3]=true
 	break;
 	case 2: // MYSTIC MANOR
-		maxsel=global.savestage<5?global.savestage-3:2
+		maxsel=global.savestage<5?global.savestage-3:1
 		// Mystic Manor Stage 1
 		lvlindex[0]=room_mysticmanor_1
 		endlvlindex[0]=room_mysticmanor_1c

@@ -9,6 +9,6 @@ if image_alpha>0
 	draw_text(32,32,stagename)
 	draw_text_yxa(32,64,actname,"white",true)
 	draw_sprite_tiled(spr_titlecard_bottomhalf,0,0-xoffset,64-(64*image_alpha))
-	draw_text_yxa(32,448,"Mission: Do a placeholder!","white",true)
+	draw_text_yxa(32,448,"Mission: "+mission,"white",true,640-32)
 }
 draw_set_alpha(1)
