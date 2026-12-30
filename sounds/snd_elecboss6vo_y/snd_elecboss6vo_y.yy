@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.6501587,
+  "duration":1.7119048,
   "exportDir":"",
   "name":"snd_elecboss6vo_y",
   "parent":{

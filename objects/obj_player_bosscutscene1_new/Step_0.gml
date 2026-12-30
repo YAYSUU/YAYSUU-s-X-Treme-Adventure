@@ -37,7 +37,7 @@ if talking && !pancamera && !talked
 				obj_electrobot_bosscutscene1.sprite_index=spr_electrobot_talk1
 				break;
 				case 3:
-				sayvoiceline(snd_elecboss3vo_y,"Huh? What the... You must have something to do with the weird deeds goin' on around here!","white","YAYSUU")
+				sayvoiceline(snd_elecboss3vo_y,"Hmm... It's all adding up now. You must be the big cheese behind all the weird deeds goin' on here!","white","YAYSUU")
 				sprite_index=spr_yaysuu_talk_confused
 				obj_electrobot_bosscutscene1.sprite_index=spr_electrobot_idle
 				break;
@@ -47,12 +47,12 @@ if talking && !pancamera && !talked
 				obj_electrobot_bosscutscene1.sprite_index=spr_electrobot_talk1
 				break;
 				case 5:
-				sayvoiceline(snd_elecboss5vo_y,"Immediate elimination, huh? Well, you'll have to BEAT ME FIRST!","white","YAYSUU")
+				sayvoiceline(snd_elecboss5vo_y,"Immediate elimination, huh? Well, you'll have to pry it from my cold, dead...","white","YAYSUU")
 				sprite_index=spr_yaysuu_talk_confused
 				obj_electrobot_bosscutscene1.sprite_index=spr_electrobot_idle
 				break;
 				case 6: 
-				sayvoiceline(snd_elecboss6vo_y,"...wait.","white","YAYSUU")
+				sayvoiceline(snd_elecboss6vo_y,"...uhhh...wait.","white","YAYSUU")
 				sprite_index=spr_yaysuu_talk_surprised
 				break;
 				case 7:

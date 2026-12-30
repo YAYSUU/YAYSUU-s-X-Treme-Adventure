@@ -37,6 +37,24 @@ else if display = 3
 		display++
 		audio_play_sound(bangsound,1,false,global.sndvol)
 		bangtimer=75
+		switch rank
+		{
+			case 0:
+			audio_play_sound(global.char="Y"?snd_yaysuudrank : snd_teddydrank,0,false,global.sndvol*global.voicelines)
+			break;
+			case 1:
+			audio_play_sound(global.char="Y"?snd_yaysuucrank : snd_teddycrank,0,false,global.sndvol*global.voicelines)
+			break;
+			case 2:
+			audio_play_sound(global.char="Y"?snd_yaysuubrank : snd_teddybrank,0,false,global.sndvol*global.voicelines)
+			break;
+			case 3:
+			audio_play_sound(global.char="Y"?snd_yaysuuarank : snd_teddyarank,0,false,global.sndvol*global.voicelines)
+			break;
+			case 4:
+			audio_play_sound(global.char="Y"?snd_yaysuuxrank : snd_teddyxrank,0,false,global.sndvol*global.voicelines)
+			break;
+		}
 	}
 	if yearnedscore<global.score
 	{

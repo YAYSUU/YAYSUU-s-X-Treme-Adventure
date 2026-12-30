@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":2.084059,
+  "duration":2.0263493,
   "exportDir":"",
   "name":"snd_yaysuuwinboss",
   "parent":{

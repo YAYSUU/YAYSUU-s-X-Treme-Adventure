@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":2.1087527,
+  "duration":1.0576191,
   "exportDir":"",
   "name":"snd_yaysuuwinstage",
   "parent":{

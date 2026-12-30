@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.4650567,
+  "duration":1.9420862,
   "exportDir":"",
   "name":"snd_teddywinboss",
   "parent":{

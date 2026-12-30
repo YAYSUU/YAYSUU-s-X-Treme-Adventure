@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":3.1346939,
+  "duration":2.5544446,
   "exportDir":"",
   "name":"snd_elecboss3vo_t",
   "parent":{
