@@ -1,7 +1,7 @@
 // Script assets have changed for v2.3.0 see
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function collisionupdate_rubble(player){
-	hascollision = true
+	var hascollision = true
 	if ((player.state == playerstates.hangglide || player.state == playerstates.bounce) && weakahh)
 	{
 		hascollision = false
@@ -44,9 +44,8 @@ function collisionupdate_rubble(player){
 	else
 		hascollision = true
 	
-	//oei oei oei... not change collisoin? honestly this entire saga was stupid
-	if hascollision
-		mycollision.y = y
+	if (player == global.mainplayer)
+		mycollision.active = hascollision
 	else
-		mycollision.y = -2763
+		mycollision2.active = hascollision
 }

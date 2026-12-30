@@ -1,7 +1,8 @@
 /// @description Insert description here
 // You can write your code in this editor
-mycollision = instance_create_depth(x, y, depth - 1, obj_notsemisolid)
-hascollision=false
+mycollision = instance_create_depth(x, y, depth - 1, obj_player1solid)
+if (global.multiplayer)
+	mycollision2 = instance_create_depth(x, y, depth - 1, obj_player2solid)
 strong=false
 weakahh = false
 whichplayer=global.mainplayer
