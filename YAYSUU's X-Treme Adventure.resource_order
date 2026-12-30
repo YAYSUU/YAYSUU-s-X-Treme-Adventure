@@ -284,6 +284,7 @@
     {"name":"room_chillfields_2c","order":17,"path":"rooms/room_chillfields_2c/room_chillfields_2c.yy",},
     {"name":"room_chillfields_2d","order":18,"path":"rooms/room_chillfields_2d/room_chillfields_2d.yy",},
     {"name":"room_chillfields_boss","order":16,"path":"rooms/room_chillfields_boss/room_chillfields_boss.yy",},
+    {"name":"room_chillfields_hub","order":50,"path":"rooms/room_chillfields_hub/room_chillfields_hub.yy",},
     {"name":"room_credits","order":12,"path":"rooms/room_credits/room_credits.yy",},
     {"name":"room_demoending","order":44,"path":"rooms/room_demoending/room_demoending.yy",},
     {"name":"room_dev","order":26,"path":"rooms/room_dev/room_dev.yy",},

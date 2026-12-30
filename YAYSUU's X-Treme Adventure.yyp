@@ -348,6 +348,7 @@
     {"id":{"name":"room_chillfields_2c","path":"rooms/room_chillfields_2c/room_chillfields_2c.yy",},},
     {"id":{"name":"room_chillfields_2d","path":"rooms/room_chillfields_2d/room_chillfields_2d.yy",},},
     {"id":{"name":"room_chillfields_boss","path":"rooms/room_chillfields_boss/room_chillfields_boss.yy",},},
+    {"id":{"name":"room_chillfields_hub","path":"rooms/room_chillfields_hub/room_chillfields_hub.yy",},},
     {"id":{"name":"room_credits","path":"rooms/room_credits/room_credits.yy",},},
     {"id":{"name":"room_demoending","path":"rooms/room_demoending/room_demoending.yy",},},
     {"id":{"name":"room_dev","path":"rooms/room_dev/room_dev.yy",},},
@@ -1163,6 +1164,7 @@
     {"roomId":{"name":"room_extras_gallery","path":"rooms/room_extras_gallery/room_extras_gallery.yy",},},
     {"roomId":{"name":"room_savemenu","path":"rooms/room_savemenu/room_savemenu.yy",},},
     {"roomId":{"name":"room_worldmap","path":"rooms/room_worldmap/room_worldmap.yy",},},
+    {"roomId":{"name":"room_chillfields_hub","path":"rooms/room_chillfields_hub/room_chillfields_hub.yy",},},
   ],
   "templateType":null,
   "TextureGroups":[

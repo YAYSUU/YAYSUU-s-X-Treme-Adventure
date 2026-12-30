@@ -25,7 +25,7 @@ function zoneinit(zoneid){
 		lvlisboss[2]=false
 	break;
 	case 1: // CHILL FIELDS
-		maxsel=global.savestage<3?global.savestage:3
+		maxsel=global.savestage<3?global.savestage:4
 		// Tutorial
 		lvlindex[0]=room_tutorial
 		endlvlindex[0]=room_tutorial
@@ -54,6 +54,13 @@ function zoneinit(zoneid){
 		actnameindex[3]="Boss"
 		lvlsprindex[3]=spr_chillfieldsbossscroll
 		lvlisboss[3]=true
+		// Chill Fields Hub
+		lvlindex[4]=room_chillfields_hub
+		endlvlindex[4]=room_chillfields_hub
+		lvlnameindex[4]="CHILL FIELDS"
+		actnameindex[4]="Hub"
+		lvlsprindex[4]=spr_chillfields1scroll
+		lvlisboss[4]=true
 	break;
 	case 2: // MYSTIC MANOR
 		maxsel=global.savestage<5?global.savestage-3:1
