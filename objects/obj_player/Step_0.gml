@@ -451,7 +451,9 @@ if (runattack)
 	runanimtimer++
 else
 	runanimtimer = -1
+
 } //the skip that dead, inactive and debug do end here
+
 if touchingplayer(x,y) && !vulnerable
 {
 	if !isotherplayer
@@ -539,9 +541,9 @@ if (state != playerstates.dead || state != playerstates.debug)
 if (state != playerstates.golfstop && state != playerstates.dead && state != playerstates.hangglide && state != playerstates.debug && state != playerstates.elevate)
 {
 	var accel
-	if abs(hsp) >= walkspeed && (hsp * sign(hsp)) < (yearnedhsp * sign(hsp)) && !global.inv && char == "C" //cotton's gradual run
-		accel = yearnacceloverspeed
-	else if (sign(hsp) != sign(yearnedhsp) && sign(yearnedhsp) != 0) || (abs(hsp) <= runspeed) //wants to decrease below walking
+	/*if abs(hsp) >= walkspeed && (hsp * sign(hsp)) < (yearnedhsp * sign(hsp)) && !global.inv && char == "C" //cotton's gradual run
+		accel = yearnacceloverspeed //we don't need that!
+	else */if (sign(hsp) != sign(yearnedhsp) && sign(yearnedhsp) != 0) || (abs(hsp) <= runspeed) //wants to decrease below walking
 		accel = yearnaccelunderspeed
 	else
 		accel = yearnaccel
