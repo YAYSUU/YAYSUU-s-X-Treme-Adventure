@@ -3,7 +3,7 @@ if global.char="Y"
 	if global.inputtype=2
 	{
 		subtitle = "Press `d  in the air to perform a bounce!"
-		button=global.buttonsprite ? spr_playstationbuttons : spr_xboxbuttons
+		button=scr_getbuttonspr()
 		subimg=2
 	}
 	else if global.inputtype=3
@@ -22,7 +22,7 @@ if global.char="T"
 	if global.inputtype=2
 	{
 		subtitle = "Press `d  again to perform a double-jump!"
-		button=global.buttonsprite ? spr_playstationbuttons : spr_xboxbuttons
+		button=scr_getbuttonspr()
 		subimg=4
 	}
 	else if global.inputtype=3

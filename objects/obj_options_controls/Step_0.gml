@@ -222,7 +222,9 @@ if !waitingforinput
 		case 15:
 		if (global.key_menuaccept && player=1) || (global.p2_key_menuaccept && player=2)
 		{
-			global.buttonsprite = !global.buttonsprite
+			global.buttonsprite++
+			if (global.buttonsprite > 2)
+				global.buttonsprite = 0
 			audio_play_sound(snd_move,1,false,global.sndvol)
 		}
 		break;

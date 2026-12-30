@@ -17,7 +17,7 @@ if player=1 && global.inputtype!=3
 	draw_text(32,160,"RUN   "+keytostring(global.p1_runkey))
 	draw_text(32,176,"MENU  "+keytostring(global.p1_startkey))
 }
-if player=2
+else
 {
 	var controllerstring = gamepad_get_description(global.p2_controlslot)
 	draw_set_font(global.smalloptfont)
@@ -45,23 +45,26 @@ else {
 	draw_text(32,256,"CURRENT PLAYER  "+string(player))
 }
 if player=1
-{
 	draw_text(32,320,global.p1_autorun ? "AUTORUN  ON" : "AUTORUN  OFF")
-}
-if player=2
-{
+else
 	draw_text(32,320,global.p2_autorun ? "AUTORUN  ON" : "AUTORUN  OFF")
-}
 draw_text(32,352,global.menubuttontype ? "MENU FUNC  EXIT" : "MENU FUNC  START")
 if player=1
-{
 	draw_text(32,288,"CONTROLLER SLOT  "+string(global.p1_controlslot))
-}
-if player=2
-{
+else
 	draw_text(32,288,"CONTROLLER SLOT  "+string(global.p2_controlslot))
+switch (global.buttonsprite)
+{
+	case 0:
+		draw_text(32,384,"BUTTON GLYPHS  XBOX")
+		break;
+	case 1:
+		draw_text(32,384,"BUTTON GLYPHS  PS")
+		break;
+	case 2:
+		draw_text(32,384,"BUTTON GLYPHS  SNES")
+		break;
 }
-draw_text(32,384,"BUTTON GLYPHS  "+(global.buttonsprite ? "PS" : "XBOX"))
 draw_text(32,416,"RESET CHANGES")
 draw_text(32,448,"SAVE N QUIT")
 if !waitingforinput

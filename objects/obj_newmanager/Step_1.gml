@@ -53,12 +53,24 @@ else if global.inputtype == 2
 		global.key_upp = (axislv < -global.sensitivity && prevaxislv >= -global.sensitivity) || gamepad_button_check_pressed(global.p1_controlslot,gp_padu)
 		global.key_down = axislv > global.sensitivity || gamepad_button_check(global.p1_controlslot,gp_padd)
 		global.key_downp = (axislv > global.sensitivity && prevaxislv <= global.sensitivity) || gamepad_button_check_pressed(global.p1_controlslot,gp_padd)
-		global.key_jump = gamepad_button_check(global.p1_controlslot,gp_face1)
-		global.key_jumpp = gamepad_button_check_pressed(global.p1_controlslot,gp_face1)
-		global.key_dash = gamepad_button_check(global.p1_controlslot,gp_face2)
-		global.key_dashp = gamepad_button_check_pressed(global.p1_controlslot,gp_face2)
-		global.key_run = gamepad_button_check(global.p1_controlslot,gp_face3)
-		global.key_runp = gamepad_button_check_pressed(global.p1_controlslot,gp_face3)
+		if (global.buttonsprite == 2) //this is prob stupid
+		{
+			global.key_jump = gamepad_button_check(global.p1_controlslot,gp_face2)
+			global.key_jumpp = gamepad_button_check_pressed(global.p1_controlslot,gp_face2)
+			global.key_dash = gamepad_button_check(global.p1_controlslot,gp_face1)
+			global.key_dashp = gamepad_button_check_pressed(global.p1_controlslot,gp_face1)
+			global.key_run = gamepad_button_check(global.p1_controlslot,gp_face4)
+			global.key_runp = gamepad_button_check_pressed(global.p1_controlslot,gp_face4)
+		}
+		else
+		{
+			global.key_jump = gamepad_button_check(global.p1_controlslot,gp_face1)
+			global.key_jumpp = gamepad_button_check_pressed(global.p1_controlslot,gp_face1)
+			global.key_dash = gamepad_button_check(global.p1_controlslot,gp_face2)
+			global.key_dashp = gamepad_button_check_pressed(global.p1_controlslot,gp_face2)
+			global.key_run = gamepad_button_check(global.p1_controlslot,gp_face3)
+			global.key_runp = gamepad_button_check_pressed(global.p1_controlslot,gp_face3)
+		}
 		global.key_start = gamepad_button_check_pressed(global.p1_controlslot,gp_start)
 		global.key_menuaccept = global.key_jumpp || global.key_start
 		global.key_menuquit = global.key_dashp
@@ -98,12 +110,24 @@ else if global.p2inputtype == 2
 		global.p2_key_upp = (p2axislv < -global.sensitivity && p2prevaxislv >= -global.sensitivity) || gamepad_button_check_pressed(global.p2_controlslot,gp_padu)
 		global.p2_key_down = p2axislv > global.sensitivity || gamepad_button_check(global.p2_controlslot,gp_padd)
 		global.p2_key_downp = (p2axislv > global.sensitivity && p2prevaxislv <= global.sensitivity) || gamepad_button_check_pressed(global.p1_controlslot,gp_padd)
-		global.p2_key_jump = gamepad_button_check(global.p2_controlslot,gp_face1)
-		global.p2_key_jumpp = gamepad_button_check_pressed(global.p2_controlslot,gp_face1)
-		global.p2_key_dash = gamepad_button_check(global.p2_controlslot,gp_face2)
-		global.p2_key_dashp = gamepad_button_check_pressed(global.p2_controlslot,gp_face2)
-		global.p2_key_run = gamepad_button_check(global.p2_controlslot,gp_face3)
-		global.p2_key_runp = gamepad_button_check_pressed(global.p2_controlslot,gp_face3)
+		if (global.buttonsprite == 2) //this is prob stupid
+		{
+			global.p2_key_jump = gamepad_button_check(global.p2_controlslot,gp_face2)
+			global.p2_key_jumpp = gamepad_button_check_pressed(global.p2_controlslot,gp_face2)
+			global.p2_key_dash = gamepad_button_check(global.p2_controlslot,gp_face1)
+			global.p2_key_dashp = gamepad_button_check_pressed(global.p2_controlslot,gp_face1)
+			global.p2_key_run = gamepad_button_check(global.p2_controlslot,gp_face4)
+			global.p2_key_runp = gamepad_button_check_pressed(global.p2_controlslot,gp_face4)
+		}
+		else
+		{
+			global.p2_key_jump = gamepad_button_check(global.p2_controlslot,gp_face1)
+			global.p2_key_jumpp = gamepad_button_check_pressed(global.p2_controlslot,gp_face1)
+			global.p2_key_dash = gamepad_button_check(global.p2_controlslot,gp_face2)
+			global.p2_key_dashp = gamepad_button_check_pressed(global.p2_controlslot,gp_face2)
+			global.p2_key_run = gamepad_button_check(global.p2_controlslot,gp_face3)
+			global.p2_key_runp = gamepad_button_check_pressed(global.p2_controlslot,gp_face3)
+		}
 		global.p2_key_start = gamepad_button_check_pressed(global.p2_controlslot,gp_start)
 		global.p2_key_menuaccept = global.p2_key_jumpp || global.p2_key_start
 		global.p2_key_menuquit = global.p2_key_dashp

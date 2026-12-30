@@ -1,7 +1,7 @@
 if global.inputtype=2
 {
 	subtitle="Press `d  to jump!"
-	button=global.buttonsprite ? spr_playstationbuttons : spr_xboxbuttons
+	button=scr_getbuttonspr()
 	subimg=4
 }
 else if global.inputtype=3
