@@ -58,6 +58,7 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 	var currenttexty = 0
 	var currenttextrun = ""
 	var part
+	global.textasset_charactercount = 0
 	for (var i = 0; i < ds_list_size(partlist); i += 1)
 	{
 		part = partlist[|i]
@@ -100,6 +101,7 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 						else
 							currenttextstartx = newtextwidth
 						ds_list_add(textdslist, spritestruct)
+						global.textasset_charactercount++
 					}
 					break
 				case "{inp":
@@ -145,6 +147,7 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 							else
 								currenttextstartx = newtextwidth
 							ds_list_add(textdslist, spritestruct)
+							global.textasset_charactercount++
 						}
 						else
 						{
@@ -175,6 +178,7 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 							}
 							currenttextrun = keytostring(inputget)
 							var newtextwidth = textasset_internal_calccurwidth + (string_length(currenttextrun) * charwidth)
+							global.textasset_charactercount += string_length(currenttextrun)
 							if (newtextwidth > maxwidth)
 								{ textasset_internal_breakline }
 							else
@@ -220,6 +224,7 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 						else
 							currenttextstartx = newtextwidth
 						ds_list_add(textdslist, varstruct)
+						global.textasset_charactercount++
 					}
 					break
 			}
@@ -231,6 +236,7 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 		else
 		{
 			var newtextwidth = textasset_internal_calccurwidth + (string_length(part) * charwidth)
+			global.textasset_charactercount += string_length(part)
 			if (newtextwidth > maxwidth)
 			{
 				textasset_internal_breakline
@@ -266,15 +272,33 @@ function draw_textasset(px, py, datextasset, progress = -1)
 	draw_set_alpha(1)
 	var drawoffsetx = px
 	var drawoffsety = py
+	var charactercount = 0
 	for (var i = 0; i < array_length(datextasset); i += 1)
 	{
 		switch (datextasset[i].type)
 		{
 			case textasset_piecetype.text:
-				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, datextasset[i].txt)
+				if (progress == -1)
+					draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, datextasset[i].txt)
+				else
+				{
+					var basetext = datextasset[i].txt;
+					var textsubcount = 0;
+					for (var j = 1; j <= string_length(basetext); j += 1)
+					{
+						if (charactercount >= progress)
+							break;
+						textsubcount++;
+						if (string_char_at(basetext, j) != " ")
+							charactercount++;
+					}
+					if (textsubcount != 0)
+						draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string_copy(basetext, 0, textsubcount))
+				}
 				break;
 			case textasset_piecetype.sprite:
 				draw_sprite(datextasset[i].sprite, datextasset[i].framei, drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy)
+				charactercount++;
 				break;
 			case textasset_piecetype.setcolor:
 				show_debug_message(datextasset[i].color)
@@ -292,17 +316,21 @@ function draw_textasset(px, py, datextasset, progress = -1)
 				}
 				else
 				{
-					drawoffsetx = px + choose(-stronk, 0, stronk)
-					drawoffsety = py + choose(-stronk, 0, stronk)
+					drawoffsetx = px + irandom_range(-stronk, stronk)
+					drawoffsety = py + irandom_range(-stronk, stronk)
 				}
 				break;
 			case textasset_piecetype.objvar:
 				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(variable_instance_get(id, datextasset[i].varname)))
+				charactercount++;
 				break;
 			case textasset_piecetype.globvar:
 				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(variable_global_get(datextasset[i].varname)))
+				charactercount++;
 				break;
 		}
+		if (charactercount >= progress && progress != -1)
+			break;
 	}
 	draw_set_colour(#FFFFFF)
 	draw_set_alpha(1)

@@ -1,1 +1,3 @@
-mytextasset = textasset_create("{col;blu}owo who's that {spr;spr_yaysuu_wait;0} damn why he so {shake;5}annoyed", 420)
+mytextasset = textasset_create("{col;blu}press {inp;left} and {inp;right} to change my progress!", 420)
+maxprogress = global.textasset_charactercount
+drawprogress = maxprogress
