@@ -84,6 +84,7 @@
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
+    {"$GMIncludedFile":"","%Name":"dialogue.json","CopyToMask":-1,"filePath":"datafiles","name":"dialogue.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"README.txt","CopyToMask":-1,"filePath":"datafiles","name":"README.txt","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
   ],
   "isEcma":false,
@@ -223,6 +224,7 @@
     {"id":{"name":"obj_nogoalflag","path":"objects/obj_nogoalflag/obj_nogoalflag.yy",},},
     {"id":{"name":"obj_notification","path":"objects/obj_notification/obj_notification.yy",},},
     {"id":{"name":"obj_notsemisolid","path":"objects/obj_notsemisolid/obj_notsemisolid.yy",},},
+    {"id":{"name":"obj_npc_basic","path":"objects/obj_npc_basic/obj_npc_basic.yy",},},
     {"id":{"name":"obj_npc_bed","path":"objects/obj_npc_bed/obj_npc_bed.yy",},},
     {"id":{"name":"obj_npc_bed2","path":"objects/obj_npc_bed2/obj_npc_bed2.yy",},},
     {"id":{"name":"obj_npc_closet","path":"objects/obj_npc_closet/obj_npc_closet.yy",},},
@@ -238,6 +240,7 @@
     {"id":{"name":"obj_npc_lockeddoor","path":"objects/obj_npc_lockeddoor/obj_npc_lockeddoor.yy",},},
     {"id":{"name":"obj_npc_lockeddoor2","path":"objects/obj_npc_lockeddoor2/obj_npc_lockeddoor2.yy",},},
     {"id":{"name":"obj_npc_lockeddoor3","path":"objects/obj_npc_lockeddoor3/obj_npc_lockeddoor3.yy",},},
+    {"id":{"name":"obj_npc_newbase","path":"objects/obj_npc_newbase/obj_npc_newbase.yy",},},
     {"id":{"name":"obj_npc_parker","path":"objects/obj_npc_parker/obj_npc_parker.yy",},},
     {"id":{"name":"obj_npc_possy","path":"objects/obj_npc_possy/obj_npc_possy.yy",},},
     {"id":{"name":"obj_npc_sheila","path":"objects/obj_npc_sheila/obj_npc_sheila.yy",},},

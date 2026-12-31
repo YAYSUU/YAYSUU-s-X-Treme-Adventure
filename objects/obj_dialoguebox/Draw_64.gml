@@ -1,12 +1,20 @@
 /// @description Insert description here
 // You can write your code in this editor
 draw_set_halign(fa_left)
+draw_set_font(global.subtitlefont)
 if !nobox
 {
-	draw_sprite(spr_dialoguebox,0,0,0)
+	if (tutorialbox)
+		draw_sprite(spr_dialoguebox_tutorial,0,0,0)
+	else
+		draw_sprite(spr_dialoguebox,0,0,0)
 }
-draw_text_yxa(16,327,name,"white",true)
+if (name != "")
+{
+	draw_text_colour(17,328,name,c_black,c_black,c_black,c_black,1)
+	draw_text_colour(16,327,name,namecolor,namecolor,namecolor,namecolor,1)
+}
 if (finished)
-    draw_text_yxa(16, 363, text, color, nobox, 608, sprite, subimg);
+	draw_textasset(16, 363, mytextasset)
 else
-    draw_text_yxa(16, 363, string_copy(text, 1, progress), color, nobox, 608, sprite, subimg);
+	draw_textasset(16, 363, mytextasset, progress)

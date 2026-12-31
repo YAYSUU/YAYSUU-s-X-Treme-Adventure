@@ -33,7 +33,7 @@ function scr_layerobjects(){
 	layerthese(obj_lever)
 	layerthese(obj_superbutton)
 	//backgroundish or tiley stuff
-	layerthese(obj_npc_common)
+	layerthese(obj_npc_newbase)
 	layerthese(obj_pianokey)
 	layerthese(obj_ghosttrigger)
 	layerthese(obj_elevator_enter)

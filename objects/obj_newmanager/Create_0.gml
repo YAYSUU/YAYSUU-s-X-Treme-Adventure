@@ -3,6 +3,10 @@ audio_group_load(trialmenu)
 audio_group_load(voicelines)
 audio_group_load(ambience)
 window_enable_borderless_fullscreen(true)
+var file_buffer = buffer_load("dialogue.json");
+var s = buffer_read(file_buffer, buffer_string);
+buffer_delete(file_buffer);
+global.dialoguestruct = json_parse(s)
 global.menurepeat_delay=15
 global.menurepeat_holddelay=7
 global.trial=false

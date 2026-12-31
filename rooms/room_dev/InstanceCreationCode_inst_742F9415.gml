@@ -1,0 +1,1 @@
+dialogues = ["testnpc1_initial", "testnpc1_second"]

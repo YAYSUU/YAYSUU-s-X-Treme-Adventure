@@ -11,7 +11,7 @@ if (!finished)
     if (progressdelay == 0)
     {
         progress++
-        if (string_char_at(text, progress) == "." || string_char_at(text, progress) == "?" || string_char_at(text, progress) == "!" || string_char_at(text, progress) == ":") && string_char_at(text,progress+1) == " "
+        /*if (string_char_at(text, progress) == "." || string_char_at(text, progress) == "?" || string_char_at(text, progress) == "!" || string_char_at(text, progress) == ":") && string_char_at(text,progress+1) == " "
             progressdelay = 15;
         else if (string_char_at(text, progress) == ",") && string_char_at(text, progress+1) == " "
             progressdelay = 10;
@@ -28,7 +28,15 @@ if (!finished)
 			{
 				audio_play_sound(dialoguesound, 1, false, global.sndvol);
 			}
-        }
+        }*/
+		if (progress >= maxprogress)
+		{
+			finished = true
+		}
+		else if (!playaudiosingle)
+		{
+			audio_play_sound(dialoguesound, 1, false, global.sndvol);
+		}
     }
     else
     {
@@ -36,7 +44,7 @@ if (!finished)
     }
 }
 
-if obj_player.key_jumpp // oops
+if (global.key_jumpp && !tutorialbox)
 {
     if (finished)
         instance_destroy();

@@ -1,0 +1,1 @@
+subtitle = "{col;blk}quickmenu is currently {globswitch;quickmenu;false;true}"

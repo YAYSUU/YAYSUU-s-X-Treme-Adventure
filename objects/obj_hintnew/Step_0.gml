@@ -9,11 +9,8 @@ if (!donotannoymewhiletesting)
 		{
 			with instance_create_depth(0,0,depth,obj_hintdialoguebox)
 			{
-				text=other.subtitle
-				sprite=other.button
-				subimg=other.subimg
-				color="black"
-				nobox=false
+				text = other.subtitle
+				event_user(0)
 			}
 		}
 		audio_play_sound(snd_hint,1,false,global.sndvol)

@@ -3,12 +3,12 @@
 finished = false;
 progress = 0;
 progressdelay = 0;
+maxprogress = 999999;
 hasplayedaudiosingle = false;
-text="The spots on your head look like stars in the sky."
-color="white"
-sprite=-1
-subimg=0
 dialoguesound=snd_dialogue_default
 playaudiosingle=false
 name=""
+namecolor = #FF00FF
 nobox=false
+tutorialbox = false
+show_debug_message("diabox create")
