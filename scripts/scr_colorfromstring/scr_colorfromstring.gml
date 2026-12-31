@@ -1,3 +1,5 @@
+#macro c_picowhite #FFF1E8
+
 function scr_colorfromstring(color){
 	switch color {
 		case "white":
@@ -67,6 +69,7 @@ function scr_colorfromstring(color){
 		
 		case "none":
 		case "no":
+		case "":
 		return #FFFFFF
 		
 		default:

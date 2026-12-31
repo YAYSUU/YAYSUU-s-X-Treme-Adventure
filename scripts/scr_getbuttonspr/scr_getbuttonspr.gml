@@ -1,5 +1,5 @@
 function scr_getbuttonspr(){
-	if (global.inputtype == 2)
+	if (global.inputtype == inputtype_mobile)
 		return spr_mobilebuttons
 	switch (global.buttonsprite)
 	{

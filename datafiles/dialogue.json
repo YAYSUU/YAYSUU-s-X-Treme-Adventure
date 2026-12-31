@@ -51,5 +51,127 @@
 			"namecolor": "peach",
 			"text": "{shake;1}there was no second text in stsa!"
 		}
+	],
+	
+	"superstick_initial": [
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "You saw it too, didn't you?"
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "The robots... the KIDNAPPING... These evil deeds..."
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "Clearly, this must be the work of none other than..."
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "{col;red}{shake;1}EMPEROR EVILLUS!"
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "Never fear, Concerned Citizen!"
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "I, SuperStick, will save the day with my {swirl;2;4}AWESOMETASTIC{shake;0} powers!"
+		}
+	],
+	"superstick_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Any day now...)"
+		}
+	],
+	"ibinu_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(This bunny seems to be lost...)"
+		}
+	],
+	"ibinu_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(They're looking at you...)"
+		}
+	],
+	
+	"possy_initial": [
+		{
+			"name": "Possy",
+			"namecolor": "dgray",
+			"text": "Oh-oh... So mesmerizing..."
+		},
+		{
+			"name": "Possy",
+			"namecolor": "dgray",
+			"text": "Yet, so fleeting..."
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "todo add player dependent lines"
+		}
+	],
+	"possy_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "todo add player dependent lines"
+		}
+	],
+	"sheila_initial": [
+		{
+			"name": "Sheila",
+			"namecolor": "lgray",
+			"text": "La-la... Nothing like watching the sunset together..."
+		},
+		{
+			"name": "Sheila",
+			"namecolor": "lgray",
+			"text": "Wouldn't you agree?"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "todo add player dependent lines"
+		}
+	],
+	"sheila_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "todo add player dependent lines"
+		}
+	],
+	"parker_initial": [
+		{
+			"name": "Parker",
+			"namecolor": "red",
+			"text": "This cave used to be a gold-mine..."
+		},
+		{
+			"name": "Parker",
+			"namecolor": "red",
+			"text": "Now it's just a {shake;2}(hack hack){shake;0} robofest."
+		}
+	],
+	"parker_second": [
+		{
+			"name": "Parker",
+			"namecolor": "red",
+			"text": "I {swirl;2;2}love{shake;0} my job."
+		}
 	]
 }

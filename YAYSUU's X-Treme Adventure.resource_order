@@ -331,6 +331,7 @@
     {"name":"collisionupdate_semislope","order":24,"path":"scripts/collisionupdate_semislope/collisionupdate_semislope.yy",},
     {"name":"collisionupdate_semisolid","order":23,"path":"scripts/collisionupdate_semisolid/collisionupdate_semisolid.yy",},
     {"name":"draw_sprite_tileblock","order":12,"path":"scripts/draw_sprite_tileblock/draw_sprite_tileblock.yy",},
+    {"name":"draw_text_dropshadow","order":59,"path":"scripts/draw_text_dropshadow/draw_text_dropshadow.yy",},
     {"name":"draw_text_yxa","order":5,"path":"scripts/draw_text_yxa/draw_text_yxa.yy",},
     {"name":"dropshadow","order":58,"path":"scripts/dropshadow/dropshadow.yy",},
     {"name":"keytostringtwo","order":39,"path":"scripts/keytostringtwo/keytostringtwo.yy",},

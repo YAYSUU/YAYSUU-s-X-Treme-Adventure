@@ -1,0 +1,1 @@
+dialogues = ["superstick_initial", "superstick_second"]

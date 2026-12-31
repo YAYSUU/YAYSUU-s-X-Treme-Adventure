@@ -396,6 +396,7 @@
     {"id":{"name":"collisionupdate_semislope","path":"scripts/collisionupdate_semislope/collisionupdate_semislope.yy",},},
     {"id":{"name":"collisionupdate_semisolid","path":"scripts/collisionupdate_semisolid/collisionupdate_semisolid.yy",},},
     {"id":{"name":"draw_sprite_tileblock","path":"scripts/draw_sprite_tileblock/draw_sprite_tileblock.yy",},},
+    {"id":{"name":"draw_text_dropshadow","path":"scripts/draw_text_dropshadow/draw_text_dropshadow.yy",},},
     {"id":{"name":"draw_text_yxa","path":"scripts/draw_text_yxa/draw_text_yxa.yy",},},
     {"id":{"name":"dropshadow","path":"scripts/dropshadow/dropshadow.yy",},},
     {"id":{"name":"keytostringtwo","path":"scripts/keytostringtwo/keytostringtwo.yy",},},

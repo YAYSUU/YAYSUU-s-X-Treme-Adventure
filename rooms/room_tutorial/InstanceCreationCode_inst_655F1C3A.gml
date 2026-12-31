@@ -1,1 +1,1 @@
-subtitle="Sometimes, you may find Monitors in levels. Break them with your moves to recieve an item!"
+subtitle="Sometimes, you may find Monitors in levels. Break them with a move to recieve an item!"

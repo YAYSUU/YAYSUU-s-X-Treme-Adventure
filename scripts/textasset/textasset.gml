@@ -111,7 +111,7 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 				case "{inp":
 					{
 						textasset_internal_poptextrun
-						if (global.inputtype == 2 || global.inputtype == 3)
+						if (global.inputtype != inputtype_keyboard)
 						{
 							var buttonindex = 0
 							switch (specialsomething[1])

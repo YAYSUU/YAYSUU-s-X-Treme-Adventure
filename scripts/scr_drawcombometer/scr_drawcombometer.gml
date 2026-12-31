@@ -24,13 +24,15 @@ function draw_combometer(isp2){
 		}
 		draw_set_color(c_white)
 		draw_set_halign(fa_right)
-		draw_text_yxa(592+(isp2*640),112,"x"+string(showncombo),"yellow",true)
+		draw_set_font(global.subtitlefont)
+		draw_text_dropshadow(592+(isp2*640), 112, "x"+string(showncombo), scr_colorfromstring("yellow"))
 	}
 	else if (comboshowtimer <= 60) {
 		draw_sprite_ext(combosprite,0,512+(isp2*640),64,1,1,0,c_white,comboshowtimer/60)
 		draw_set_halign(fa_right)
 		draw_set_alpha(comboshowtimer/60)
-		draw_text_yxa(592+(isp2*640),112,string(showncombobonus),"yellow",true)
+		draw_set_font(global.subtitlefont)
+		draw_text_dropshadow(592+(isp2*640), 112, string(showncombobonus), scr_colorfromstring("yellow"))
 		draw_set_alpha(1)
 	}
 }

@@ -1,3 +1,7 @@
+#macro inputtype_keyboard 0
+#macro inputtype_controller 2
+#macro inputtype_mobile 3
+
 var prevaxislh = axislh
 var prevaxislv = axislv
 axislh = gamepad_axis_value(global.p1_controlslot,gp_axislh)
@@ -9,19 +13,19 @@ p2axislv = gamepad_axis_value(global.p2_controlslot,gp_axislv)
 var prevfullscreen = fullscreen 
 fullscreen = window_get_fullscreen()
 
-if (global.inputtype != 3)
+if (global.inputtype != inputtype_mobile)
 {
-	if keyboard_check_any_pressed(1) && global.inputtype != 0
-		global.inputtype = 0
+	if keyboard_check_any_pressed(1) && global.inputtype != inputtype_keyboard
+		global.inputtype = inputtype_keyboard
 	// NOT ANYMORE!
 }
 if (gamepad_any_button_pressed(global.p1_controlslot) || axislh!=prevaxislh || axislv!=prevaxislv) && global.inputtype != 2 // GAMEPAD PLAYERS CAN REST EASY
-	global.inputtype = 2
-if keyboard_check_any_pressed(2) && global.p2inputtype != 0
-	global.p2inputtype = 0
+	global.inputtype = inputtype_controller
+if keyboard_check_any_pressed(2) && global.p2inputtype != inputtype_keyboard
+	global.p2inputtype = inputtype_keyboard
 if (gamepad_any_button_pressed(global.p2_controlslot) || p2axislh!=p2prevaxislh || p2axislv!=p2prevaxislv) && global.p2inputtype != 2
-	global.p2inputtype = 2
-if (global.inputtype == 0) || (global.inputtype == 3)
+	global.p2inputtype = inputtype_controller
+if (global.inputtype == inputtype_keyboard) || (global.inputtype == inputtype_mobile)
 {
 	global.key_left = keyboard_check(global.p1_leftkey)
 	global.key_leftp = keyboard_check_pressed(global.p1_leftkey)
@@ -41,7 +45,7 @@ if (global.inputtype == 0) || (global.inputtype == 3)
 	global.key_menuaccept = global.key_jumpp || (global.key_start && !global.menubuttontype)
 	global.key_menuquit = global.key_dashp || (global.key_start && global.menubuttontype)
 }
-else if global.inputtype == 2
+else if global.inputtype == inputtype_controller
 {
 	if gamepad_is_connected(global.p1_controlslot)
 	{
@@ -76,9 +80,9 @@ else if global.inputtype == 2
 		global.key_menuquit = global.key_dashp
 	}
 	else
-		global.inputtype=0 // FUCK YOU NO CONTROLLER SCREEN!
+		global.inputtype=inputtype_keyboard // FUCK YOU NO CONTROLLER SCREEN!
 }
-if (global.p2inputtype == 0)
+if (global.p2inputtype == inputtype_keyboard)
 {
 	global.p2_key_left = keyboard_check(global.p2_leftkey)
 	global.p2_key_leftp = keyboard_check_pressed(global.p2_leftkey)
@@ -98,7 +102,7 @@ if (global.p2inputtype == 0)
 	global.p2_key_menuaccept = global.p2_key_jumpp || (global.p2_key_start && !global.menubuttontype)
 	global.p2_key_menuquit = global.p2_key_dashp || (global.p2_key_start && global.menubuttontype)
 }
-else if global.p2inputtype == 2
+else if global.p2inputtype == inputtype_controller
 {
 	if gamepad_is_connected(global.p2_controlslot)
 	{
@@ -133,7 +137,7 @@ else if global.p2inputtype == 2
 		global.p2_key_menuquit = global.p2_key_dashp
 	}
 	else
-		global.p2inputtype = 0
+		global.p2inputtype = inputtype_keyboard
 }
 else
 {

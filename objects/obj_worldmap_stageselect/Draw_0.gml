@@ -9,10 +9,13 @@ draw_set_color(c_white)
 draw_set_alpha(1)
 draw_set_font(global.font)
 draw_text(64,64,lvlname)
-draw_text_yxa(64,96,actname,"white",true)
-if !bosslvl {
-	draw_text_yxa(64,112,"`d  "+string(hiscore),"white",true,,spr_savescoreicon,0)
-	draw_text_yxa(64,128,"`d  "+string(timestring),"white",true,,spr_savetimeicon,0)
+draw_set_font(global.subtitlefont)
+draw_text_dropshadow(64, 96, actname, c_picowhite)
+if !bosslvl
+{
+	myshadow = dropshadow_start(myshadow, 640, 32)
+	draw_textasset(0, 0, statstextasset, "white")
+	dropshadow_end(myshadow, 64, 112)
 	draw_sprite(spr_rank,rank,544,192)
 }
 if global.inputtype=3

@@ -1,19 +1,4 @@
-if global.inputtype=2
-{
-	subtitle="Press `d  to jump!"
-	button=scr_getbuttonspr()
-	subimg=4
-}
-else if global.inputtype=3
-{
-	subtitle="Tap the `d  button to jump!"
-	button=spr_mobilebuttons
-	subimg=4
-}
-else if global.inputtype=0
-{
-	if (random_range(0, 1000) == 0) //teehee ;3
-		subtitle = "Press "+keytostring(global.p1_jumpkey)+" to gedagedi!"
-	else
-		subtitle = "Press "+keytostring(global.p1_jumpkey)+" to jump!"
-}
+if (irandom_range(0, 1000) == 0) //teehee ;3
+	subtitle = "{stswitch;g;mobile;Press;1;Tap} {inp;jump} to gedagedi!"
+else
+	subtitle = "{stswitch;g;mobile;Press;1;Tap} {inp;jump} to jump!"
