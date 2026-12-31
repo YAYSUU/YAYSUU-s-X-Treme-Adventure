@@ -919,6 +919,7 @@
     {"name":"spr_teddylifeicon","order":9,"path":"sprites/spr_teddylifeicon/spr_teddylifeicon.yy",},
     {"name":"spr_text_options","order":3,"path":"sprites/spr_text_options/spr_text_options.yy",},
     {"name":"spr_text","order":2,"path":"sprites/spr_text/spr_text.yy",},
+    {"name":"spr_textassetplaceholder","order":32,"path":"sprites/spr_textassetplaceholder/spr_textassetplaceholder.yy",},
     {"name":"spr_thisisntthelvlselectbg","order":32,"path":"sprites/spr_thisisntthelvlselectbg/spr_thisisntthelvlselectbg.yy",},
     {"name":"spr_tile_chili","order":25,"path":"sprites/spr_tile_chili/spr_tile_chili.yy",},
     {"name":"spr_tile_chill","order":2,"path":"sprites/spr_tile_chill/spr_tile_chill.yy",},
