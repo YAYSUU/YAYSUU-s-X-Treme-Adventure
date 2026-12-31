@@ -28,20 +28,16 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 		if (char == " ")
 		{
 			if (workingchunk != "")
-			{
 				ds_list_add(partlist, workingchunk)
-				workingchunk = ""
-				ds_list_add(partlist, " ")
-			}
+			workingchunk = ""
+			ds_list_add(partlist, " ")
 				
 		}
 		else if (char == "{")
 		{
 			if (workingchunk != "")
-			{
 				ds_list_add(partlist, workingchunk)
-				workingchunk = "{"
-			}
+			workingchunk = "{"
 		}
 		else if (char == "}")
 		{
@@ -62,7 +58,7 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 	var currenttexty = 0
 	var currenttextrun = ""
 	var part
-	for (var i = 0; i <= ds_list_size(partlist); i += 1)
+	for (var i = 0; i < ds_list_size(partlist); i += 1)
 	{
 		part = partlist[|i]
 		if (string_starts_with(part, "{"))
@@ -201,7 +197,7 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 						textasset_internal_poptextrun
 						var shakestruct = {
 							type : textasset_piecetype.shake,
-							strength : scr_colorfromstring(specialsomething[1])
+							strength : real(specialsomething[1])
 						};
 						ds_list_add(textdslist, shakestruct)
 					}
@@ -256,11 +252,12 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 	
 	//convert to array (less memory)
 	var textassetarray = array_create(ds_list_size(textdslist))
-	for (var i = 0; i <= ds_list_size(textdslist); i += 1)
+	for (var i = 0; i < ds_list_size(textdslist); i += 1)
 	{
 		textassetarray[i] = textdslist[|i]
 	}
 	ds_list_destroy(textdslist)
+	return textassetarray
 }
 
 function draw_textasset(px, py, datextasset, progress = -1)
@@ -269,7 +266,7 @@ function draw_textasset(px, py, datextasset, progress = -1)
 	draw_set_alpha(1)
 	var drawoffsetx = px
 	var drawoffsety = py
-	for (var i = 0; i <= array_length(datextasset); i += 1)
+	for (var i = 0; i < array_length(datextasset); i += 1)
 	{
 		switch (datextasset[i].type)
 		{
@@ -280,6 +277,7 @@ function draw_textasset(px, py, datextasset, progress = -1)
 				draw_sprite(datextasset[i].sprite, datextasset[i].framei, drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy)
 				break;
 			case textasset_piecetype.setcolor:
+				show_debug_message(datextasset[i].color)
 				draw_set_colour(datextasset[i].color)
 				break;
 			case textasset_piecetype.setalpha:
@@ -312,7 +310,7 @@ function draw_textasset(px, py, datextasset, progress = -1)
 
 function textasset_cleanup(datextasset)
 {
-	for (var i = 0; i <= array_length(datextasset); i += 1)
+	for (var i = 0; i < array_length(datextasset); i += 1)
 	{
 		delete (datextasset[i])
 	}

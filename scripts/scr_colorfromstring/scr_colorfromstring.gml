@@ -5,11 +5,11 @@ function scr_colorfromstring(color){
 		return #FFF1E8
 		
 		case "lgray":
-		case "lgr":
+		case "lgry":
 		return #C2C3C7
 		
 		case "dgray":
-		case "dgr":
+		case "dgry":
 		return #5F574F
 		
 		case "black":
@@ -17,7 +17,7 @@ function scr_colorfromstring(color){
 		return #000000
 		
 		case "dblue":
-		case "dbl":
+		case "dblu":
 		return #1D2B53
 		
 		case "crimson":
@@ -26,7 +26,7 @@ function scr_colorfromstring(color){
 		return #7E2553
 		
 		case "dgreen":
-		case "dgr":
+		case "dgrn":
 		return #008751
 		
 		case "brown":

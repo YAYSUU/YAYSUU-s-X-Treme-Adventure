@@ -1,1 +1,1 @@
-mytextasset = textasset_create("lalala i am some text :3", 128)
+mytextasset = textasset_create("{col;blu}lalala {col;red}i am{col;blu} {shake;1}some{shake;0} text", 196)
