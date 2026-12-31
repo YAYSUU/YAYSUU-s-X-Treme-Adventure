@@ -699,6 +699,8 @@
     {"name":"spr_hangglider_loose","order":49,"path":"sprites/spr_hangglider_loose/spr_hangglider_loose.yy",},
     {"name":"spr_hangglider","order":46,"path":"sprites/spr_hangglider/spr_hangglider.yy",},
     {"name":"spr_hint","order":4,"path":"sprites/spr_hint/spr_hint.yy",},
+    {"name":"spr_house_blue","order":30,"path":"sprites/spr_house_blue/spr_house_blue.yy",},
+    {"name":"spr_house_pink","order":31,"path":"sprites/spr_house_pink/spr_house_pink.yy",},
     {"name":"spr_housetiles","order":3,"path":"sprites/spr_housetiles/spr_housetiles.yy",},
     {"name":"spr_howtoairdash","order":6,"path":"sprites/spr_howtoairdash/spr_howtoairdash.yy",},
     {"name":"spr_howtowalk","order":7,"path":"sprites/spr_howtowalk/spr_howtowalk.yy",},

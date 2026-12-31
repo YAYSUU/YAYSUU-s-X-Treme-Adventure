@@ -89,7 +89,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.14.4.222",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"YAYSUU's X-Treme Adventure",
   "resources":[
@@ -781,6 +781,8 @@
     {"id":{"name":"spr_hangglider_loose","path":"sprites/spr_hangglider_loose/spr_hangglider_loose.yy",},},
     {"id":{"name":"spr_hangglider","path":"sprites/spr_hangglider/spr_hangglider.yy",},},
     {"id":{"name":"spr_hint","path":"sprites/spr_hint/spr_hint.yy",},},
+    {"id":{"name":"spr_house_blue","path":"sprites/spr_house_blue/spr_house_blue.yy",},},
+    {"id":{"name":"spr_house_pink","path":"sprites/spr_house_pink/spr_house_pink.yy",},},
     {"id":{"name":"spr_housetiles","path":"sprites/spr_housetiles/spr_housetiles.yy",},},
     {"id":{"name":"spr_howtoairdash","path":"sprites/spr_howtoairdash/spr_howtoairdash.yy",},},
     {"id":{"name":"spr_howtowalk","path":"sprites/spr_howtowalk/spr_howtowalk.yy",},},

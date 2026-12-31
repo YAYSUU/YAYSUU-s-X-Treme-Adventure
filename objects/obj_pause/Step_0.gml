@@ -89,7 +89,7 @@ if (global.pause)
 					instance_activate_all()
 					break;
 				case 1:
-					if (global.lives <= 1 && !global.trial)
+					if (global.lives <= 1 && !global.trial) || global.inhub
 						audio_play_sound(snd_nicetry,1,false,global.sndvol)
 					else
 					{
@@ -150,9 +150,9 @@ if (global.pause)
 			audio_resume_all()
 			instance_activate_all()
 		}
-		if retrykey && !(room=room_househub || room=room_househub_extra) && global.lives!=1
+		if retrykey
 		{
-			if (global.lives <= 1 && !global.trial)
+			if (global.lives <= 1 && !global.trial) || global.inhub
 				audio_play_sound(snd_nicetry,1,false,global.sndvol)
 			else
 			{
@@ -163,10 +163,6 @@ if (global.pause)
 				audio_play_sound(snd_confirm,1,false,global.sndvol)
 				scr_restartlevel()
 			}
-		}
-		if retrykey && (room=room_househub || room=room_househub_extra || global.lives=1)
-		{
-			audio_play_sound(snd_nicetry,1,false,global.sndvol)
 		}
 		if optionkey
 		{
