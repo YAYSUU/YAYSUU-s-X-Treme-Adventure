@@ -1,0 +1,1 @@
+myshadow = dropshadow_check(-1, 64, 64) //initialize your dropshadow
