@@ -1,1 +1,1 @@
-mytextasset = textasset_create("{col;blu}lalala {col;red}i am{col;blu} {shake;1}some{shake;0} text", 196)
+mytextasset = textasset_create("{col;blu}owo who's that {spr;spr_yaysuu_wait;0} damn why he so {shake;5}annoyed", 420)

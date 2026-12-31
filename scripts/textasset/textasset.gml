@@ -88,8 +88,8 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 						var chosensprite = asset_get_index(specialsomething[1])
 						var spritestruct = {
 							type : textasset_piecetype.sprite,
-							posx : currenttextstartx,
-							posy : currenttexty,
+							posx : (currenttextstartx + sprite_get_xoffset(chosensprite)),
+							posy : (currenttexty + sprite_get_yoffset(chosensprite)),
 							sprite : chosensprite,
 							framei : real(specialsomething[2])
 						};
