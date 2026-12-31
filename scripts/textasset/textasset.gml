@@ -1,0 +1,319 @@
+enum textasset_piecetype { text, setcolor, sprite, setalpha, shake, objvar, globvar }
+
+#macro textasset_internal_poptextrun if (currenttextrun != "") { \
+var textstruct = { \
+	type : textasset_piecetype.text, \
+	posx : currenttextstartx, \
+	posy : currenttexty, \
+	txt : currenttextrun }; \
+ds_list_add(textdslist, textstruct) \
+currenttextstartx += (string_length(currenttextrun) * charwidth) \
+currenttextrun = "" \
+}
+
+#macro textasset_internal_breakline textasset_internal_poptextrun; \
+currenttextstartx = 0; \
+currenttexty += charheight
+
+#macro textasset_internal_calccurwidth currenttextstartx + (string_length(currenttextrun) * charwidth)
+
+function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
+	//initial string parsing
+	var partlist = ds_list_create()
+	var workingchunk = ""
+	var char
+	for (var i = 1; i <= string_length(text); i += 1)
+	{
+	    char = string_char_at(text, i)
+		if (char == " ")
+		{
+			if (workingchunk != "")
+			{
+				ds_list_add(partlist, workingchunk)
+				workingchunk = ""
+				ds_list_add(partlist, " ")
+			}
+				
+		}
+		else if (char == "{")
+		{
+			if (workingchunk != "")
+			{
+				ds_list_add(partlist, workingchunk)
+				workingchunk = "{"
+			}
+		}
+		else if (char == "}")
+		{
+			ds_list_add(partlist, workingchunk)
+			workingchunk = ""
+		}
+		else
+		{
+			workingchunk += char
+		}
+	}
+	if (workingchunk != "")
+		ds_list_add(partlist, workingchunk)
+	
+	//textasset creation
+	var textdslist = ds_list_create()
+	var currenttextstartx = 0
+	var currenttexty = 0
+	var currenttextrun = ""
+	var part
+	for (var i = 0; i <= ds_list_size(partlist); i += 1)
+	{
+		part = partlist[|i]
+		if (string_starts_with(part, "{"))
+		{
+			var specialsomething = string_split(part, ";")
+			switch (specialsomething[0])
+			{
+				case "{n":
+					{ textasset_internal_breakline }
+					break
+				case "{":
+					{ textasset_internal_poptextrun }
+					break
+				case "{col":
+					{
+						textasset_internal_poptextrun
+						var colorstruct = {
+							type : textasset_piecetype.setcolor,
+							color : scr_colorfromstring(specialsomething[1])
+						};
+						ds_list_add(textdslist, colorstruct)
+					}
+					break
+				case "{spr":
+					{
+						textasset_internal_poptextrun
+						var chosensprite = asset_get_index(specialsomething[1])
+						var spritestruct = {
+							type : textasset_piecetype.sprite,
+							posx : currenttextstartx,
+							posy : currenttexty,
+							sprite : chosensprite,
+							framei : real(specialsomething[2])
+						};
+						var sprwidth = sprite_get_width(chosensprite)
+						var newtextwidth = textasset_internal_calccurwidth + sprwidth
+						if (newtextwidth > maxwidth)
+							{ textasset_internal_breakline }
+						else
+							currenttextstartx = newtextwidth
+						ds_list_add(textdslist, spritestruct)
+					}
+					break
+				case "{inp":
+					{
+						textasset_internal_poptextrun
+						if (global.inputtype == 2 || global.inputtype == 3)
+						{
+							var buttonindex = 0
+							switch (specialsomething[1])
+							{
+								case "up":
+									buttonindex = 0
+									break;
+								case "right":
+									buttonindex = 1
+									break;
+								case "down":
+									buttonindex = 2
+									break;
+								case "left":
+									buttonindex = 3
+									break;
+								case "jump":
+									buttonindex = 4
+									break;
+								case "dash":
+									buttonindex = 5
+									break;
+								case "run":
+									buttonindex = 6
+									break;
+							}
+							var spritestruct = {
+								type : textasset_piecetype.sprite,
+								posx : currenttextstartx,
+								posy : currenttexty,
+								sprite : scr_getbuttonspr(),
+								framei : buttonindex
+							};
+							var newtextwidth = textasset_internal_calccurwidth + 16
+							if (newtextwidth > maxwidth)
+								{ textasset_internal_breakline }
+							else
+								currenttextstartx = newtextwidth
+							ds_list_add(textdslist, spritestruct)
+						}
+						else
+						{
+							var inputget = 0
+							switch (specialsomething[1])
+							{
+								case "up":
+									inputget = global.p1_upkey
+									break;
+								case "right":
+									inputget = global.p1_rightkey
+									break;
+								case "down":
+									inputget = global.p1_downkey
+									break;
+								case "left":
+									inputget = global.p1_leftkey
+									break;
+								case "jump":
+									inputget = global.p1_jumpkey
+									break;
+								case "dash":
+									inputget = global.p1_dashkey
+									break;
+								case "run":
+									inputget = global.p1_runkey
+									break;
+							}
+							currenttextrun = keytostring(inputget)
+							var newtextwidth = textasset_internal_calccurwidth + (string_length(currenttextrun) * charwidth)
+							if (newtextwidth > maxwidth)
+								{ textasset_internal_breakline }
+							else
+								{ textasset_internal_poptextrun }
+						}
+					}
+					break
+				case "{alpha":
+					{
+						textasset_internal_poptextrun
+						var alphastruct = {
+							type : textasset_piecetype.setalpha,
+							alpha : real(specialsomething[1])
+						};
+						ds_list_add(textdslist, alphastruct)
+					}
+					break
+				case "{shake":
+					{
+						textasset_internal_poptextrun
+						var shakestruct = {
+							type : textasset_piecetype.shake,
+							strength : scr_colorfromstring(specialsomething[1])
+						};
+						ds_list_add(textdslist, shakestruct)
+					}
+					break
+				case "{objvar":
+				case "{globvar":
+					{
+						textasset_internal_poptextrun
+						var datype = (specialsomething[0] == "globvar") ? textasset_piecetype.globvar : textasset_piecetype.objvar
+						var varstruct = {
+							type : textasset_piecetype.objvar,
+							posx : currenttextstartx,
+							posy : currenttexty,
+							varname : specialsomething[1]
+						};
+						var reservedcharacters = real(specialsomething[2]) * charwidth
+						var newtextwidth = textasset_internal_calccurwidth + reservedcharacters
+						if (newtextwidth > maxwidth)
+							{ textasset_internal_breakline }
+						else
+							currenttextstartx = newtextwidth
+						ds_list_add(textdslist, varstruct)
+					}
+					break
+			}
+		}
+		else if (part == " ")
+		{
+			currenttextrun += " "
+		}
+		else
+		{
+			var newtextwidth = textasset_internal_calccurwidth + (string_length(part) * charwidth)
+			if (newtextwidth > maxwidth)
+			{
+				textasset_internal_breakline
+				currenttextrun = part
+			}
+			else
+				currenttextrun += part
+		}
+	}
+	
+	{
+		var newtextwidth = textasset_internal_calccurwidth
+		if (newtextwidth > maxwidth)
+			{ textasset_internal_breakline }
+		else
+			{ textasset_internal_poptextrun }
+	}
+	ds_list_destroy(partlist)
+	
+	//convert to array (less memory)
+	var textassetarray = array_create(ds_list_size(textdslist))
+	for (var i = 0; i <= ds_list_size(textdslist); i += 1)
+	{
+		textassetarray[i] = textdslist[|i]
+	}
+	ds_list_destroy(textdslist)
+}
+
+function draw_textasset(px, py, datextasset, progress = -1)
+{
+	draw_set_colour(#FFFFFF)
+	draw_set_alpha(1)
+	var drawoffsetx = px
+	var drawoffsety = py
+	for (var i = 0; i <= array_length(datextasset); i += 1)
+	{
+		switch (datextasset[i].type)
+		{
+			case textasset_piecetype.text:
+				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, datextasset[i].txt)
+				break;
+			case textasset_piecetype.sprite:
+				draw_sprite(datextasset[i].sprite, datextasset[i].framei, drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy)
+				break;
+			case textasset_piecetype.setcolor:
+				draw_set_colour(datextasset[i].color)
+				break;
+			case textasset_piecetype.setalpha:
+				draw_set_alpha(datextasset[i].alpha)
+				break;
+			case textasset_piecetype.shake:
+				var stronk = datextasset[i].strength
+				if (stronk == 0)
+				{
+					drawoffsetx = px
+					drawoffsety = py
+				}
+				else
+				{
+					drawoffsetx = px + choose(-stronk, 0, stronk)
+					drawoffsety = py + choose(-stronk, 0, stronk)
+				}
+				break;
+			case textasset_piecetype.objvar:
+				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(variable_instance_get(id, datextasset[i].varname)))
+				break;
+			case textasset_piecetype.globvar:
+				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(variable_global_get(datextasset[i].varname)))
+				break;
+		}
+	}
+	draw_set_colour(#FFFFFF)
+	draw_set_alpha(1)
+}
+
+function textasset_cleanup(datextasset)
+{
+	for (var i = 0; i <= array_length(datextasset); i += 1)
+	{
+		delete (datextasset[i])
+	}
+}

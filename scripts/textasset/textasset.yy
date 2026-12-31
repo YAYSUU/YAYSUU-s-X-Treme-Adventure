@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"textasset",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"textasset",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

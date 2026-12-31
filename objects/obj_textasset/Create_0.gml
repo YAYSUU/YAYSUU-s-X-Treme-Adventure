@@ -1,0 +1,1 @@
+mytextasset = textasset_create("lalala i am some text :3", 128)
