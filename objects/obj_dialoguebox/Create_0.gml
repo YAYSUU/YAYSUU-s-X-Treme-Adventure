@@ -11,4 +11,4 @@ name=""
 namecolor = #FF00FF
 nobox=false
 tutorialbox = false
-show_debug_message("diabox create")
+//show_debug_message("diabox create")

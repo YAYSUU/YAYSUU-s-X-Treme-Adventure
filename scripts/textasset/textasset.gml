@@ -1,4 +1,5 @@
-enum textasset_piecetype { text, setcolor, sprite, setalpha, shake, objvar, globvar }
+enum textasset_piecetype { text, setcolor, sprite, setalpha, shake, variable, delay, setspeed, setoffset, swirl }
+//bro tip: if you are jasper it's probably better not to touch any of this
 
 #macro textasset_internal_poptextrun if (currenttextrun != "") { \
 var textstruct = { \
@@ -22,10 +23,11 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 	var partlist = ds_list_create()
 	var workingchunk = ""
 	var char
+	var isspecial = false
 	for (var i = 1; i <= string_length(text); i += 1)
 	{
 	    char = string_char_at(text, i)
-		if (char == " ")
+		if (char == " " && !isspecial)
 		{
 			if (workingchunk != "")
 				ds_list_add(partlist, workingchunk)
@@ -38,11 +40,13 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 			if (workingchunk != "")
 				ds_list_add(partlist, workingchunk)
 			workingchunk = "{"
+			isspecial = true
 		}
 		else if (char == "}")
 		{
 			ds_list_add(partlist, workingchunk)
 			workingchunk = ""
+			isspecial = false
 		}
 		else
 		{
@@ -206,18 +210,17 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 						ds_list_add(textdslist, shakestruct)
 					}
 					break
-				case "{objvar":
-				case "{globvar":
+				case "{dynvar":
 					{
 						textasset_internal_poptextrun
-						var datype = (specialsomething[0] == "globvar") ? textasset_piecetype.globvar : textasset_piecetype.objvar
 						var varstruct = {
-							type : textasset_piecetype.objvar,
+							type : textasset_piecetype.variable,
 							posx : currenttextstartx,
 							posy : currenttexty,
-							varname : specialsomething[1]
+							varname : specialsomething[2],
+							varidentifier : specialsomething[1]
 						};
-						var reservedcharacters = real(specialsomething[2]) * charwidth
+						var reservedcharacters = real(specialsomething[3]) * charwidth
 						var newtextwidth = textasset_internal_calccurwidth + reservedcharacters
 						if (newtextwidth > maxwidth)
 							{ textasset_internal_breakline }
@@ -225,6 +228,73 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 							currenttextstartx = newtextwidth
 						ds_list_add(textdslist, varstruct)
 						global.textasset_charactercount++
+					}
+					break
+				case "{stswitch":
+					{
+						textasset_internal_poptextrun
+						var checkvalue = string(get_variable_stringy(specialsomething[1], specialsomething[2]))
+						var usedefault = true
+						for (var j = 4; j < array_length(specialsomething); j += 2)
+						{
+							if (specialsomething[j] == checkvalue)
+							{
+								j++
+								currenttextrun = specialsomething[j]
+								usedefault = false
+								break;
+							}
+						}
+						if (usedefault)
+							currenttextrun = specialsomething[3]
+						var newtextwidth = textasset_internal_calccurwidth + (string_length(currenttextrun) * charwidth)
+						global.textasset_charactercount += string_length(currenttextrun)
+						if (newtextwidth > maxwidth)
+							{ textasset_internal_breakline }
+						else
+							{ textasset_internal_poptextrun }
+					}
+					break
+				case "{d":
+					{
+						textasset_internal_poptextrun
+						var delaystruct = {
+							type : textasset_piecetype.delay,
+							frames : real(specialsomething[1])
+						};
+						ds_list_add(textdslist, delaystruct)
+					}
+					break
+				case "{readspd":
+					{
+						textasset_internal_poptextrun
+						var speedstruct = {
+							type : textasset_piecetype.setspeed,
+							frames : real(specialsomething[1])
+						};
+						ds_list_add(textdslist, speedstruct)
+					}
+					break
+				case "{offset":
+					{
+						textasset_internal_poptextrun
+						var offsetstruct = {
+							type : textasset_piecetype.setoffset,
+							offx : real(specialsomething[1]),
+							offy : real(specialsomething[2])
+						};
+						ds_list_add(textdslist, offsetstruct)
+					}
+					break
+				case "{swirl":
+					{
+						textasset_internal_poptextrun
+						var swirlstruct = {
+							type : textasset_piecetype.swirl,
+							sped : real(specialsomething[1]),
+							radius : real(specialsomething[2])
+						};
+						ds_list_add(textdslist, swirlstruct)
 					}
 					break
 			}
@@ -266,9 +336,9 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 	return textassetarray
 }
 
-function draw_textasset(px, py, datextasset, progress = -1)
+function draw_textasset(px, py, datextasset, defaultcolor = "no", progress = -1)
 {
-	draw_set_colour(#FFFFFF)
+	draw_set_colour(scr_colorfromstring(defaultcolor))
 	draw_set_alpha(1)
 	var drawoffsetx = px
 	var drawoffsety = py
@@ -320,13 +390,19 @@ function draw_textasset(px, py, datextasset, progress = -1)
 					drawoffsety = py + irandom_range(-stronk, stronk)
 				}
 				break;
-			case textasset_piecetype.objvar:
-				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(variable_instance_get(id, datextasset[i].varname)))
+			case textasset_piecetype.variable:
+				var value = get_variable_stringy(datextasset[i].varidentifier, datextasset[i].varname)
+				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(value))
 				charactercount++;
 				break;
-			case textasset_piecetype.globvar:
-				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(variable_global_get(datextasset[i].varname)))
-				charactercount++;
+			case textasset_piecetype.setoffset:
+				drawoffsetx = px + datextasset[i].offx
+				drawoffsety = py + datextasset[i].offy
+				break;
+			case textasset_piecetype.swirl:
+				var radianresult = current_time * datextasset[i].sped * pi * 0.0008
+				drawoffsetx = px + (sin(radianresult) * datextasset[i].radius)
+				drawoffsety = py + (cos(radianresult) * datextasset[i].radius)
 				break;
 		}
 		if (charactercount >= progress && progress != -1)
@@ -341,5 +417,18 @@ function textasset_cleanup(datextasset)
 	for (var i = 0; i < array_length(datextasset); i += 1)
 	{
 		delete (datextasset[i])
+	}
+}
+
+function get_variable_stringy(varidentifier, varname)
+{
+	switch (varidentifier)
+	{
+		case "o":
+			return variable_instance_get(id, varname)
+		case "g":
+			return variable_global_get(varname)
+		default:
+			return variable_instance_get(instance_find(asset_get_index(varidentifier), 0), varname)
 	}
 }

@@ -8,8 +8,8 @@
   "name":"obj_hintdialoguebox",
   "overriddenProperties":[],
   "parent":{
-    "name":"technical",
-    "path":"folders/Objects/levelobjs/technical.yy",
+    "name":"gui",
+    "path":"folders/Objects/gui.yy",
   },
   "parentObjectId":{
     "name":"obj_dialoguebox",

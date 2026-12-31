@@ -1,2 +1,2 @@
 draw_set_font(global.subtitlefont)
-draw_textasset(x, y, mytextasset, drawprogress)
+draw_textasset(x, y, mytextasset, "blue", drawprogress)

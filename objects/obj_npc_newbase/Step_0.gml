@@ -22,9 +22,9 @@ if talking
 	global.mainplayer.showarrow = false
 	if !instance_exists(obj_dialoguebox)
 	{
-		show_debug_message("make new dialoguebox")
+		//show_debug_message("make new dialoguebox")
 		dialogueprogress++
-		show_debug_message(dialogueprogress)
+		//show_debug_message(dialogueprogress)
 		var dialoguearray = global.dialoguestruct[$ dialogues[selecteddialogue]]
 		if (dialogueprogress < array_length(dialoguearray))
 		{

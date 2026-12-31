@@ -1,55 +1,55 @@
 {
 	"testnpc1_initial": [
 		{
-			"name": "yan",
-			"namecolor": "yellow",
-			"text": "{col;wit}hi i am yan i am npc but better!"
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "{swirl;2;4}weeeee!"
 		},
 		{
-			"name": "yaysuu probably",
-			"namecolor": "white",
-			"text": "{col;wit}...okay?"
-		},
-		{
-			"name": "yan",
-			"namecolor": "yellow",
-			"text": "{col;wit}{shake;1}another{shake;0} line because testing or sum shit"
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "{shake;1}AAAAAAAAAAAAAH!"
 		}
 	],
 	"testnpc1_second": [
 		{
-			"name": "yan",
-			"namecolor": "yellow",
-			"text": "{col;red}THIS IS TEXT 2 SO IT'S RED WHOAH"
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "no more"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "{swirl;2;4}okay fine here's more swirl weeee"
 		}
 	],
 	"testnpc2_initial": [
 		{
 			"name": "skibidi toilet",
 			"namecolor": "peach",
-			"text": "{col;wit}im a text test test text text yes yes"
+			"text": "im a text test test text text yes yes"
 		},
 		{
 			"name": "jumbo josh!",
 			"namecolor": "green",
-			"text": "{col;wit}this is another line of text and not a line of cocaine"
+			"text": "this is another line of text and not a line of cocaine"
 		},
 		{
 			"name": "spongebob squarepants",
 			"namecolor": "yellow",
-			"text": "{col;wit}im spongebob suarepants lvie in pineapple sea under the water me sponge water"
+			"text": "im spongebob suarepants lvie in pineapple sea under the water me sponge water"
 		}
 	],
 	"testnpc2_second": [
 		{
 			"name": "skibidi",
 			"namecolor": "peach",
-			"text": "{col;wit}wait a second!"
+			"text": "wait a second!"
 		},
 		{
 			"name": "skibidi",
 			"namecolor": "peach",
-			"text": "{col;wit}{shake;1}there was no second text in stsa!"
+			"text": "{shake;1}there was no second text in stsa!"
 		}
 	]
 }
