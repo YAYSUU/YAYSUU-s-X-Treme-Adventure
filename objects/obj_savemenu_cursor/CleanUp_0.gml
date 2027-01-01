@@ -1,0 +1,2 @@
+textasset_cleanup(mytextasset)
+dropshadow_cleanup(myshadow)

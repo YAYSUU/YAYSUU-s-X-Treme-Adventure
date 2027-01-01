@@ -1,4 +1,4 @@
-enum textasset_piecetype { text, setcolor, sprite, setalpha, shake, variable, delay, setspeed, setoffset, swirl, reset }
+enum textasset_piecetype { text, setcolor, sprite, setalpha, shake, variable, delay, setspeed, setoffset, swirl, reset, widthinfo }
 //bro tip: if you are jasper it's probably better not to touch any of this
 
 #macro textasset_internal_poptextrun if (currenttextrun != "") { \
@@ -13,10 +13,17 @@ currenttextrun = "" \
 }
 
 #macro textasset_internal_breakline textasset_internal_poptextrun; \
+if (rightside) { \
+	var widthstruct = { \
+	type : textasset_piecetype.widthinfo, \
+	width : textasset_internal_calccurwidth }; \
+	ds_list_add(textdslist, widthstruct) \
+}\
 currenttextstartx = 0; \
-currenttexty += charheight
+currenttexty += charheight \
+currenttextwidth = 0
 
-#macro textasset_internal_calccurwidth currenttextstartx + (string_length(currenttextrun) * charwidth)
+#macro textasset_internal_calccurwidth (currenttextstartx + (string_length(currenttextrun) * charwidth))
 
 function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 	var rightside = maxwidth < 0
@@ -333,7 +340,9 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 		else if (part == " ")
 		{
 			if (currenttextrun != "" || currenttextstartx != 0)
+			{
 				currenttextrun += " "
+			}
 		}
 		else
 		{
@@ -351,30 +360,22 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 	
 	{
 		var newtextwidth = textasset_internal_calccurwidth
-		if (newtextwidth > maxwidth)
-			{ textasset_internal_breakline }
-		else
-			{ textasset_internal_poptextrun }
+		textasset_internal_breakline
 	}
 	ds_list_destroy(partlist)
 	if (rightside)
 	{
 		var curlength = 0
-		var currentstart = 0
-		var currentend = 0
-		var lasty = 0
-		var a
-		for (var i = 0; i < ds_list_size(textdslist); i += 1)
+		for (var i = ds_list_size(textdslist)-1; i >= 0; i -= 1)
 		{
-			a = textdslist[|i]
-			if (a.type == textasset_piecetype.text || a.type == textasset_piecetype.sprite)
-			if (a.posy != lasty)
+			if (textdslist[|i].type == textasset_piecetype.text || textdslist[|i].type == textasset_piecetype.sprite)
 			{
-				currentend = i
-				for (var j = currentstart; j < currentend; j += 1)
-				{
-					
-				}
+				textdslist[|i].posx -= curlength
+			}
+			else if (textdslist[|i].type == textasset_piecetype.widthinfo)
+			{
+				curlength = textdslist[|i].width
+				ds_list_delete(textdslist, i)
 			}
 		}
 	}

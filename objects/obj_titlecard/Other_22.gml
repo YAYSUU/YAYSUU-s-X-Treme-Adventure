@@ -1,5 +1,7 @@
 /// @description yes
 // You can write your code in this editor
+if !global.inlevel
+	return;
 draw_set_alpha(image_alpha)
 if image_alpha>0
 {
@@ -12,6 +14,6 @@ if image_alpha>0
 	draw_set_font(global.subtitlefont)
 	draw_text_dropshadow(32, 64, actname, c_picowhite)
 	draw_sprite_tiled(spr_titlecard_bottomhalf,0,0-xoffset,64-(64*image_alpha))
-	draw_text_dropshadow(32, 448, "Mission: "+mission, c_picowhite)
+	draw_text_dropshadow(32, 448, mission, c_picowhite)
 }
 draw_set_alpha(1)

@@ -1,6 +1,6 @@
 /// @description which level am i on
 // You can write your code in this editor
-if global.levelloadtype=loadtype.nextroom
+if global.levelloadtype=loadtype.nextroom || global.levelloadtype=loadtype.menu
 	return;
 image_alpha=1
 visible = true // FUCK YOU! YOU FUCKIN' DICK.
@@ -68,3 +68,5 @@ switch room {
 	image_alpha=0
 	break;
 }
+draw_set_font(global.subtitlefont)
+mission = string_wrap("Mission: " + mission, 576)

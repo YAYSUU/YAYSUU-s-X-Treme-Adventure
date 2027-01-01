@@ -401,7 +401,6 @@
     {"id":{"name":"draw_text_dropshadow","path":"scripts/draw_text_dropshadow/draw_text_dropshadow.yy",},},
     {"id":{"name":"draw_text_yxa","path":"scripts/draw_text_yxa/draw_text_yxa.yy",},},
     {"id":{"name":"dropshadow","path":"scripts/dropshadow/dropshadow.yy",},},
-    {"id":{"name":"keytostringtwo","path":"scripts/keytostringtwo/keytostringtwo.yy",},},
     {"id":{"name":"loadroom","path":"scripts/loadroom/loadroom.yy",},},
     {"id":{"name":"math","path":"scripts/math/math.yy",},},
     {"id":{"name":"preloadactualroom","path":"scripts/preloadactualroom/preloadactualroom.yy",},},

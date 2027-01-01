@@ -334,7 +334,6 @@
     {"name":"draw_text_dropshadow","order":59,"path":"scripts/draw_text_dropshadow/draw_text_dropshadow.yy",},
     {"name":"draw_text_yxa","order":5,"path":"scripts/draw_text_yxa/draw_text_yxa.yy",},
     {"name":"dropshadow","order":58,"path":"scripts/dropshadow/dropshadow.yy",},
-    {"name":"keytostringtwo","order":39,"path":"scripts/keytostringtwo/keytostringtwo.yy",},
     {"name":"loadroom","order":8,"path":"scripts/loadroom/loadroom.yy",},
     {"name":"math","order":52,"path":"scripts/math/math.yy",},
     {"name":"preloadactualroom","order":10,"path":"scripts/preloadactualroom/preloadactualroom.yy",},
