@@ -29,12 +29,50 @@ if talking
 		if (dialogueprogress < array_length(dialoguearray))
 		{
 			var dialoguedata = dialoguearray[dialogueprogress]
-			with instance_create_depth(0,0,depth,obj_dialoguebox)
+			if (struct_exists(dialoguedata, "special"))
 			{
-				name = dialoguedata.name
-				namecolor = scr_colorfromstring(dialoguedata.namecolor)
-				text = dialoguedata.text
-				event_user(0)
+				switch (dialoguedata.special)
+				{
+					case "player":
+						with instance_create_depth(0,0,depth,obj_dialoguebox)
+						{
+							name = ""
+							if (global.char == "Y")
+							{
+								if (dialoguedata.showname)
+								{
+									name = "YAYSUU"
+									namecolor = scr_colorfromstring("white")
+								}
+								text = dialoguedata.textY
+							}
+							else if (global.char == "T")
+							{
+								if (dialoguedata.showname)
+								{
+									name = "Teddy"
+									namecolor = scr_colorfromstring("orange")
+								}
+								text = dialoguedata.textT
+							}
+							event_user(0)
+						}
+						break;
+				}
+			}
+			else
+			{
+				with instance_create_depth(0,0,depth,obj_dialoguebox)
+				{
+					name = dialoguedata.name
+					namecolor = scr_colorfromstring(dialoguedata.namecolor)
+					text = dialoguedata.text
+					if (struct_exists(dialoguedata, "dialoguesound"))
+						dialoguesound = asset_get_index(dialoguedata.dialoguesound)
+					if (struct_exists(dialoguedata, "playaudiosingle"))
+						playaudiosingle = dialoguedata.playaudiosingle
+					event_user(0)
+				}
 			}
 		}
 		else

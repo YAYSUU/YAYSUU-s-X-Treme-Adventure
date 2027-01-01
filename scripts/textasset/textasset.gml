@@ -439,8 +439,8 @@ function draw_textasset(px, py, datextasset, defaultcolor = "no", progress = -1)
 				}
 				else
 				{
-					drawoffsetx = px + irandom_range(-stronk, stronk)
-					drawoffsety = py + irandom_range(-stronk, stronk)
+					drawoffsetx = px + random_range(-stronk, stronk)
+					drawoffsety = py + random_range(-stronk, stronk)
 				}
 				break;
 			case textasset_piecetype.variable:

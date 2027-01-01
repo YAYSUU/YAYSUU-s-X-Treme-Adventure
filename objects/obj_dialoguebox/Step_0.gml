@@ -11,6 +11,7 @@ if (!finished)
     if (progressdelay == 0)
     {
         progress++
+		progressdelay = 1
         /*if (string_char_at(text, progress) == "." || string_char_at(text, progress) == "?" || string_char_at(text, progress) == "!" || string_char_at(text, progress) == ":") && string_char_at(text,progress+1) == " "
             progressdelay = 15;
         else if (string_char_at(text, progress) == ",") && string_char_at(text, progress+1) == " "

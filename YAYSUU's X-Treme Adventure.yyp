@@ -86,6 +86,7 @@
   "IncludedFiles":[
     {"$GMIncludedFile":"","%Name":"bossdialogue.json","CopyToMask":-1,"filePath":"datafiles","name":"bossdialogue.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"dialogue.json","CopyToMask":-1,"filePath":"datafiles","name":"dialogue.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"eliza.json","CopyToMask":-1,"filePath":"datafiles","name":"eliza.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"README.txt","CopyToMask":-1,"filePath":"datafiles","name":"README.txt","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
   ],
   "isEcma":false,
@@ -426,6 +427,7 @@
     {"id":{"name":"scr_keytostring","path":"scripts/scr_keytostring/scr_keytostring.yy",},},
     {"id":{"name":"scr_layerobjects","path":"scripts/scr_layerobjects/scr_layerobjects.yy",},},
     {"id":{"name":"scr_levelstart","path":"scripts/scr_levelstart/scr_levelstart.yy",},},
+    {"id":{"name":"scr_loadfileasstring","path":"scripts/scr_loadfileasstring/scr_loadfileasstring.yy",},},
     {"id":{"name":"scr_loadnewstage","path":"scripts/scr_loadnewstage/scr_loadnewstage.yy",},},
     {"id":{"name":"scr_obtainachievement","path":"scripts/scr_obtainachievement/scr_obtainachievement.yy",},},
     {"id":{"name":"scr_pausesurf","path":"scripts/scr_pausesurf/scr_pausesurf.yy",},},

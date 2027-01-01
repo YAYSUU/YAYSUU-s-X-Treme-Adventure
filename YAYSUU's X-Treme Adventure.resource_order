@@ -359,6 +359,7 @@
     {"name":"scr_keytostring","order":37,"path":"scripts/scr_keytostring/scr_keytostring.yy",},
     {"name":"scr_layerobjects","order":51,"path":"scripts/scr_layerobjects/scr_layerobjects.yy",},
     {"name":"scr_levelstart","order":2,"path":"scripts/scr_levelstart/scr_levelstart.yy",},
+    {"name":"scr_loadfileasstring","order":60,"path":"scripts/scr_loadfileasstring/scr_loadfileasstring.yy",},
     {"name":"scr_loadnewstage","order":44,"path":"scripts/scr_loadnewstage/scr_loadnewstage.yy",},
     {"name":"scr_obtainachievement","order":32,"path":"scripts/scr_obtainachievement/scr_obtainachievement.yy",},
     {"name":"scr_pausesurf","order":48,"path":"scripts/scr_pausesurf/scr_pausesurf.yy",},

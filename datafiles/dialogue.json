@@ -119,16 +119,18 @@
 			"text": "Yet, so fleeting..."
 		},
 		{
-			"name": "",
-			"namecolor": "",
-			"text": "todo add player dependent lines"
+			"special": "player",
+			"showname": true,
+			"textY": "Ain't that the truth...",
+			"textT": "...whatever."
 		}
 	],
 	"possy_second": [
 		{
-			"name": "",
-			"namecolor": "",
-			"text": "todo add player dependent lines"
+			"special": "player",
+			"showname": false,
+			"textY": "(You thought about sitting down, but you've got places to be.)",
+			"textT": "(No time for playing around!)"
 		}
 	],
 	"sheila_initial": [
@@ -143,16 +145,18 @@
 			"text": "Wouldn't you agree?"
 		},
 		{
-			"name": "",
-			"namecolor": "",
-			"text": "todo add player dependent lines"
+			"special": "player",
+			"showname": true,
+			"textY": "...",
+			"textT": "Yeesh, get a room."
 		}
 	],
 	"sheila_second": [
 		{
-			"name": "",
-			"namecolor": "",
-			"text": "todo add player dependent lines"
+			"special": "player",
+			"showname": false,
+			"textY": "(You thought about saying something, but you couldn't bear.)",
+			"textT": "(Better get going!)"
 		}
 	],
 	"parker_initial": [
@@ -172,6 +176,135 @@
 			"name": "Parker",
 			"namecolor": "red",
 			"text": "I {swirl;2;2;0}l{sw;.1}o{sw;.1}v{sw;.1}e{r} my job."
+		}
+	],
+	
+	"vip1_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Knock knock...)",
+			"dialoguesound": "snd_knockknock",
+			"playaudiosingle": true
+		},
+		{
+			"name": "???",
+			"namecolor": "lavender",
+			"text": "Hey, why don't ya move it before I say a word that'll up this game's age rating?"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Seems you can't go in...)"
+		}
+	],
+	"vip_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Better get going!)"
+		}
+	],
+	"vip2_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Knock knock...)",
+			"dialoguesound": "snd_knockknock",
+			"playaudiosingle": true
+		},
+		{
+			"name": "???",
+			"namecolor": "green",
+			"text": "I'm the grass man, but, oh man... There's no grass here! What do they want me to do?!"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Seems you can't go in...)"
+		}
+	],
+	"vip3_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Knock knock...)",
+			"dialoguesound": "snd_knockknock",
+			"playaudiosingle": true
+		},
+		{
+			"name": "???",
+			"namecolor": "yellow",
+			"text": "Hey, you! Go away! I spent 5 bucks on this gamepass and I'm not gonna let you ruin it!"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Seems you can't go in...)"
+		}
+	],
+	"vip4_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Knock knock...)",
+			"dialoguesound": "snd_knockknock",
+			"playaudiosingle": true
+		},
+		{
+			"name": "???",
+			"namecolor": "orange",
+			"text": "Sometimes I paint myself orange, and roll outside in the dirt, pretending I'm a carrot. It makes me feel safe."
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(...???)"
+		}
+	],
+	"vip4_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Better get going.)"
+		}
+	],
+	"lockeddoor_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(You walked all the way back here to find this locked door.)"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(What a profound waste of time...)"
+		}
+	],
+	"lockeddoor_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(...well! No time like the present.)"
+		}
+	],
+	"closet_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(It's a closet.)"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(None of the clothes fit you... or are tangible, for that matter.)"
+		}
+	],
+	"closet_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(You should probably stop looking.)"
 		}
 	]
 }
