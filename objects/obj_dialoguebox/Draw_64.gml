@@ -11,8 +11,7 @@ if !nobox
 }
 if (name != "")
 {
-	draw_text_colour(17,328,name,c_black,c_black,c_black,c_black,1)
-	draw_text_colour(16,327,name,namecolor,namecolor,namecolor,namecolor,1)
+	draw_text_dropshadow(16,327,name,namecolor)
 }
 var defaultcolor = tutorialbox ? "black" : "white"
 if (finished)

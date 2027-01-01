@@ -1,4 +1,4 @@
-enum textasset_piecetype { text, setcolor, sprite, setalpha, shake, variable, delay, setspeed, setoffset, swirl }
+enum textasset_piecetype { text, setcolor, sprite, setalpha, shake, variable, delay, setspeed, setoffset, swirl, reset }
 //bro tip: if you are jasper it's probably better not to touch any of this
 
 #macro textasset_internal_poptextrun if (currenttextrun != "") { \
@@ -19,6 +19,8 @@ currenttexty += charheight
 #macro textasset_internal_calccurwidth currenttextstartx + (string_length(currenttextrun) * charwidth)
 
 function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
+	var rightside = maxwidth < 0
+	maxwidth = abs(maxwidth)
 	//initial string parsing
 	var partlist = ds_list_create()
 	var workingchunk = ""
@@ -63,6 +65,9 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 	var currenttextrun = ""
 	var part
 	global.textasset_charactercount = 0
+	var lastswirlspeed = 0
+	var lastswirlradius = 0
+	var lastswirltimeoffset = 0
 	for (var i = 0; i < ds_list_size(partlist); i += 1)
 	{
 		part = partlist[|i]
@@ -292,7 +297,33 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 						var swirlstruct = {
 							type : textasset_piecetype.swirl,
 							sped : real(specialsomething[1]),
-							radius : real(specialsomething[2])
+							radius : real(specialsomething[2]),
+							timeoffset : real(specialsomething[3])
+						};
+						lastswirlspeed = real(specialsomething[1])
+						lastswirlradius = real(specialsomething[2])
+						lastswirltimeoffset = real(specialsomething[3])
+						ds_list_add(textdslist, swirlstruct)
+					}
+					break
+				case "{r":
+					{
+						textasset_internal_poptextrun
+						var resetstruct = {
+							type : textasset_piecetype.reset
+						};
+						ds_list_add(textdslist, resetstruct)
+					}
+					break
+				case "{sw":
+					{
+						textasset_internal_poptextrun
+						lastswirltimeoffset += real(specialsomething[1])
+						var swirlstruct = {
+							type : textasset_piecetype.swirl,
+							sped : lastswirlspeed,
+							radius : lastswirlradius,
+							timeoffset : lastswirltimeoffset
 						};
 						ds_list_add(textdslist, swirlstruct)
 					}
@@ -301,7 +332,8 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 		}
 		else if (part == " ")
 		{
-			currenttextrun += " "
+			if (currenttextrun != "" || currenttextstartx != 0)
+				currenttextrun += " "
 		}
 		else
 		{
@@ -325,6 +357,27 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 			{ textasset_internal_poptextrun }
 	}
 	ds_list_destroy(partlist)
+	if (rightside)
+	{
+		var curlength = 0
+		var currentstart = 0
+		var currentend = 0
+		var lasty = 0
+		var a
+		for (var i = 0; i < ds_list_size(textdslist); i += 1)
+		{
+			a = textdslist[|i]
+			if (a.type == textasset_piecetype.text || a.type == textasset_piecetype.sprite)
+			if (a.posy != lasty)
+			{
+				currentend = i
+				for (var j = currentstart; j < currentend; j += 1)
+				{
+					
+				}
+			}
+		}
+	}
 	
 	//convert to array (less memory)
 	var textassetarray = array_create(ds_list_size(textdslist))
@@ -400,9 +453,15 @@ function draw_textasset(px, py, datextasset, defaultcolor = "no", progress = -1)
 				drawoffsety = py + datextasset[i].offy
 				break;
 			case textasset_piecetype.swirl:
-				var radianresult = current_time * datextasset[i].sped * pi * 0.0008
+				var radianresult = (current_time + (datextasset[i].timeoffset * 1000)) * datextasset[i].sped * pi * 0.0008
 				drawoffsetx = px + (sin(radianresult) * datextasset[i].radius)
 				drawoffsety = py + (cos(radianresult) * datextasset[i].radius)
+				break;
+			case textasset_piecetype.reset:
+				drawoffsetx = px
+				drawoffsety = py
+				draw_set_colour(scr_colorfromstring(defaultcolor))
+				draw_set_alpha(1)
 				break;
 		}
 		if (charactercount >= progress && progress != -1)

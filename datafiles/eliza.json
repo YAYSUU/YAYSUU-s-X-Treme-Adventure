@@ -1,0 +1,38 @@
+{
+	"enter_shop": [
+		"yo yo yo what's is up! it's me! eliz",
+		"i got SHAREZ of WAREZ my dude",
+		"hmmm, i wonder what's for sale...",
+		{ "textinitial": "big deals big steals! ${discount*100f}% off!",
+		"textfinish": "big deals big steals! 0% off!" }
+	],
+	"desc_level_glowstickcity": "you better crack like an glowstick before you get hit like an golf ball!",
+	"desc_music_chillfields": "",
+	"desc_music_mysticmanor": "",
+	"prompt_buy": [
+		"EXCHANGE MONEY FOR GOOD AND SERVICE"
+	],
+	"buy_accepted": [
+		"thanks for the!"
+	],
+	"buy_cancelled": [
+		"how would you not want to buy my great wares!"
+	],
+	"item_sold_out": [
+		"stock out sad face ):"
+	],
+	"cant_afford_item": [
+		"is there any use to you!?"
+	],
+	"back_to_main_shop_menu": [
+		""
+	],
+	"leave_shop": [
+		"bye bye! come bye back boon!",
+		"thanks for shopping! come"
+	],
+	
+	"prompt_talk": [
+		"talk? modulate? i've got STRINGS of text boi!"
+	]
+}

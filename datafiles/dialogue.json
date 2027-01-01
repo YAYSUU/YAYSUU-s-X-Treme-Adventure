@@ -3,7 +3,7 @@
 		{
 			"name": "vassie",
 			"namecolor": "pink",
-			"text": "{swirl;2;4}weeeee!"
+			"text": "{swirl;2;4;0}w{sw;.1}e{sw;.1}e{sw;.1}e{sw;.1}e{sw;.1}e{sw;.1}!"
 		},
 		{
 			"name": "vassie",
@@ -20,7 +20,7 @@
 		{
 			"name": "vassie",
 			"namecolor": "pink",
-			"text": "{swirl;2;4}okay fine here's more swirl weeee"
+			"text": "{swirl;2;4;0}okay fine here's more swirl {sw;.1}w{sw;.1}e{sw;.1}e{sw;.1}e{sw;.1}e"
 		}
 	],
 	"testnpc2_initial": [
@@ -82,7 +82,7 @@
 		{
 			"name": "SuperStick",
 			"namecolor": "green",
-			"text": "I, SuperStick, will save the day with my {swirl;2;4}AWESOMETASTIC{shake;0} powers!"
+			"text": "I, SuperStick, will save the day with my {swirl;2;4;0}A{sw;.1}W{sw;.1}E{sw;.1}S{sw;.1}O{sw;.1}M{sw;.1}E{sw;.1}T{sw;.1}A{sw;.1}S{sw;.1}T{sw;.1}I{sw;.1}C{r} powers!"
 		}
 	],
 	"superstick_second": [
@@ -164,14 +164,14 @@
 		{
 			"name": "Parker",
 			"namecolor": "red",
-			"text": "Now it's just a {shake;2}(hack hack){shake;0} robofest."
+			"text": "Now it's just a {shake;2}(hack hack){r} robofest."
 		}
 	],
 	"parker_second": [
 		{
 			"name": "Parker",
 			"namecolor": "red",
-			"text": "I {swirl;2;2}love{shake;0} my job."
+			"text": "I {swirl;2;2;0}l{sw;.1}o{sw;.1}v{sw;.1}e{r} my job."
 		}
 	]
 }
