@@ -154,6 +154,7 @@
     {"id":{"name":"obj_electrobot","path":"objects/obj_electrobot/obj_electrobot.yy",},},
     {"id":{"name":"obj_elevator_enter","path":"objects/obj_elevator_enter/obj_elevator_enter.yy",},},
     {"id":{"name":"obj_elevator_exit","path":"objects/obj_elevator_exit/obj_elevator_exit.yy",},},
+    {"id":{"name":"obj_elizatextexample","path":"objects/obj_elizatextexample/obj_elizatextexample.yy",},},
     {"id":{"name":"obj_enemy","path":"objects/obj_enemy/obj_enemy.yy",},},
     {"id":{"name":"obj_explode_jr","path":"objects/obj_explode_jr/obj_explode_jr.yy",},},
     {"id":{"name":"obj_explode","path":"objects/obj_explode/obj_explode.yy",},},

@@ -100,6 +100,7 @@
     {"name":"obj_electrobot","order":10,"path":"objects/obj_electrobot/obj_electrobot.yy",},
     {"name":"obj_elevator_enter","order":18,"path":"objects/obj_elevator_enter/obj_elevator_enter.yy",},
     {"name":"obj_elevator_exit","order":19,"path":"objects/obj_elevator_exit/obj_elevator_exit.yy",},
+    {"name":"obj_elizatextexample","order":41,"path":"objects/obj_elizatextexample/obj_elizatextexample.yy",},
     {"name":"obj_explode_jr","order":14,"path":"objects/obj_explode_jr/obj_explode_jr.yy",},
     {"name":"obj_explode","order":3,"path":"objects/obj_explode/obj_explode.yy",},
     {"name":"obj_extras","order":19,"path":"objects/obj_extras/obj_extras.yy",},
