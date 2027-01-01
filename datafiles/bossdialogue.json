@@ -6,7 +6,7 @@
 		"dialogue": [
 			{
 				"name": "YAYSUU",
-				"namecolor": "white",
+				"namecolor": "lavender",
 				"text": "Hey, who's that?",
 				"plyspr": "spr_yaysuu_talk_surprised",
 				"voiceline": "snd_elecboss1vo_y"
@@ -20,7 +20,7 @@
 			},
 			{
 				"name": "YAYSUU",
-				"namecolor": "white",
+				"namecolor": "lavender",
 				"text": "Hmm... It's all adding up now. You must be the big cheese behind all the weird deeds goin' on here!",
 				"plyspr": "spr_yaysuu_talk_confused",
 				"voiceline": "snd_elecboss3vo_y"
@@ -34,14 +34,14 @@
 			},
 			{
 				"name": "YAYSUU",
-				"namecolor": "white",
+				"namecolor": "lavender",
 				"text": "Immediate elimination, huh? Well, you'll have to pry it from my cold, dead...",
 				"plyspr": "spr_yaysuu_talk_confused",
 				"voiceline": "snd_elecboss5vo_y"
 			},
 			{
 				"name": "YAYSUU",
-				"namecolor": "white",
+				"namecolor": "lavender",
 				"text": "...uhhh...wait.",
 				"plyspr": "spr_yaysuu_talk_surprised",
 				"voiceline": "snd_elecboss6vo_y"
@@ -49,8 +49,8 @@
 			{
 				"name": "???",
 				"namecolor": "yellow",
-				"text": "CHALLENGE ACCEPTED. ENGAGING SCR BATTLE.GML. yaysuu i fucking hate that he says scr battle.gml",
-				"bossspr": "spr_electrobot_talk1",
+				"text": "CHALLENGE ACCEPTED. INITIATING SCR BATTLE.GML. yaysuu i fucking hate that he says scr battle.gml",
+				"bossspr": "spr_electrobot_talk2",
 				"voiceline": "snd_elecboss7vo_y"
 			}
 		]
