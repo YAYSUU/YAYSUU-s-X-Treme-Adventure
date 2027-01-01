@@ -52,6 +52,61 @@
 			"text": "{shake;1}there was no second text in stsa!"
 		}
 	],
+	"testnpc3": [
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "helo i'm vasse i will branch to different lines depending on your coin count from 0 to 3"
+		},
+		{
+			"special": "branchswitch",
+			"varidentifier": "g",
+			"varname": "coins",
+			"cases": {
+				"0": 4,
+				"1": 6,
+				"2": 8,
+				"3": 10
+			}
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "this is the default case! you did not match any of the branch cases."
+		},
+		{
+			"special": "end"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "you have zero coins!"
+		},
+		{
+			"special": "end"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "you have one coin!"
+		},
+		{
+			"special": "end"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "you have two coins!"
+		},
+		{
+			"special": "end"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "you have three coins!"
+		}
+	],
 	
 	"superstick_initial": [
 		{

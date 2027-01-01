@@ -58,6 +58,21 @@ if talking
 							event_user(0)
 						}
 						break;
+					case "event_user":
+						event_user(dialoguedata.eventnum)
+						break;
+					case "end":
+						talking=false
+						talked=true
+						global.mainplayer.newstate=playerstates.normal
+						break;
+					case "branchswitch":
+						var checkvalue = string(get_variable_stringy(dialoguedata.varidentifier, dialoguedata.varname))
+						if (struct_exists(dialoguedata.cases, checkvalue))
+						{
+							dialogueprogress = struct_get(dialoguedata.cases, checkvalue) - 1
+						}
+						break;
 				}
 			}
 			else
