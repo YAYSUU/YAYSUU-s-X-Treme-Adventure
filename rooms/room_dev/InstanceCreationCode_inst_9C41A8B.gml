@@ -1,0 +1,1 @@
+subtitle = "{col;blk}quickmenu is currently {stswitch;g;quickmenu;DEFAULT;0;false;1;true}"

@@ -1,0 +1,114 @@
+{
+	"electrobotY":
+	{
+		"defaultplyspr": "spr_yaysuu_idle",
+		"defaultbossspr": "spr_electrobot_idle",
+		"dialogue": [
+			{
+				"name": "YAYSUU",
+				"namecolor": "lavender",
+				"text": "Hey, who's that?",
+				"plyspr": "spr_yaysuu_talk_surprised",
+				"voiceline": "snd_elecboss1vo_y"
+			},
+			{
+				"name": "???",
+				"namecolor": "yellow",
+				"text": "TARGET SPOTTED.",
+				"bossspr": "spr_electrobot_talk1",
+				"voiceline": "snd_elecboss2vo"
+			},
+			{
+				"name": "YAYSUU",
+				"namecolor": "lavender",
+				"text": "Hmm... It's all adding up now. You must be the big cheese behind all the weird deeds goin' on here!",
+				"plyspr": "spr_yaysuu_talk_confused",
+				"voiceline": "snd_elecboss3vo_y"
+			},
+			{
+				"name": "???",
+				"namecolor": "yellow",
+				"text": "IDENTIFIED AS: {col;lav}YAYSUU{r}. AGE: UNKNOWN. SPECIES: STICKLING. DIRECTIVE: IMMEDIATE ELIMINATION",
+				"bossspr": "spr_electrobot_talk1",
+				"voiceline": "snd_elecboss4vo_y"
+			},
+			{
+				"name": "YAYSUU",
+				"namecolor": "lavender",
+				"text": "Immediate elimination, huh? Well, you'll have to pry it from my cold, dead...",
+				"plyspr": "spr_yaysuu_talk_confused",
+				"voiceline": "snd_elecboss5vo_y"
+			},
+			{
+				"name": "YAYSUU",
+				"namecolor": "lavender",
+				"text": "...uhhh...wait.",
+				"plyspr": "spr_yaysuu_talk_surprised",
+				"voiceline": "snd_elecboss6vo_y"
+			},
+			{
+				"name": "???",
+				"namecolor": "yellow",
+				"text": "CHALLENGE ACCEPTED. INITIATING SCR BATTLE.GML. yaysuu i fucking hate that he says scr battle.gml",
+				"bossspr": "spr_electrobot_talk2",
+				"voiceline": "snd_elecboss7vo_y"
+			}
+		]
+	},
+	"electrobotT":
+	{
+		"defaultplyspr": "spr_teddy_idle",
+		"defaultbossspr": "spr_electrobot_idle",
+		"dialogue": [
+			{
+				"name": "Teddy",
+				"namecolor": "orange",
+				"text": "Hmph. Well, this oughta be somethin'.",
+				"plyspr": "spr_teddy_talk_unamused",
+				"voiceline": "snd_elecboss1vo_t"
+			},
+			{
+				"name": "???",
+				"namecolor": "yellow",
+				"text": "TARGET SPOTTED.",
+				"bossspr": "spr_electrobot_talk1",
+				"voiceline": "snd_elecboss2vo"
+			},
+			{
+				"name": "Teddy",
+				"namecolor": "orange",
+				"text": "So. What in the world are YOU supposed to be?",
+				"plyspr": "spr_teddy_talk_assertive",
+				"voiceline": "snd_elecboss3vo_t"
+			},
+			{
+				"name": "???",
+				"namecolor": "yellow",
+				"text": "IDENTIFIED AS: {col;orn}TEDDY{r}. AGE: UNKNOWN. SPECIES: STICKLING. DIRECTIVE: ELIMINATION BY PROXY",
+				"bossspr": "spr_electrobot_talk1",
+				"voiceline": "snd_elecboss4vo_t"
+			},
+			{
+				"name": "Teddy",
+				"namecolor": "orange",
+				"text": "Elimination by... proxy?",
+				"plyspr": "spr_teddy_talk_unamused",
+				"voiceline": "snd_elecboss5vo_t"
+			},
+			{
+				"name": "???",
+				"namecolor": "yellow",
+				"text": "DETECTED FAMILIAL RELATION WITH {}MAIN TARGET{}. CANNOT BE ALLOWED TO EXIST",
+				"bossspr": "spr_electrobot_talk2",
+				"voiceline": "snd_elecboss6vo_t"
+			},
+			{
+				"name": "Teddy",
+				"namecolor": "orange",
+				"text": "Well, I'd like to see you try!",
+				"plyspr": "spr_teddy_talk_assertive",
+				"voiceline": "snd_elecboss7vo_t"
+			}
+		]
+	}
+}

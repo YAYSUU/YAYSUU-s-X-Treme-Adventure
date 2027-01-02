@@ -14,4 +14,8 @@ if !init
 	minispriteicon=(global.char="Y" ? 0 : 1)
 	spriteimag=(savestage>0 ? 3 : 0)
 	getsaveinfo(savestage)
+	mytextasset = textasset_create("FILE " + string(slot+1) + "{n}{spr;spr_savescoreicon;0} " + string(gameprogress) +
+	"%{n}{spr;spr_savelifeicon;" + string(minispriteicon) + "} " + string(savelives) + " {spr;spr_savecoinicon;0} " + string(savecoins) +
+	"{n}{spr;spr_savetimeicon;0} " + string(savemonth)+"/"+string(saveday)+"/"+string_replace_all(string_format(saveyear,4,0)," ","0") +
+	"{n}" + lvlname, 320) //big ahh textasset bro
 }

@@ -4,23 +4,36 @@ if global.inlevel && !global.inboss && !global.inhub && !instance_exists(obj_ene
 {
 	obtainachievement(1)
 }
-if room=room_chillfields_2b && !instance_exists(obj_coin)
+switch (room)
 {
-	obtainachievement(5)
-}
-if room=room_mysticmanor_1
-{
-	if obj_npc_vip1.talked=true && obj_npc_vip2.talked=true && obj_npc_vip3.talked=true && obj_npc_vip4.talked=true
-	{
-		obtainachievement(6)
-	}
-}
-if room=room_mysticmanor_2
-{
-	if obj_npc_bed2.talked=true && obj_npc_closet2.talked=true && obj_npc_lockeddoor2.talked=true && obj_npc_tv2.talked=true
-	{
-		obtainachievement(7)
-	}
+	case room_chillfields_2b:
+		if !instance_exists(obj_coin)
+			obtainachievement(5)
+		break;
+	case room_mysticmanor_1:
+		{
+			var alltalked = true
+			with (obj_npc_basic)
+			{
+				if (!talked)
+					alltalked = false
+			}
+			if (alltalked)
+				obtainachievement(6)
+		}
+		break;
+	case room_mysticmanor_2:
+		{
+			var alltalked = true
+			with (obj_npc_basic)
+			{
+				if (!talked)
+					alltalked = false
+			}
+			if (alltalked)
+				obtainachievement(7)
+		}
+		break;
 }
 if instance_exists(obj_stageclear)
 {

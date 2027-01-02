@@ -1,0 +1,1 @@
+dialogues = ["possy_initial", "possy_second"]

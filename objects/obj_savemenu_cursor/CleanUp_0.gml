@@ -1,0 +1,1 @@
+textasset_cleanup(mytextasset)

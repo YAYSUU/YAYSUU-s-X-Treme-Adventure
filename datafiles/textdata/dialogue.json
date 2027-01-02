@@ -1,0 +1,365 @@
+{
+	"testnpc1_initial": [
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "{swirl;2;4;0}w{sw;.1}e{sw;.1}e{sw;.1}e{sw;.1}e{sw;.1}e{sw;.1}!"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "{shake;1}AAAAAAAAAAAAAH!"
+		}
+	],
+	"testnpc1_second": [
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "no more"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "{swirl;2;4;0}okay fine here's more swirl {sw;.1}w{sw;.1}e{sw;.1}e{sw;.1}e{sw;.1}e"
+		}
+	],
+	"testnpc2_initial": [
+		{
+			"name": "skibidi toilet",
+			"namecolor": "peach",
+			"text": "im a text test test text text yes yes"
+		},
+		{
+			"name": "jumbo josh!",
+			"namecolor": "green",
+			"text": "this is another line of text and not a line of cocaine"
+		},
+		{
+			"name": "spongebob squarepants",
+			"namecolor": "yellow",
+			"text": "im spongebob suarepants lvie in pineapple sea under the water me sponge water"
+		}
+	],
+	"testnpc2_second": [
+		{
+			"name": "skibidi",
+			"namecolor": "peach",
+			"text": "wait a second!"
+		},
+		{
+			"name": "skibidi",
+			"namecolor": "peach",
+			"text": "{shake;1}there was no second text in stsa!"
+		}
+	],
+	"testnpc3": [
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "helo i'm vasse i will branch to different lines depending on your coin count from 0 to 3"
+		},
+		{
+			"special": "branchswitch",
+			"varidentifier": "g",
+			"varname": "coins",
+			"cases": {
+				"0": 4,
+				"1": 6,
+				"2": 8,
+				"3": 10
+			}
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "this is the default case! you did not match any of the branch cases."
+		},
+		{
+			"special": "end"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "you have zero coins!"
+		},
+		{
+			"special": "end"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "you have one coin!"
+		},
+		{
+			"special": "end"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "you have two coins!"
+		},
+		{
+			"special": "end"
+		},
+		{
+			"name": "vassie",
+			"namecolor": "pink",
+			"text": "you have three coins!"
+		}
+	],
+	
+	"superstick_initial": [
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "You saw it too, didn't you?"
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "The robots... the KIDNAPPING... These evil deeds..."
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "Clearly, this must be the work of none other than..."
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "{col;red}{shake;1}EMPEROR EVILLUS!"
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "Never fear, Concerned Citizen!"
+		},
+		{
+			"name": "SuperStick",
+			"namecolor": "green",
+			"text": "I, SuperStick, will save the day with my {swirl;2;4;0}A{sw;.1}W{sw;.1}E{sw;.1}S{sw;.1}O{sw;.1}M{sw;.1}E{sw;.1}T{sw;.1}A{sw;.1}S{sw;.1}T{sw;.1}I{sw;.1}C{r} powers!"
+		}
+	],
+	"superstick_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Any day now...)"
+		}
+	],
+	"ibinu_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(This bunny seems to be lost...)"
+		}
+	],
+	"ibinu_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(They're looking at you...)"
+		}
+	],
+	
+	"possy_initial": [
+		{
+			"name": "Possy",
+			"namecolor": "dgray",
+			"text": "Oh-oh... So mesmerizing..."
+		},
+		{
+			"name": "Possy",
+			"namecolor": "dgray",
+			"text": "Yet, so fleeting..."
+		},
+		{
+			"special": "player",
+			"showname": true,
+			"textY": "Ain't that the truth...",
+			"textT": "...whatever."
+		}
+	],
+	"possy_second": [
+		{
+			"special": "player",
+			"showname": false,
+			"textY": "(You thought about sitting down, but you've got places to be.)",
+			"textT": "(No time for playing around!)"
+		}
+	],
+	"sheila_initial": [
+		{
+			"name": "Sheila",
+			"namecolor": "lgray",
+			"text": "La-la... Nothing like watching the sunset together..."
+		},
+		{
+			"name": "Sheila",
+			"namecolor": "lgray",
+			"text": "Wouldn't you agree?"
+		},
+		{
+			"special": "player",
+			"showname": true,
+			"textY": "...",
+			"textT": "Yeesh, get a room."
+		}
+	],
+	"sheila_second": [
+		{
+			"special": "player",
+			"showname": false,
+			"textY": "(You thought about saying something, but you couldn't bear.)",
+			"textT": "(Better get going!)"
+		}
+	],
+	"parker_initial": [
+		{
+			"name": "Parker",
+			"namecolor": "red",
+			"text": "This cave used to be a gold-mine..."
+		},
+		{
+			"name": "Parker",
+			"namecolor": "red",
+			"text": "Now it's just a {shake;2}(hack hack){r} robofest."
+		}
+	],
+	"parker_second": [
+		{
+			"name": "Parker",
+			"namecolor": "red",
+			"text": "I {swirl;2;2;0}l{sw;.1}o{sw;.1}v{sw;.1}e{r} my job."
+		}
+	],
+	
+	"vip1_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Knock knock...)",
+			"dialoguesound": "snd_knockknock",
+			"playaudiosingle": true
+		},
+		{
+			"name": "???",
+			"namecolor": "lavender",
+			"text": "Hey, why don't ya move it before I say a word that'll up this game's age rating?"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Seems you can't go in...)"
+		}
+	],
+	"vip_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Better get going!)"
+		}
+	],
+	"vip2_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Knock knock...)",
+			"dialoguesound": "snd_knockknock",
+			"playaudiosingle": true
+		},
+		{
+			"name": "???",
+			"namecolor": "green",
+			"text": "I'm the grass man, but, oh man... There's no grass here! What do they want me to do?!"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Seems you can't go in...)"
+		}
+	],
+	"vip3_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Knock knock...)",
+			"dialoguesound": "snd_knockknock",
+			"playaudiosingle": true
+		},
+		{
+			"name": "???",
+			"namecolor": "yellow",
+			"text": "Hey, you! Go away! I spent 5 bucks on this gamepass and I'm not gonna let you ruin it!"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Seems you can't go in...)"
+		}
+	],
+	"vip4_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Knock knock...)",
+			"dialoguesound": "snd_knockknock",
+			"playaudiosingle": true
+		},
+		{
+			"name": "???",
+			"namecolor": "orange",
+			"text": "Sometimes I paint myself orange, and roll outside in the dirt, pretending I'm a carrot. It makes me feel safe."
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(...???)"
+		}
+	],
+	"vip4_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(Better get going.)"
+		}
+	],
+	"lockeddoor_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(You walked all the way back here to find this locked door.)"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(What a profound waste of time...)"
+		}
+	],
+	"lockeddoor_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(...well! No time like the present.)"
+		}
+	],
+	"closet_initial": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(It's a closet.)"
+		},
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(None of the clothes fit you... or are tangible, for that matter.)"
+		}
+	],
+	"closet_second": [
+		{
+			"name": "",
+			"namecolor": "",
+			"text": "(You should probably stop looking.)"
+		}
+	]
+}

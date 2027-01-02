@@ -1,0 +1,1 @@
+dropshadow_cleanup(myshadow) //removes surface

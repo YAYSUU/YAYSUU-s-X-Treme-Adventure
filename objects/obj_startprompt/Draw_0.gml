@@ -1,6 +1,5 @@
 draw_self()
 draw_sprite_ext(spr_copyright,0,320,448,1,1,0,c_white,image_alpha)
-draw_set_alpha(image_alpha/2)
 draw_set_halign(fa_left)
-draw_text_yxa(0,448,"Version: \nINDEV NOT FOR PUBLIC RELEASE","white",true)
-draw_set_alpha(1)
+draw_set_font(global.subtitlefont)
+draw_text_colour(0, 448, "Version: where is the version\nINDEV NOT FOR PUBLIC RELEASE",c_picowhite,c_picowhite,c_picowhite,c_picowhite,image_alpha/2)

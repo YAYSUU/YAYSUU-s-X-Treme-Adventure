@@ -8,7 +8,7 @@ if global.inputtype=3
 else {
 	str=obj_mainmenu_cursor.menustring
 }
-strlen=string_length(str)
+strlen=string_length(str)*16
 if prevstrlen!=strlen
 {
 	xoffset=0

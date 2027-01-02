@@ -1,0 +1,1 @@
+dialogues = ["ibinu_initial", "ibinu_second"]

@@ -1,3 +1,3 @@
 // Inherit the parent event
-event_inherited()
-xoffset=strlen*16
+event_inherited();
+reverse = true

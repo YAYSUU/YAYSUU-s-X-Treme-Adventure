@@ -1,6 +1,6 @@
 /// @description which level am i on
 // You can write your code in this editor
-if global.levelloadtype=loadtype.nextroom
+if (global.levelloadtype == loadtype.nextroom || !global.inlevel || global.inboss || global.inhub)
 	return;
 image_alpha=1
 visible = true // FUCK YOU! YOU FUCKIN' DICK.
@@ -64,7 +64,17 @@ switch room {
 	actname="Hard Mode"
 	mission="Survive the deadly gauntlet."
 	break;
+	case room_dev:
+	stagename="FUN DEV ROOM!"
+	actname="Room"
+	mission="Enjoy our selection of testing goods!"
+	break;
 	default:
 	image_alpha=0
+	stagename=""
+	actname=""
+	mission=""
 	break;
 }
+draw_set_font(global.subtitlefont)
+mission = string_wrap("Mission: " + mission, 576)

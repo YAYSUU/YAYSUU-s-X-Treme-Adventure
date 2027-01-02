@@ -3,5 +3,5 @@
 
 // Inherit the parent event
 event_inherited();
-xoffset=strlen*16
-
+yoffset = 16
+reverse = true

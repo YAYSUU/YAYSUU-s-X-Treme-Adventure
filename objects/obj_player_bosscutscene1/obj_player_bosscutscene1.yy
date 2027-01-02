@@ -10,8 +10,8 @@
   "name":"obj_player_bosscutscene1",
   "overriddenProperties":[],
   "parent":{
-    "name":"cutsceneobjs",
-    "path":"folders/Objects/cutsceneobjs.yy",
+    "name":"old",
+    "path":"folders/Objects/cutsceneobjs/old.yy",
   },
   "parentObjectId":null,
   "persistent":false,

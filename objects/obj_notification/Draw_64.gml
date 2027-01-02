@@ -15,7 +15,7 @@ if image_yscale=1 && choicer=true
 		draw_sprite(spr_quit,0,352,320)
 	}
 	else {
-		draw_text_yxa(82,332,"  Yes\n  No","white",false)
+		draw_text_color(82,332,"  Yes\n  No", c_picowhite,c_picowhite,c_picowhite,c_picowhite,1)
 		switch choice
 		{
 			case 0:
@@ -33,7 +33,9 @@ else if image_yscale=1 {
 		draw_sprite(spr_yes,0,288,320)
 	}
 	else {
-		draw_text_yxa(82,332,"  OK","white",false)
+		draw_set_halign(0)
+		draw_set_font(global.subtitlefont)
+		draw_text_color(82,332,"  OK", c_picowhite,c_picowhite,c_picowhite,c_picowhite,1)
 		draw_sprite(spr_menucursor_small,0,82,332)
 	}
 }

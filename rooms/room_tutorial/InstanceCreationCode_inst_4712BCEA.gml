@@ -1,1 +1,1 @@
-subtitle="Teddy can walljump by holding onto a wall and jumping, although soapy wall cannot be walljumped off."
+subtitle="Teddy can walljump by holding onto a wall and jumping. soapy walls cannot be walljumped off."
