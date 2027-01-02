@@ -44,8 +44,12 @@ if (!finished)
         progressdelay--;
     }
 }
-
-if (global.key_jumpp && !tutorialbox)
+if (voicebox)
+{
+	if (!audio_is_playing(dialoguesound))
+		instance_destroy()
+}
+else if (global.key_jumpp && !tutorialbox)
 {
     if (finished)
         instance_destroy();

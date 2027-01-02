@@ -44,33 +44,17 @@ if !global.inboss
 }
 if display>=5
 {
-	draw_set_halign(fa_right)
-	if global.inputtype == 2
-	{
-		//draw_sprite(spr_next,1,416,416)
-		draw_text_yxa(624+xoffset,416,"`d   Next","yellow",true,,scr_getbuttonspr(),4)
-		//draw_sprite(spr_retry,1,512,416)
-		if !global.arcade
-		{
-			draw_text_yxa(624+xoffset,432,"`d   Retry","orange",true,,scr_getbuttonspr(),5)
-			draw_text_yxa(624+xoffset,448,"`d   Map","yellow",true,,scr_getbuttonspr(),6)
-		}
-	}
-	else if global.inputtype == 1 || global.inputtype == 0
-	{
-		//draw_sprite(spr_next,0,416,416)
-		draw_text_yxa(624+xoffset,416,keytostring(global.p1_jumpkey)+" Next","yellow",true)
-		//draw_sprite(spr_retry,0,512,416)
-		if !global.arcade
-		{
-			draw_text_yxa(624+xoffset,432,keytostring(global.p1_dashkey)+" Retry","orange",true)
-			draw_text_yxa(624+xoffset,448,keytostring(global.p1_runkey)+" Map","yellow",true)
-		}
-	}
-	else if global.inputtype == 3
+	if global.inputtype == inputtype_mobile
 	{
 		draw_sprite(spr_resume,0,416,384)
 		draw_sprite(spr_redo,0,480,384)
 		draw_sprite(spr_quit,0,544,384)
+	}
+	else
+	{
+		draw_set_font(global.subtitlefont)
+		myshadow = dropshadow_start(myshadow, 400, 48)
+		draw_textasset(400, 0, mytextasset, "white")
+		dropshadow_end(myshadow, 624+xoffset-400, 416)
 	}
 }

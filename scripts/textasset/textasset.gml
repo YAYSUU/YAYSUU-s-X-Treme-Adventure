@@ -13,7 +13,7 @@ currenttextrun = "" \
 }
 
 #macro textasset_internal_breakline textasset_internal_poptextrun; \
-if (rightside) { \
+if (align != 1) { \
 	var widthstruct = { \
 	type : textasset_piecetype.widthinfo, \
 	width : textasset_internal_calccurwidth }; \
@@ -25,9 +25,18 @@ currenttextwidth = 0
 
 #macro textasset_internal_calccurwidth (currenttextstartx + (string_length(currenttextrun) * charwidth))
 
-function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
-	var rightside = maxwidth < 0
-	maxwidth = abs(maxwidth)
+#macro textasset_internal_addparttocurrenttextrun var newtextwidth = textasset_internal_calccurwidth + (string_length(part) * charwidth) \
+global.textasset_charactercount += string_length(part) \
+if (newtextwidth > maxwidth) { \
+	textasset_internal_breakline; \
+	currenttextrun = part \
+} else \
+	currenttextrun += part
+
+function textasset_create(text, maxwidth, align = 1, charsize = 16){
+	var charwidth = charsize
+	var charheight = charsize
+	//show_debug_message("making textasset " + text)
 	//initial string parsing
 	var partlist = ds_list_create()
 	var workingchunk = ""
@@ -122,9 +131,9 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 					break
 				case "{inp":
 					{
-						textasset_internal_poptextrun
 						if (global.inputtype != inputtype_keyboard)
 						{
+							textasset_internal_poptextrun
 							var buttonindex = 0
 							switch (specialsomething[1])
 							{
@@ -192,13 +201,8 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 									inputget = global.p1_runkey
 									break;
 							}
-							currenttextrun = keytostring(inputget)
-							var newtextwidth = textasset_internal_calccurwidth + (string_length(currenttextrun) * charwidth)
-							global.textasset_charactercount += string_length(currenttextrun)
-							if (newtextwidth > maxwidth)
-								{ textasset_internal_breakline }
-							else
-								{ textasset_internal_poptextrun }
+							part = keytostring(inputget)
+							textasset_internal_addparttocurrenttextrun
 						}
 					}
 					break
@@ -244,7 +248,6 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 					break
 				case "{stswitch":
 					{
-						textasset_internal_poptextrun
 						var checkvalue = string(get_variable_stringy(specialsomething[1], specialsomething[2]))
 						var usedefault = true
 						for (var j = 4; j < array_length(specialsomething); j += 2)
@@ -252,19 +255,14 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 							if (specialsomething[j] == checkvalue)
 							{
 								j++
-								currenttextrun = specialsomething[j]
+								part = specialsomething[j]
 								usedefault = false
 								break;
 							}
 						}
 						if (usedefault)
-							currenttextrun = specialsomething[3]
-						var newtextwidth = textasset_internal_calccurwidth + (string_length(currenttextrun) * charwidth)
-						global.textasset_charactercount += string_length(currenttextrun)
-						if (newtextwidth > maxwidth)
-							{ textasset_internal_breakline }
-						else
-							{ textasset_internal_poptextrun }
+							part = specialsomething[3]
+						textasset_internal_addparttocurrenttextrun
 					}
 					break
 				case "{d":
@@ -340,38 +338,24 @@ function textasset_create(text, maxwidth, charwidth = 16, charheight = 16){
 		else if (part == " ")
 		{
 			if (currenttextrun != "" || currenttextstartx != 0)
-			{
 				currenttextrun += " "
-			}
 		}
 		else
-		{
-			var newtextwidth = textasset_internal_calccurwidth + (string_length(part) * charwidth)
-			global.textasset_charactercount += string_length(part)
-			if (newtextwidth > maxwidth)
-			{
-				textasset_internal_breakline
-				currenttextrun = part
-			}
-			else
-				currenttextrun += part
-		}
+		{ textasset_internal_addparttocurrenttextrun }
 	}
-	
 	{
 		var newtextwidth = textasset_internal_calccurwidth
 		textasset_internal_breakline
 	}
 	ds_list_destroy(partlist)
-	if (rightside)
+	if (align != 1)
 	{
 		var curlength = 0
+		align = ((align + 1) / 2) - 1
 		for (var i = ds_list_size(textdslist)-1; i >= 0; i -= 1)
 		{
 			if (textdslist[|i].type == textasset_piecetype.text || textdslist[|i].type == textasset_piecetype.sprite)
-			{
-				textdslist[|i].posx -= curlength
-			}
+				textdslist[|i].posx += curlength * align
 			else if (textdslist[|i].type == textasset_piecetype.widthinfo)
 			{
 				curlength = textdslist[|i].width
@@ -394,6 +378,7 @@ function draw_textasset(px, py, datextasset, defaultcolor = "no", progress = -1)
 {
 	draw_set_colour(scr_colorfromstring(defaultcolor))
 	draw_set_alpha(1)
+	draw_set_halign(0)
 	var drawoffsetx = px
 	var drawoffsety = py
 	var charactercount = 0
@@ -425,7 +410,6 @@ function draw_textasset(px, py, datextasset, defaultcolor = "no", progress = -1)
 				charactercount++;
 				break;
 			case textasset_piecetype.setcolor:
-				show_debug_message(datextasset[i].color)
 				draw_set_colour(datextasset[i].color)
 				break;
 			case textasset_piecetype.setalpha:
@@ -490,5 +474,20 @@ function get_variable_stringy(varidentifier, varname)
 			return variable_global_get(varname)
 		default:
 			return variable_instance_get(instance_find(asset_get_index(varidentifier), 0), varname)
+	}
+}
+function textasset_debugcontents(datextasset)
+{
+	for (var i = 0; i < array_length(datextasset); i += 1)
+	{
+		var variables = struct_get_names(datextasset[i])
+		var printline = ""
+		for (var j = 0; j < array_length(variables); j += 1)
+		{
+			printline += variables[j] + ": " + string(struct_get(datextasset[i], variables[j]))
+			if (j != array_length(variables)-1)
+				printline += " | "
+		}
+		show_debug_message(printline)
 	}
 }

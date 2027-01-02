@@ -3,12 +3,13 @@ audio_group_load(trialmenu)
 audio_group_load(voicelines)
 audio_group_load(ambience)
 window_enable_borderless_fullscreen(true)
-global.dialoguestruct = json_parse(scr_loadfileasstring("dialogue.json"))
+global.dialoguestruct = json_parse(scr_loadfileasstring("textdata/dialogue.json"))
+global.bossdialoguestruct = json_parse(scr_loadfileasstring("textdata/bossdialogue.json"))
 global.menurepeat_delay=15
 global.menurepeat_holddelay=7
 global.trial=false
 global.arcade=false
-global.demomode=false // IT BEGINS...
+global.demomode=false
 global.recording=false
 global.splitscreen=true
 global.font=font_add_sprite_ext(spr_text,"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ.,:!?-",false,0)
@@ -23,7 +24,7 @@ p2axislh = gamepad_axis_value(global.p2_controlslot,gp_axislh)
 p2axislv = gamepad_axis_value(global.p2_controlslot,gp_axislv)
 fullscreen = window_get_fullscreen()
 global.char = "Y"
-global.p2char = "T" // SO LONG, USELESS FUNCTIONS!
+global.p2char = "T"
 global.slot = 0
 global.savestage = 0
 global.currentsong = -1
@@ -58,7 +59,7 @@ global.bobcat = false
 global.godmode = false
 global.quickmenu = false
 global.invertskin = false
-global.mobile = (os_type == os_android)
+global.mobile = (os_type == os_android || os_type == os_ios)
 global.multiplayer = false
 global.skin = 0
 global.extras = false

@@ -254,6 +254,7 @@
     {"name":"inst_2DB6800A","path":"rooms/room_dev/room_dev.yy",},
     {"name":"inst_7B1B59F0","path":"rooms/room_dev/room_dev.yy",},
     {"name":"inst_31DAAEDB","path":"rooms/room_dev/room_dev.yy",},
+    {"name":"inst_1E536C61","path":"rooms/room_dev/room_dev.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -509,6 +510,7 @@
         {"$GMRInstance":"v4","%Name":"inst_2DB6800A","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2DB6800A","objectId":{"name":"obj_coin","path":"objects/obj_coin/obj_coin.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1280.0,"y":1824.0,},
         {"$GMRInstance":"v4","%Name":"inst_7B1B59F0","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_7B1B59F0","objectId":{"name":"obj_npc_newbase","path":"objects/obj_npc_newbase/obj_npc_newbase.yy",},"previewSprite":{"name":"spr_vassie","path":"sprites/spr_vassie/spr_vassie.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":832.0,"y":1952.0,},
         {"$GMRInstance":"v4","%Name":"inst_31DAAEDB","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_31DAAEDB","objectId":{"name":"obj_elizatextexample","path":"objects/obj_elizatextexample/obj_elizatextexample.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1600.0,"y":1632.0,},
+        {"$GMRInstance":"v4","%Name":"inst_1E536C61","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1E536C61","objectId":{"name":"obj_goalflag","path":"objects/obj_goalflag/obj_goalflag.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":160.0,"y":1696.0,},
       ],"layers":[],"name":"game","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"tileset","depth":400,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"tileset","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":64,"SerialiseWidth":128,"TileCompressedData":[
           -27,0,-98,-2147483648,3,0,-2147483648,-2147483648,-32,0,-79,-2147483648,-54,0,-62,-2147483648,-1309,

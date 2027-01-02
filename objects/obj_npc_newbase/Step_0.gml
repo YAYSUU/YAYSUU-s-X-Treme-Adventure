@@ -42,7 +42,7 @@ if talking
 								if (dialoguedata.showname)
 								{
 									name = "YAYSUU"
-									namecolor = scr_colorfromstring("white")
+									namecolor = scr_colorfromstring("lavender")
 								}
 								text = dialoguedata.textY
 							}

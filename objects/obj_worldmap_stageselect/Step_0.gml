@@ -21,11 +21,8 @@ else if global.key_rightp
 	changedlevel = true
 }
 select=clamp(select,0,maxsel)
-show_debug_message(changedlevel)
 if (changedlevel)
-{
 	event_user(0)
-}
 changedlevel = false
 
 if global.key_menuaccept

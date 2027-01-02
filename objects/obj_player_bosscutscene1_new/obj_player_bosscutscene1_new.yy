@@ -12,8 +12,8 @@
   "name":"obj_player_bosscutscene1_new",
   "overriddenProperties":[],
   "parent":{
-    "name":"cutsceneobjs",
-    "path":"folders/Objects/cutsceneobjs.yy",
+    "name":"old",
+    "path":"folders/Objects/cutsceneobjs/old.yy",
   },
   "parentObjectId":{
     "name":"obj_npc_common",

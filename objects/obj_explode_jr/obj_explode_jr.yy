@@ -10,8 +10,8 @@
   "name":"obj_explode_jr",
   "overriddenProperties":[],
   "parent":{
-    "name":"enemys",
-    "path":"folders/Objects/levelobjs/enemys.yy",
+    "name":"effects",
+    "path":"folders/Objects/levelobjs/effects.yy",
   },
   "parentObjectId":{
     "name":"obj_explode",

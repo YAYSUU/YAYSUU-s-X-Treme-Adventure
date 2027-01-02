@@ -183,7 +183,7 @@ switch (state)
 			if (global.bosshp == 0)
 			{
 				state = electrobotstates.dying
-				sayvoiceline(snd_elecboss8vo,"DAISY, DAISY...","red","Electro-Bot")
+				sayvoiceline(snd_elecboss8vo, "{col;red}DAISY, DAISY...", "Electro-Bot", "yellow")
 				delay = 150
 				kablooeyjrtimer=0
 				audio_stop_sound(global.currentsong)
