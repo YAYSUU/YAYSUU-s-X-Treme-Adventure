@@ -46,4 +46,3 @@ if (global.arcade)
 else
 	mytextasset = textasset_create("{col;ylw}{inp;jump} Next{n}{col;orn}{inp;dash} Retry{n}{col;ylw}{inp;run} Map", 400, -1)
 //textasset_debugcontents(mytextasset)
-myshadow = dropshadow_check(-1, 400, 48)

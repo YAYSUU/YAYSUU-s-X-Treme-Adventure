@@ -53,8 +53,6 @@ if display>=5
 	else
 	{
 		draw_set_font(global.subtitlefont)
-		myshadow = dropshadow_start(myshadow, 400, 48)
-		draw_textasset(400, 0, mytextasset, "white")
-		dropshadow_end(myshadow, 624+xoffset-400, 416)
+		draw_textasset(624, 416, mytextasset, "white", true)
 	}
 }
