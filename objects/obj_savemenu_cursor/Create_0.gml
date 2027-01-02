@@ -17,4 +17,3 @@ dedede=0
 delay=0
 nextroom=-1
 mytextasset = textasset_create("{inp;jump} Select{n}{inp;dash} Back{n}{inp;run} Delete", 400, -1)
-myshadow = dropshadow_check(-1, 400, 48)

@@ -13,9 +13,7 @@ draw_set_font(global.subtitlefont)
 draw_text_dropshadow(64, 96, actname, c_picowhite)
 if !bosslvl
 {
-	myshadow = dropshadow_start(myshadow, 640, 32)
-	draw_textasset(0, 0, statstextasset, "white")
-	dropshadow_end(myshadow, 64, 112)
+	draw_textasset(64, 112, statstextasset, "white", true)
 	draw_sprite(spr_rank,rank,544,192)
 }
 if global.inputtype=3

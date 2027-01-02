@@ -1,4 +1,4 @@
-enum textasset_piecetype { text, setcolor, sprite, setalpha, shake, variable, delay, setspeed, setoffset, swirl, reset, widthinfo }
+enum textasset_piecetype { text, setcolor, sprite, setalpha, shake, variable, delay, setspeed, setoffset, swirl, reset, widthinfo, setfont, setdropshadow }
 //bro tip: if you are jasper it's probably better not to touch any of this
 
 #macro textasset_internal_poptextrun if (currenttextrun != "") { \
@@ -92,6 +92,9 @@ function textasset_create(text, maxwidth, align = 1, charsize = 16){
 			var specialsomething = string_split(part, ";")
 			switch (specialsomething[0])
 			{
+				default:
+					show_debug_message(part + " is not a valid textasset function!")
+					break;
 				case "{n":
 					{ textasset_internal_breakline }
 					break
@@ -333,6 +336,36 @@ function textasset_create(text, maxwidth, align = 1, charsize = 16){
 						ds_list_add(textdslist, swirlstruct)
 					}
 					break
+				case "{font":
+					{
+						textasset_internal_poptextrun
+						var fontstruct = {
+							type : textasset_piecetype.setfont,
+							font : variable_global_get(specialsomething[1]) 
+						};
+						ds_list_add(textdslist, fontstruct)
+						charwidth = real(specialsomething[2])
+						charheight = real(specialsomething[2])
+					}
+					break
+				case "{(":
+					part = "{"
+					{ textasset_internal_addparttocurrenttextrun }
+					break
+				case "{)":
+					part = "}"
+					{ textasset_internal_addparttocurrenttextrun }
+					break
+				case "{dropshadow":
+					{
+						textasset_internal_poptextrun
+						var shadowstruct = {
+							type : textasset_piecetype.setdropshadow,
+							active : real(specialsomething[1])
+						};
+						ds_list_add(textdslist, shadowstruct)
+					}
+					break
 			}
 		}
 		else if (part == " ")
@@ -374,21 +407,27 @@ function textasset_create(text, maxwidth, align = 1, charsize = 16){
 	return textassetarray
 }
 
-function draw_textasset(px, py, datextasset, defaultcolor = "no", progress = -1)
+function draw_textasset(px, py, datextasset, defaultcolorstring = "no", dropshadow = false, progress = -1)
 {
-	draw_set_colour(scr_colorfromstring(defaultcolor))
+	draw_set_colour(scr_colorfromstring(defaultcolorstring))
 	draw_set_alpha(1)
 	draw_set_halign(0)
 	var drawoffsetx = px
 	var drawoffsety = py
 	var charactercount = 0
+	var dropshadowactive = dropshadow
 	for (var i = 0; i < array_length(datextasset); i += 1)
 	{
 		switch (datextasset[i].type)
 		{
 			case textasset_piecetype.text:
 				if (progress == -1)
-					draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, datextasset[i].txt)
+				{
+					if (dropshadowactive)
+						draw_text_dropshadow(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, datextasset[i].txt, draw_get_colour())
+					else
+						draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, datextasset[i].txt)
+				}
 				else
 				{
 					var basetext = datextasset[i].txt;
@@ -402,7 +441,12 @@ function draw_textasset(px, py, datextasset, defaultcolor = "no", progress = -1)
 							charactercount++;
 					}
 					if (textsubcount != 0)
-						draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string_copy(basetext, 0, textsubcount))
+					{
+						if (dropshadowactive)
+							draw_text_dropshadow(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string_copy(basetext, 0, textsubcount), draw_get_colour())
+						else
+							draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string_copy(basetext, 0, textsubcount))
+					}
 				}
 				break;
 			case textasset_piecetype.sprite:
@@ -430,7 +474,10 @@ function draw_textasset(px, py, datextasset, defaultcolor = "no", progress = -1)
 				break;
 			case textasset_piecetype.variable:
 				var value = get_variable_stringy(datextasset[i].varidentifier, datextasset[i].varname)
-				draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(value))
+				if (dropshadowactive)
+					draw_text_dropshadow(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(value), draw_get_colour())
+				else
+					draw_text(drawoffsetx + datextasset[i].posx, drawoffsety + datextasset[i].posy, string(value))
 				charactercount++;
 				break;
 			case textasset_piecetype.setoffset:
@@ -440,13 +487,19 @@ function draw_textasset(px, py, datextasset, defaultcolor = "no", progress = -1)
 			case textasset_piecetype.swirl:
 				var radianresult = (current_time + (datextasset[i].timeoffset * 1000)) * datextasset[i].sped * pi * 0.0008
 				drawoffsetx = px + (sin(radianresult) * datextasset[i].radius)
-				drawoffsety = py + (cos(radianresult) * datextasset[i].radius)
+				drawoffsety = py + (cos(radianresult) * datextasset.radius)
 				break;
 			case textasset_piecetype.reset:
 				drawoffsetx = px
 				drawoffsety = py
-				draw_set_colour(scr_colorfromstring(defaultcolor))
+				draw_set_colour(scr_colorfromstring(defaultcolorstring))
 				draw_set_alpha(1)
+				break;
+			case textasset_piecetype.setfont:
+				draw_set_font(datextasset[i].font)
+				break;
+			case textasset_piecetype.setdropshadow:
+				dropshadowactive = datextasset[i].active
 				break;
 		}
 		if (charactercount >= progress && progress != -1)

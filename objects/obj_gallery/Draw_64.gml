@@ -1,5 +1,6 @@
 /// @description Insert description here
 // You can write your code in this editor
+draw_set_font(global.subtitlefont)
 draw_set_alpha(0.5)
 draw_set_colour(c_black)
 draw_rectangle(0,0,640,480,false)
@@ -18,3 +19,6 @@ if global.inputtype=2
 if global.inputtype=3
 	promptext="\nBack - Exit"
 draw_text_yxa(16,16,(string(image_index+1))+"/"+(string(image_number))+"\n"+description+promptext,"white",false,624,global.buttonsprite ? spr_playstationbuttons : spr_xboxbuttons,5)
+
+draw_set_font(global.font)
+draw_text(10, 200, "FUCK YOU BETTER\nGALLERY SYSTEM WILL\nBE MAKE LATER")

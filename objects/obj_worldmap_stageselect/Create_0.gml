@@ -37,4 +37,3 @@ xoffset=0
 changedlevel = false
 bosslvl=true
 event_user(0)
-myshadow = dropshadow_check(-1, 640, 32)

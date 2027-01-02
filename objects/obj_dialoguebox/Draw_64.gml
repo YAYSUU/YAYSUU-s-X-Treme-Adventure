@@ -15,6 +15,6 @@ if (name != "")
 }
 var defaultcolor = tutorialbox ? "black" : "white"
 if (finished)
-	draw_textasset(16, 363, mytextasset, defaultcolor)
+	draw_textasset(16, 363, mytextasset, defaultcolor, false)
 else
-	draw_textasset(16, 363, mytextasset, defaultcolor, progress)
+	draw_textasset(16, 363, mytextasset, defaultcolor, false, progress)
